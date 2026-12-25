@@ -14,6 +14,7 @@
   /* ---------- 1. slide a wave until it fits its own copy ---------- */
   (() => {
     const { root, $, all } = parts("slide");
+    if (!root) return;
     const scene = $(".scene"), range = $("input"), say = $(".say"), mic = $(".mic");
     const field = new Field($("canvas"));
     let rate = 44100, frame = new Float32Array(2), heard = null;
@@ -128,7 +129,10 @@
       live.source.disconnect();
       live = null;
       mic.setAttribute("aria-pressed", "false");
+      mic.textContent = "Use my own guitar";
     }
+    window.addEventListener("pagehide", stop);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
     if (window.top === window && navigator.mediaDevices?.getUserMedia) {
       mic.hidden = false;
       mic.onclick = async () => {
@@ -137,12 +141,17 @@
         try {
           const context = Demos.audio();
           const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+          if (document.hidden) {
+            stream.getTracks().forEach((track) => track.stop());
+            return;
+          }
           const source = context.createMediaStreamSource(stream), ear = context.createAnalyser();
-          ear.fftSize = 2048;
+          ear.fftSize = 8192;
           source.connect(ear);
-          live = { stream, source, ear, rate: context.sampleRate, buffer: new Float32Array(2048) };
+          live = { stream, source, ear, rate: context.sampleRate, buffer: new Float32Array(ear.fftSize) };
           press(strings, null);
           mic.setAttribute("aria-pressed", "true");
+          mic.textContent = "Stop listening";
           write(say, "Listening. Play one string and let it ring.");
         } catch {
           write(say, "The microphone is blocked. Allow it for this page in your browser, or use the strings here.");
@@ -191,9 +200,10 @@
     });
   })();
 
-  /* ---------- 2. two thousand people, one letter each ---------- */
+  /* ---------- 2. two thousand people, one mark each ---------- */
   (() => {
     const { root, $, all } = parts("loans");
+    if (!root) return;
     const range = $("input"), say = $(".say"), sure = $(".sure"), models = all("[data-model]");
     const groups = all(".people").map((box, i) => ({
       box, field: new Field(box.querySelector("canvas")), count: box.querySelector("b"),
@@ -251,6 +261,7 @@
   /* ---------- 3. show the sign reader something that isn't a sign ---------- */
   (() => {
     const { root, $, all } = parts("hat");
+    if (!root) return;
     const scene = $(".scene"), say = $(".say"), clips = all("[data-clip]");
     const field = new Field($("canvas"));
     const FRAMES = 10, W = 640, H = 480; // the clips it was shown: ten frames, the size of a webcam picture
@@ -304,9 +315,9 @@
 
     function words() {
       const [word, score] = answer(), p = (score * 100).toFixed(score > 0.49 && score < 0.5 ? 1 : 0);
-      if (clip === "noise") return `It says “${word}”, ${p}% sure. I tried ten clips of random dots and got “hat” ten times.`;
-      if (score > 0.5) return `It says “${word}”, ${p}% sure.`;
-      return `Its best guess is “${word}”, ${p}% sure. It needs more than 50% to speak up, so it ${score > 0.49 ? "only just " : ""}keeps quiet.`;
+      if (clip === "noise") return `It says “${word}”, model score ${p}%. I tried ten clips of random dots and got “hat” ten times.`;
+      if (score > 0.5) return `It says “${word}”, model score ${p}%.`;
+      return `Its best guess is “${word}”, model score ${p}%. The score is at or below the 50% threshold, so the server returns “none”.`;
     }
     function update() {
       write(say, words());
@@ -353,7 +364,7 @@
       },
       tick(dt) {
         clock += dt;
-        const n = still ? 4 : Math.floor(clock * 6) % FRAMES, key = `${clip} ${n} ${tries}`;
+        const n = still ? 4 : Math.min(9, Math.floor(clock * 6)), key = `${clip} ${n} ${tries}`;
         if (key === drawn) return;
         drawn = key;
         field.draw("words", (g) => paint(g, n));
