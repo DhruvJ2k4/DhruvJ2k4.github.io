@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" id="top"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market data platform — Dhruv Jadav</title>
+<meta name="description" content="I built a point-in-time data platform for Indian equities. It keeps the original records and tracks when each fact became public.">
+<link rel="canonical" href="https://dhruvj2k4.github.io/work/market-data/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Market data platform — Dhruv Jadav">
+<meta property="og:description" content="I built a point-in-time data platform for Indian equities. It keeps the original records and tracks when each fact became public.">
+<meta property="og:url" content="https://dhruvj2k4.github.io/work/market-data/">
+<meta property="og:image" content="https://dhruvj2k4.github.io/img/market-data.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f1">
+<link rel="icon" href="/img/icon.svg">
+<link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body><a href="#main" class="skip">Skip to content</a>
+<header class="wrap"><a class="brand" href="/"><img src="/img/icon.svg" width="43" height="38" alt="">Dhruv Jadav</a>
+<nav aria-label="Main"><a href="/#work">Work</a><a href="/lab/">Lab</a><a href="/#about">About</a><a href="https://github.com/DhruvJ2k4">GitHub ↗</a></nav></header>
+<main id="main">
+<article class="case market-data"><div class="wrap casehead"><small><a href="/#work">Work</a> &nbsp; / &nbsp; 02 &nbsp; / &nbsp; Market data platform</small>
+<h1>What did we know on Tuesday?</h1><p>I built a point-in-time data platform for Indian equities. It keeps the original records and tracks when each fact became public.</p></div>
+
+<section class="ledger"><div class="wrap"><small>Interactive example &nbsp; / &nbsp; Fictional market data</small><h2>As of <span id="day">Tuesday</span></h2>
+<svg id="closes" viewBox="0 0 800 145" aria-hidden="true"></svg><label for="date">Move the market close</label><input id="date" type="range" min="0" max="4" step="1" value="1">
+<div class="week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+<div class="records" aria-live="polite"><div><small>Closing price</small><strong id="price">₹510</strong></div><div><small>Share split</small><strong id="split">Unknown</strong></div><div><small>Surveillance</small><strong id="flag">Clear</strong></div></div>
+<p id="explain">Move the date forward to reveal new public information.</p></div></section>
+<section class="wrap story"><div><small>01 &nbsp; / &nbsp; Time</small><h2>Two dates for one event</h2><p>In this example, a split is announced on Wednesday and takes effect on Friday. A Tuesday decision can’t use the announcement. A Thursday report can include the news but still needs the old share count.</p><p>The slider illustrates the rule with invented records. The repository tests historical membership and corporate actions on fixtures.</p></div>
+<div><small>02 &nbsp; / &nbsp; Reliability</small><h2>Keep the original</h2>
+<p>Raw files stay intact. The importer recognizes three formats and stops on an unfamiliar one. The curated tables get published together so an analyst never reads half an update.</p>
+<p>When a security is excluded, I want to see every reason. <a href="https://github.com/DhruvJ2k4/platform/blob/main/src/quant/curate/universe.py">Read the universe builder ↗</a></p>
+<a href="https://github.com/DhruvJ2k4/platform/blob/main/tests/golden/test_golden_universe.py" class="action">Inspect a test case ↗</a></div></section>
+<a class="wrap next" href="/work/squadwriter/"><small>Next project</small><h2>SquadWriter →</h2></a>
+</article></main>
+<footer id="contact"><div class="wrap"><small>Get in touch</small>
+<h2>What are you building?</h2><p>I’m interested in product engineering and forward-deployed roles where I can work directly with the people using the software.</p>
+<a class="action" href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/">Connect on LinkedIn ↗</a><a class="inline" href="https://github.com/DhruvJ2k4">GitHub ↗</a>
+<div class="bottom"><span>Dhruv Jadav</span><a href="#top">Back to top ↑</a></div></div></footer>
+<script src="/main.js"></script>
+</body></html>

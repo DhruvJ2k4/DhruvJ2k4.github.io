@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" id="top"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiments — Dhruv Jadav</title>
+<meta name="description" content="Interactive studies in synthetic lending data, computer vision and sound. Change a model threshold, fold a finger or inspect a recording.">
+<link rel="canonical" href="https://dhruvj2k4.github.io/lab/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Experiments — Dhruv Jadav">
+<meta property="og:description" content="Interactive studies in synthetic lending data, computer vision and sound. Change a model threshold, fold a finger or inspect a recording.">
+<meta property="og:url" content="https://dhruvj2k4.github.io/lab/">
+<meta property="og:image" content="https://dhruvj2k4.github.io/img/research.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f1">
+<link rel="icon" href="/img/icon.svg">
+<link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab.css">
+</head>
+<body><a href="#main" class="skip">Skip to content</a>
+<header class="wrap"><a class="brand" href="/"><img src="/img/icon.svg" width="43" height="38" alt="">Dhruv Jadav</a>
+<nav aria-label="Main"><a href="/#work">Work</a><a href="/lab/">Lab</a><a href="/#about">About</a><a href="https://github.com/DhruvJ2k4">GitHub ↗</a></nav></header>
+<main id="main">
+<div class="wrap casehead"><small>Research &nbsp; / &nbsp; Experiments</small><h1>Inside the lab</h1>
+<p>Three questions to take apart. Try a control, then follow the link to the code behind it.</p>
+<nav class="jump" aria-label="Experiments"><a href="#loans">Lending models ↓</a><a href="#signs">Hand tracking ↓</a><a href="#hat">Video tests ↓</a></nav></div>
+<section id="loans" class="lab w-bias" aria-labelledby="loans-h">
+  <h2 id="loans-h">Can equal approval rates be misleading?</h2>
+  <p class="why">I made 50,000 pretend applicants with unfairness built in, then trained four models on them. In that data, 228 men and 5 women in every 1,000 got a loan. Each mark represents one person. Pick a model, then choose how sure it has to be before it says yes.</p>
+  <p class="say" aria-live="polite"></p>
+  <div class="under">
+    <fieldset class="controls">
+      <legend class="sr">Model</legend>
+      <button type="button" data-model="random_forest" aria-pressed="true">Random forest</button>
+      <button type="button" data-model="decision_tree" aria-pressed="false">Decision tree</button>
+      <button type="button" data-model="gradient_boosting" aria-pressed="false">Gradient boosting</button>
+      <button type="button" data-model="logistic_regression" aria-pressed="false">Logistic regression</button>
+    </fieldset>
+    <label class="slider"><span>Decision threshold <b class="sure">50%</b></span><input type="range" min="0" max="100" value="50"></label>
+  </div>
+  <div class="groups">
+    <div class="people"><p><b>0</b> of 1,000 men</p><canvas role="img" aria-label="1,000 men, one letter each"></canvas></div>
+    <div class="people"><p><b>0</b> of 1,000 women</p><canvas role="img" aria-label="1,000 women, one letter each"></canvas></div>
+  </div>
+  <p class="key"><span class="k-yes">●</span> the model says yes <span class="k-was">●</span> got a loan in the data <span class="k-no">●</span> turned down</p>
+  <p class="links"><a href="https://github.com/DhruvJ2k4/Bias_Detection_Mitigation-ResearchPaper" target="_blank" rel="noopener">Read the study</a> The numbers come from running its code on 10,000 people the models hadn't seen. For the forest, “sure” means how many of its 100 trees say yes.</p>
+</section>
+<section id="signs" class="wrap story">
+<div><small>Computer vision &nbsp; / &nbsp; ASL letters</small><h2>What makes a V?</h2>
+<p>MediaPipe locates 21 points on a hand. I use their relative positions to classify 24 static ASL letters. J and Z need motion. Try folding fingers on this simplified hand and watch the rules respond.</p>
+<a href="https://github.com/DhruvJ2k4/ASL_alphabets/blob/main/app.py">Read the classifier ↗</a></div>
+<div class="hand"><canvas width="800" height="460" aria-label="Interactive hand landmarks. Use the finger controls below."></canvas><output aria-live="polite" id="letter"></output><div class="buttons"></div></div></section>
+<section id="hat" class="lab w-words" aria-labelledby="hat-h">
+  <h2 id="hat-h">When should a model stay quiet?</h2>
+  <p class="why">My ASL word classifier takes ten frames at a time. I tested it on clips with no signer. Select a clip to inspect a recorded prediction across the 20 possible words. The score measures model confidence, not accuracy.</p>
+  <p class="say" aria-live="polite"></p>
+  <div class="scene" role="img" aria-label="What the sign reader was shown, and the word it answered"><canvas></canvas></div>
+  <div class="under">
+    <fieldset class="controls eight">
+      <legend class="sr">What to show it</legend>
+      <button type="button" data-clip="noise" aria-pressed="true">Random dots</button>
+      <button type="button" data-clip="black" aria-pressed="false">Pitch black</button>
+      <button type="button" data-clip="white" aria-pressed="false">Pure white</button>
+      <button type="button" data-clip="ball" aria-pressed="false">A ball</button>
+      <button type="button" data-clip="rain" aria-pressed="false">Rain</button>
+      <button type="button" data-clip="sun" aria-pressed="false">A sunset</button>
+      <button type="button" data-clip="stripes" aria-pressed="false">Stripes</button>
+      <button type="button" data-clip="checks" aria-pressed="false">Checks</button>
+    </fieldset>
+    <p class="links"><a href="https://github.com/DhruvJ2k4/ASL_liveWordsRecognition_webSockets" target="_blank" rel="noopener">Read the sign reader</a> I ran these clips through the real model and wrote down its answers. It isn't running on this page.</p>
+  </div>
+</section>
+<div class="wrap story"><h2>More notebooks &amp; prototypes</h2><div><p><a href="https://github.com/DhruvJ2k4/Query_Anomaly_detector">Query anomaly detection ↗</a><br>Implementing PCA and K-means in NumPy to explore 12,613 queries.</p>
+<p><a href="https://github.com/DhruvJ2k4/Happy.me-Chatbot">Happy.me ↗</a><br>A student project exploring facial-expression categories as input to a chat interface.</p>
+<p><a href="/work/guitar/">Guitar pitch detection →</a><br>Find the repeat in a sample and compare the benchmark results.</p></div></div></main>
+<footer id="contact"><div class="wrap"><small>Get in touch</small>
+<h2>What are you building?</h2><p>I’m interested in product engineering and forward-deployed roles where I can work directly with the people using the software.</p>
+<a class="action" href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/">Connect on LinkedIn ↗</a><a class="inline" href="https://github.com/DhruvJ2k4">GitHub ↗</a>
+<div class="bottom"><span>Dhruv Jadav</span><a href="#top">Back to top ↑</a></div></div></footer>
+<script src="/core.js"></script>
+<script src="/recorded.js"></script>
+<script src="/field.js"></script>
+<script src="/labs.js"></script>
+<script src="/main.js"></script>
+</body></html>

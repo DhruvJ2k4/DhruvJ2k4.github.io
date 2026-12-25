@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" id="top"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ElectricGuitar101 — Dhruv Jadav</title>
+<meta name="description" content="An electric guitar teacher that runs in your browser. I built a tuner that turns pitch into a small instruction, like “Tighten a little.”">
+<link rel="canonical" href="https://dhruvj2k4.github.io/work/guitar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ElectricGuitar101 — Dhruv Jadav">
+<meta property="og:description" content="An electric guitar teacher that runs in your browser. I built a tuner that turns pitch into a small instruction, like “Tighten a little.”">
+<meta property="og:url" content="https://dhruvj2k4.github.io/work/guitar/">
+<meta property="og:image" content="https://dhruvj2k4.github.io/img/guitar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf8f1">
+<link rel="icon" href="/img/icon.svg">
+<link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab.css">
+</head>
+<body><a href="#main" class="skip">Skip to content</a>
+<header class="wrap"><a class="brand" href="/"><img src="/img/icon.svg" width="43" height="38" alt="">Dhruv Jadav</a>
+<nav aria-label="Main"><a href="/#work">Work</a><a href="/lab/">Lab</a><a href="/#about">About</a><a href="https://github.com/DhruvJ2k4">GitHub ↗</a></nav></header>
+<main id="main">
+<article class="case guitar"><div class="wrap casehead"><small><a href="/#work">Work</a> &nbsp; / &nbsp; 01 &nbsp; / &nbsp; ElectricGuitar101</small>
+<h1>Which way do I turn the peg?</h1><p>An electric guitar teacher that runs in your browser. I built a tuner that turns pitch into a small instruction, like “Tighten a little.”</p></div>
+
+<section id="slide" class="lab w-slide" aria-labelledby="slide-h">
+  <h2 id="slide-h">Find the repeat.</h2>
+  <p class="why">A string repeats itself while it rings. My guitar app takes 29 ms of sound and slides a copy along it. The first place they line up is the note. Drag the wave and find it yourself.</p>
+  <p class="say" aria-live="polite"></p>
+  <div class="scene" role="img" aria-label="A sound wave with a copy sliding over it, and under it how well the two fit at every distance"><canvas></canvas></div>
+  <input class="wide" type="range" min="1" max="630" value="60" aria-label="How far the copy has moved, in samples">
+  <div class="under">
+    <fieldset class="controls">
+      <legend class="sr">Pluck a string</legend>
+      <button type="button" data-hz="82.41" aria-pressed="false" aria-label="Pluck the low E string">E</button>
+      <button type="button" data-hz="110" aria-pressed="true" aria-label="Pluck the A string">A</button>
+      <button type="button" data-hz="146.83" aria-pressed="false" aria-label="Pluck the D string">D</button>
+      <button type="button" data-hz="196" aria-pressed="false" aria-label="Pluck the G string">G</button>
+      <button type="button" data-hz="246.94" aria-pressed="false" aria-label="Pluck the B string">B</button>
+      <button type="button" data-hz="329.63" aria-pressed="false" aria-label="Pluck the high e string">e</button>
+    </fieldset>
+    <div class="controls">
+      <button type="button" class="find">Let the app find it</button>
+      <button type="button" class="mic" aria-pressed="false" hidden>Use my own guitar</button>
+    </div>
+    <p class="links"><a href="https://github.com/DhruvJ2k4/ElectricGuitar101/blob/main/app/lab/_dsp/pitch.ts" target="_blank" rel="noopener">Read the detector</a> Try the sample strings or opt in to your mic. Audio stays on this device.</p>
+  </div>
+</section>
+<section class="wrap story" id="measurements"><div><small>01 &nbsp; / &nbsp; The instrument</small><h2>From sound to a steady needle</h2>
+<p>An A string rings at 110 Hz. If the microphone samples it 44,100 times a second, a cycle is about 401 samples long. The detector looks for that repeat, then the tuner decides what to show.</p>
+<p>The tricky part is the display. On 112 sustained notes recorded with a mic, tuner mode reduced the median spread of the needle from 7.9 to 5.1 cents. Median error went from 1.2 to 2.0 cents. <a href="https://github.com/DhruvJ2k4/ElectricGuitar101/blob/main/docs/audio/w1-tuner-steadiness.json">See the tradeoff ↗</a></p></div>
+<figure><img src="/img/tuner.jpg" alt="The A string is 13 cents flat and the tuner says Tighten a little."><figcaption>ElectricGuitar101 · Test tone in the real tuner</figcaption></figure></section>
+<section class="wrap story"><div><small>02 &nbsp; / &nbsp; Measurement</small><h2>Same notes, different input</h2>
+<p>I compared two implementations with pitchy using the same 29 ms window. The table shows the share of eligible frames within 50 cents of the reference pitch.</p>
+<a href="https://github.com/DhruvJ2k4/ElectricGuitar101/tree/main/scripts/audio-eval">Reproduce the benchmark ↗</a></div>
+<div><table><caption>180 GuitarSet solo tracks</caption><thead><tr><th>Detector</th><th>Pickup</th><th>Mic</th></tr></thead><tbody><tr><th>McLeod</th><td>96.2%</td><td>93.0%</td></tr><tr><th>YIN</th><td>95.5%</td><td>92.0%</td></tr><tr><th>pitchy</th><td>95.7%</td><td>91.7%</td></tr></tbody></table>
+<figcaption>252,991 single-string frames per input · <a href="https://zenodo.org/records/3371780">GuitarSet, Xi et al.</a></figcaption><a class="action" href="https://github.com/DhruvJ2k4/ElectricGuitar101">Explore the app code ↗</a></div></section>
+<a class="wrap next" href="/work/market-data/"><small>Next project</small><h2>Market data platform →</h2></a>
+</article></main>
+<footer id="contact"><div class="wrap"><small>Get in touch</small>
+<h2>What are you building?</h2><p>I’m interested in product engineering and forward-deployed roles where I can work directly with the people using the software.</p>
+<a class="action" href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/">Connect on LinkedIn ↗</a><a class="inline" href="https://github.com/DhruvJ2k4">GitHub ↗</a>
+<div class="bottom"><span>Dhruv Jadav</span><a href="#top">Back to top ↑</a></div></div></footer>
+<script src="/core.js"></script>
+<script src="/pitch.js"></script>
+<script src="/field.js"></script>
+<script src="/labs.js"></script>
+<script src="/main.js"></script>
+</body></html>

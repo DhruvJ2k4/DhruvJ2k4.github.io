@@ -1,5 +1,5 @@
 // A picture made of letters. Paint light and dark onto a small hidden canvas,
-// and every cell of it becomes one character of a project's source code.
+// and every cell of it becomes a mark in the lab display.
 (() => {
   const { lerp, softLayer } = Demos;
 
@@ -14,7 +14,7 @@
     bias: ["#16402b", "#3f7a58", "#e9ffe6"],
     words: ["#063f5c", "#1d6d92", "#d9f5ff"],
   };
-  const TEXT = { slide: "guitar" }; // worlds that borrow another one's code
+  const marks = { slide: "~~~~~~  ...", bias: "o", words: "#+." };
 
   const EMPTY = 0, QUIET = 1, BRIGHT = 8, SOLID = 9; // SOLID is a filled cell with its letter cut out
   const LEVELS = 10;
@@ -132,7 +132,7 @@
       const { to, cols, rows, cw, ch, dpr, shown, hole, levels } = this;
       const names = Object.keys(WORLDS);
       const side = [a, b].map((id) => {
-        const text = CODE[TEXT[id] ?? id];
+        const text = marks[id];
         return { levels: levels[id], sheet: sheet(id, cw, ch), text, dense: text.replace(/ /g, ""), key: names.indexOf(id) * 10000 };
       });
       for (let y = 0, i = 0; y < rows; y++)

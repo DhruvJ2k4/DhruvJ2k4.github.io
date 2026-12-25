@@ -1,31 +1,46 @@
-<p><a href="https://dhruvj2k4.github.io"><img src="img/preview.jpg" width="100%" alt="The opening of my site, with a guitar neck and the note A2 drawn out of source code"></a></p>
+# Dhruv Jadav · Product engineering
 
-My site, where you can play with what I've built: **[dhruvj2k4.github.io](https://dhruvj2k4.github.io)**
+[![Dhruv Jadav, audio, data and applied AI](img/preview.jpg)](https://dhruvj2k4.github.io/)
 
-Pluck a string, slide a sound wave until you find the note, or show my sign reader some rain and see which word it thinks that is. Every picture is drawn in the source code of the project it's about.
+**[Open the portfolio](https://dhruvj2k4.github.io/)** · [Research and experiments](https://dhruvj2k4.github.io/lab/)
 
-## How it works
+Pluck a string on the illustrated guitar, move the close of a trading day, review a revision or follow the evidence behind an AI answer.
 
-There's no framework and no build step. To run it, start any small web server in this folder and open the address it prints:
+## Inside the demonstrations
 
-```bash
-python3 -m http.server
+| Case | What runs in the browser |
+|---|---|
+| [ElectricGuitar101](https://dhruvj2k4.github.io/work/guitar/) | Synthesize a string and estimate its pitch locally. The detail page also accepts opt-in microphone input. |
+| [Market data](https://dhruvj2k4.github.io/work/market-data/) | Replay five fictional closes with an announcement date and an effective date. |
+| [SquadWriter](https://dhruvj2k4.github.io/work/squadwriter/) | Compare two sample versions of one rule without opening the team workspace. |
+| [AI systems](https://dhruvj2k4.github.io/work/ai-systems/) | Step through curated paths in a paper and evaluate a sample conversation. No inference service or user data is required. |
+| [Lab](https://dhruvj2k4.github.io/lab/) | Explore recorded predictions from the loan and signing projects and run a simplified landmark classifier locally. |
+
+## Run locally
+
+Serve the repository root so the absolute URLs resolve the same way as on GitHub Pages.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-| Read first | What's in it |
-|---|---|
-| [`field.js`](field.js) | Turns light and dark into characters of source code, about 170 lines |
-| [`pitch.js`](pitch.js) | The note detector from [ElectricGuitar101](https://github.com/DhruvJ2k4/ElectricGuitar101) |
-| [`labs.js`](labs.js) | The three pieces to take apart: the wave, the loans and the sign reader |
-| [`opener.js`](opener.js), [`core.js`](core.js) | The opening, and its five small demos |
+Open `http://127.0.0.1:8000/`. No install, API keys or build step.
 
-## What's real and what isn't
+- [instrument.js](instrument.js) connects the illustration to [audio synthesis](core.js) and [McLeod pitch detection](pitch.js).
+- [main.js](main.js) handles the case interactions, visibility and legacy deep links.
+- [labs.js](labs.js) draws the wave, lending outcomes and test clips with [field.js](field.js) and [recorded.js](recorded.js).
+- Each case lives in its own directory under [work](work). GitHub Pages serves the root of `main`.
 
-| On the page | Where it comes from |
-|---|---|
-| The note you find | Worked out live in your browser, by the detector the guitar app uses. If you play your own guitar into it, the sound stays on your device |
-| The loan numbers and the sign reader's answers | Recorded in December 2026 by running each project's own code. They're in [`recorded.js`](recorded.js) |
-| The map of ideas | Drawn by hand, from one paper |
-| The trading desk | Made up: the prices, the companies and the log. The project's code is private |
+For a quick check, play the A string, step from Tuesday to Friday, compare the two revisions and select “Word order” in the paper example. Try keyboard-only navigation and reduced motion as well.
 
-The fonts are [Mona Sans](https://github.com/github/mona-sans) and [Spline Sans Mono](https://github.com/SorkinType/SplineSansMono), both under the SIL Open Font License, which is in [`fonts/`](fonts).
+Mona Sans and Spline Sans Mono are distributed under the SIL Open Font License. See [fonts](fonts).
+
+### Browser checks
+
+The optional [Playwright checks](tests/portfolio.py) start a temporary local server and exercise the interactions at five widths, including reduced motion.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/portfolio.py
+```
