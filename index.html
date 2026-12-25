@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dhruv, software you can play with</title>
+<meta name="claude:search" content="A personal project site. Five projects drawn in their own source code, a guitar note you take apart by hand, a loan model that rejects everybody, a sign reader that sees things, and a list of everything made so far.">
+<meta name="description" content="I build software that hears, sees, reads, remembers and decides. Play with it here.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b0c1d">
+<link rel="canonical" href="https://dhruvj2k4.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dhruvj2k4.github.io/">
+<meta property="og:title" content="dhruv, software you can play with">
+<meta property="og:description" content="Pluck a string, slide a sound wave, or show a sign reader the rain.">
+<meta property="og:image" content="https://dhruvj2k4.github.io/img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<section id="open" class="open" aria-label="Five projects to play with">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <header class="who">
+    <h1 id="who"><span class="clear">I'm dhruv. I build software that </span><a class="clear" href="#guitar">hears</a>, <a class="clear" href="#signs">sees</a>, <a class="clear" href="#graph">reads</a>, <a class="clear" href="#prompts">remembers</a> <span class="clear">and </span><a class="clear" href="#trades">decides</a>.</h1>
+    <button id="sound" class="clear" type="button">Sound on</button>
+  </header>
+  <div class="reel" id="reel" tabindex="-1"></div>
+</section>
+
+<section id="slide" class="lab w-slide" aria-labelledby="slide-h">
+  <h2 id="slide-h">Slide it until it fits</h2>
+  <p class="why">A string repeats itself while it rings. My guitar app takes 29 ms of sound and slides a copy along it. The first place they line up is the note. Drag the wave and find it yourself.</p>
+  <p class="say"></p>
+  <div class="scene" role="img" aria-label="A sound wave with a copy sliding over it, and under it how well the two fit at every distance"><canvas></canvas></div>
+  <input class="wide" type="range" min="1" max="630" value="60" aria-label="How far the copy has moved, in samples">
+  <div class="under">
+    <fieldset class="controls">
+      <legend class="sr">Pluck a string</legend>
+      <button type="button" data-hz="82.41" aria-pressed="false" aria-label="Pluck the low E string">E</button>
+      <button type="button" data-hz="110" aria-pressed="true" aria-label="Pluck the A string">A</button>
+      <button type="button" data-hz="146.83" aria-pressed="false" aria-label="Pluck the D string">D</button>
+      <button type="button" data-hz="196" aria-pressed="false" aria-label="Pluck the G string">G</button>
+      <button type="button" data-hz="246.94" aria-pressed="false" aria-label="Pluck the B string">B</button>
+      <button type="button" data-hz="329.63" aria-pressed="false" aria-label="Pluck the high e string">e</button>
+    </fieldset>
+    <div class="controls">
+      <button type="button" class="find">Let the app find it</button>
+      <button type="button" class="mic" aria-pressed="false" hidden>Use my own guitar</button>
+    </div>
+    <p class="links"><a href="https://github.com/DhruvJ2k4/ElectricGuitar101/blob/main/app/lab/_dsp/pitch.ts" target="_blank" rel="noopener">Read the detector</a> It's right on 96.2% of notes played straight in, and 93.0% through a room mic.</p>
+  </div>
+</section>
+
+<section id="loans" class="lab w-bias" aria-labelledby="loans-h">
+  <h2 id="loans-h">The fairest loan model rejected everybody</h2>
+  <p class="why">I made 50,000 pretend applicants with unfairness built in, then trained four models on them. In that data, 228 men and 5 women in every 1,000 got a loan. Each letter here is one person. Pick a model, then choose how sure it has to be before it says yes.</p>
+  <p class="say" aria-live="polite"></p>
+  <div class="under">
+    <fieldset class="controls">
+      <legend class="sr">Model</legend>
+      <button type="button" data-model="random_forest" aria-pressed="true">Random forest</button>
+      <button type="button" data-model="decision_tree" aria-pressed="false">Decision tree</button>
+      <button type="button" data-model="gradient_boosting" aria-pressed="false">Gradient boosting</button>
+      <button type="button" data-model="logistic_regression" aria-pressed="false">Logistic regression</button>
+    </fieldset>
+    <label class="slider"><span>How sure it must be: <b class="sure">50%</b></span><input type="range" min="0" max="100" value="50"></label>
+  </div>
+  <div class="groups">
+    <div class="people"><p><b>0</b> of 1,000 men</p><canvas role="img" aria-label="1,000 men, one letter each"></canvas></div>
+    <div class="people"><p><b>0</b> of 1,000 women</p><canvas role="img" aria-label="1,000 women, one letter each"></canvas></div>
+  </div>
+  <p class="key"><span class="k-yes">a</span> the model says yes <span class="k-was">a</span> got a loan in the data <span class="k-no">a</span> turned down</p>
+  <p class="links"><a href="https://github.com/DhruvJ2k4/Bias_Detection_Mitigation-ResearchPaper" target="_blank" rel="noopener">Read the study</a> The numbers come from running its code on 10,000 people the models hadn't seen. For the forest, “sure” means how many of its 100 trees say yes.</p>
+</section>
+
+<section id="hat" class="lab w-words" aria-labelledby="hat-h">
+  <h2 id="hat-h">Pure noise is the sign for “hat”</h2>
+  <p class="why">My sign reader watches ten webcam frames and names one of 20 words. Nobody ever taught it what “no sign” looks like. So show it something that isn't one.</p>
+  <p class="say" aria-live="polite"></p>
+  <div class="scene" role="img" aria-label="What the sign reader was shown, and the word it answered"><canvas></canvas></div>
+  <div class="under">
+    <fieldset class="controls eight">
+      <legend class="sr">What to show it</legend>
+      <button type="button" data-clip="noise" aria-pressed="true">Random dots</button>
+      <button type="button" data-clip="black" aria-pressed="false">Pitch black</button>
+      <button type="button" data-clip="white" aria-pressed="false">Pure white</button>
+      <button type="button" data-clip="ball" aria-pressed="false">A ball</button>
+      <button type="button" data-clip="rain" aria-pressed="false">Rain</button>
+      <button type="button" data-clip="sun" aria-pressed="false">A sunset</button>
+      <button type="button" data-clip="stripes" aria-pressed="false">Stripes</button>
+      <button type="button" data-clip="checks" aria-pressed="false">Checks</button>
+    </fieldset>
+    <p class="links"><a href="https://github.com/DhruvJ2k4/ASL_liveWordsRecognition_webSockets" target="_blank" rel="noopener">Read the sign reader</a> I ran these clips through the real model and wrote down its answers. It isn't running on this page.</p>
+  </div>
+</section>
+
+<section id="made" class="made" aria-labelledby="made-h">
+  <h2 id="made-h">Everything I've made</h2>
+
+  <details class="band w-guitar" name="made">
+    <summary><span class="name">ElectricGuitar101</span><span class="what">Listens to you play and marks every note</span><span class="when">Building now</span><code data-code="guitar" aria-hidden="true"></code></summary>
+    <div class="inside">
+      <img src="img/guitar.jpg" width="1700" height="1062" loading="lazy" alt="A lesson in the guitar app, with a tab to play along to">
+      <div>
+        <p>A guitar teacher for complete beginners. Play into your phone or laptop and it marks each note: clean, early, late, wrong fret, or missed. All the listening happens on your own device.</p>
+        <p>The tuner and the first lessons work. Nobody has learned guitar with it yet, and it isn't hosted anywhere.</p>
+        <p class="go"><a href="https://github.com/DhruvJ2k4/ElectricGuitar101" target="_blank" rel="noopener">See the code</a><a href="#guitar" data-open="guitar">Play its strings</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="band w-trades" name="made">
+    <summary><span class="name">Trading desk</span><span class="what">Picks shares on practice money</span><span class="when">Building now</span><code data-code="trades" aria-hidden="true"></code></summary>
+    <div class="inside">
+      <div>
+        <p>A program that picks Indian shares by itself, on practice money, and writes down why it bought or sold each one.</p>
+        <p>It started this month, so it's too early to say if it's any good. The code is private. The replay at the top of this page uses made-up prices and companies.</p>
+        <p class="go"><a href="#trades" data-open="trades">Play the replay</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="band w-market" name="made">
+    <summary><span class="name">Market data platform</span><span class="what">Knows what was public on any past day</span><span class="when">August 2026, paused</span><code data-code="market" aria-hidden="true"></code></summary>
+    <div class="inside">
+      <img src="img/how-market.svg" width="900" height="560" loading="lazy" alt="How price files are cleaned and kept with the date each fact became known">
+      <div>
+        <p>If you test an idea on old share prices, it's easy to cheat by accident and use something nobody knew yet. Here every fact carries the date it became known, so the past stays the past.</p>
+        <p>The data layer works. The trading engine meant to sit on top is designed and not built.</p>
+        <p class="go"><a href="https://github.com/DhruvJ2k4/platform" target="_blank" rel="noopener">See the code</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="band w-prompts" name="made">
+    <summary><span class="name">squadwriter</span><span class="what">Keeps every version of a prompt</span><span class="when">June 2026, team tool</span><code data-code="prompts" aria-hidden="true"></code></summary>
+    <div class="inside">
+      <img src="img/prompts.jpg" width="1400" height="1360" loading="lazy" alt="Two versions of a sample prompt side by side, with the changed words marked">
+      <div>
+        <p>A shared editor for the long instructions you give an AI. My team at work writes these together, so it keeps every version, shows which words changed, and lets people suggest edits without overwriting each other.</p>
+        <p>The picture shows the real editor with a sample prompt in it.</p>
+        <p class="go"><a href="https://github.com/DhruvJ2k4/squadwriter" target="_blank" rel="noopener">See the code</a><a href="#prompts" data-open="prompts">Slide through versions</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="band w-bots" name="made">
+    <summary><span class="name">bot-conversation-lab</span><span class="what">Two bots talk, a third one marks it</span><span class="when">May 2026, team tool</span><code data-code="bots" aria-hidden="true"></code></summary>
+    <div class="inside">
+      <img src="img/bots.jpg" width="1700" height="1062" loading="lazy" alt="A finished conversation between a bot and a pretend customer, with three scores">
+      <div>
+        <p>Before a chatbot talks to real people, let it talk to pretend ones. You write the bot, a few customer personalities and what a good chat looks like. The lab plays out the conversations and scores each one.</p>
+        <p>This repo is the control room. The engine that runs the bots isn't in it, and the chat in the picture is one I made up.</p>
+        <p class="go"><a href="https://github.com/DhruvJ2k4/bot-conversation-lab" target="_blank" rel="noopener">See the code</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="band w-words" name="made">
+    <summary><span class="name">ASL live words</span><span class="what">Reads 20 signed words from a webcam</span><span class="when">November 2025</span><code data-code="words" aria-hidden="true"></code></summary>
+    <div class="inside">
+      <img src="img/how-words.svg" width="900" height="430" loading="lazy" alt="Ten webcam frames go into a network, which returns one word of 20 if it scores more than 0.50">
+      <div>
+        <p>Sign a word at your webcam and this says which one it saw, while you're still moving. The meaning is in the movement, so it reads the last ten frames together.</p>
+        <p>It would rather guess than stay quiet, as you may have seen above. I haven't measured how often it's right.</p>
+        <p class="go"><a href="https://github.com/DhruvJ2k4/ASL_liveWordsRecognition_webSockets" target="_blank" rel="noopener">See the code</a><a href="#hat">Show it something odd</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="band w-signs" name="made">
+    <summary><span class="name">ASL alphabets</span><span class="what">Reads 24 signed letters from a webcam</span><span class="when">November 2025</span><code data-code="signs" aria-hidden="true"></code></summary>
+    <div class="inside">
+      <img src="img/how-signs.svg" width="900" height="470" loading="lazy" alt="Four hands with their 21 points, signing V, W, L and Y">
+      <div>
+        <p>There's no trained model for the letters. Something else finds 21 points on your hand, and then plain rules look at which fingers are up, which are bent, and where the thumb is.</p>
+        <p>J and Z are missing, because they're drawn in the air and this looks at one still picture at a time.</p>
+        <p class="go"><a href="https://github.com/DhruvJ2k4/ASL_alphabets" target="_blank" rel="noopener">See the code</a><a href="#signs" data-open="signs">Fold the fingers</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="band w-graph" name="made">
+    <summary><span class="name">KnowledgeGraph-RAG</span><span class="what">Answers questions about your PDFs</span><span class="when">July 2025, prototype</span><code data-code="graph" aria-hidden="true"></code></summary>
+    <div class="inside">
+      <img src="img/how-graph.svg" width="900" height="560" loading="lazy" alt="PDFs are cut into chunks, a language model lists the ideas in each, and the best chunks go into one answer">
+      <div>
+        <p>Upload a few PDFs, ask a question, and get one answer with the page it came from. It searches by meaning, and also by which ideas the documents share.</p>
+        <p>It needs your own database and AI key to run. I don't know yet whether the map of ideas beats plain search.</p>
+        <p class="go"><a href="https://github.com/DhruvJ2k4/KnowledgeGraph-RAG" target="_blank" rel="noopener">See the code</a><a href="#graph" data-open="graph">Ask the paper</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="band w-bias" name="made">
+    <summary><span class="name">Bias in loan models</span><span class="what">Shows how models copy unfairness</span><span class="when">July 2025, research</span><code data-code="bias" aria-hidden="true"></code></summary>
+    <div class="inside">
+      <img src="img/how-bias.svg" width="900" height="590" loading="lazy" alt="Loans approved per 1,000 men and per 1,000 women, in the data and by each of four models">
+      <div>
+        <p>What happens when you train a model on decisions that were unfair to begin with? The tree, the forest and the boosting model are written by hand, so every step can be read.</p>
+        <p>It measures the unfairness. It doesn't fix it yet.</p>
+        <p class="go"><a href="https://github.com/DhruvJ2k4/Bias_Detection_Mitigation-ResearchPaper" target="_blank" rel="noopener">See the code</a><a href="#loans">Try the models</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="band w-query" name="made">
+    <summary><span class="name">Query anomaly detector</span><span class="what">Finds worrying searches without labels</span><span class="when">July 2025</span><code data-code="query" aria-hidden="true"></code></summary>
+    <div class="inside">
+      <img src="img/how-query.svg" width="900" height="470" loading="lazy" alt="12,613 queries were cleaned and turned into numbers, then grouped, and 900 were flagged">
+      <div>
+        <p>Given 12,613 search queries and no labels, which ones look dangerous? This groups them by what they say, finds the group where the worrying ones gather, and flags it.</p>
+        <p>There's no answer key, so I can't say how often it's right.</p>
+        <p class="go"><a href="https://github.com/DhruvJ2k4/Query_Anomaly_detector" target="_blank" rel="noopener">See the notebooks</a></p>
+      </div>
+    </div>
+  </details>
+
+  <details class="band w-happy" name="made">
+    <summary><span class="name">Happy.me</span><span class="what">Reads your mood before it replies</span><span class="when">July 2025, student project</span><code data-code="happy" aria-hidden="true"></code></summary>
+    <div class="inside">
+      <img src="img/how-happy.svg" width="900" height="470" loading="lazy" alt="Ten photos, then a model reads one of seven moods, the most common wins, and Gemini writes the reply">
+      <div>
+        <p>A chat companion that looks at your face before it answers. One photo can catch you mid-blink, so it takes ten and goes with the mood it saw most.</p>
+        <p>You can't run the whole thing yet, because one trained file is missing. It isn't medical advice or therapy.</p>
+        <p class="go"><a href="https://github.com/DhruvJ2k4/Happy.me-Chatbot" target="_blank" rel="noopener">See the code</a></p>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="end w-guitar" aria-labelledby="end-h">
+  <h2 id="end-h">Say hello</h2>
+  <p>Played with something? I'd like to know what happened, above all if it broke.</p>
+  <p class="go"><a href="https://github.com/DhruvJ2k4/DhruvJ2k4/issues/new" target="_blank" rel="noopener">Tell me what happened</a><a href="https://github.com/DhruvJ2k4" target="_blank" rel="noopener">See all of it on GitHub</a></p>
+</section>
+
+</main>
+<script src="core.js"></script>
+<script src="code.js"></script>
+<script src="recorded.js"></script>
+<script src="pitch.js"></script>
+<script src="field.js"></script>
+<script src="opener.js"></script>
+<script src="labs.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
