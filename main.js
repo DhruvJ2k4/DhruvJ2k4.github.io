@@ -38,6 +38,8 @@
 
   function start() {
     running.forEach((p) => p.resize());
+    // the pictures have their real heights now, so a link to one section can land in the right place
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
     running.forEach((p) => watch.observe(p.root));
     last = performance.now();
     requestAnimationFrame(frame);
