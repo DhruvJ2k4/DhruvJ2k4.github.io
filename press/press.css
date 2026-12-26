@@ -87,6 +87,9 @@ h3 {
   position: absolute;
   inset: 0;
 }
+.handset > * {
+  pointer-events: none;
+}
 .shell {
   filter: drop-shadow(10px 23px 20px #6c2d4428);
   background: center/contain no-repeat url(receiver.webp);
@@ -144,31 +147,14 @@ em {
   font-weight: 510;
 }
 .rubber {
-  width: 1.72em;
-  height: 1.26em;
-  display: grid;
-  place-items: center;
-  background: #632499;
-  color: #ffb8cd;
-  border-radius: 60%;
-  font-weight: 790;
-  letter-spacing: -0.1em;
-  font-size: clamp(80px, 10vw, 182px);
-  transform: rotate(-11deg);
+  display: block;
+  width: 1.26em;
   margin: 0 0 38px;
-  line-height: 1;
-  padding-bottom: 0.18em;
+  border-radius: 50%;
+  transform: rotate(-9deg);
   box-shadow:
-    0 0 0 4px #fff5d7,
-    0 0 0 6px #632499;
-}
-.rubber span {
-  position: absolute;
-  right: -0.5em;
-  top: 0;
-  color: #f34824;
-  font-size: 0.66em;
-  line-height: 1;
+    0 0 0 5px #fff5d7,
+    0 0 0 7px #451948;
 }
 .topics {
   display: grid;
@@ -216,13 +202,10 @@ em {
   flex: 1;
   min-width: 0;
 }
-#open .stage {
-  touch-action: none;
-}
 #open .reel {
   overflow: hidden;
 }
-#open a {
+#open .about a {
   text-decoration: underline;
 }
 #field {
@@ -388,15 +371,11 @@ em {
 .skip:focus {
   top: 0.6em;
 }
-.deck {
-  scroll-snap-type: y mandatory;
-}
 .panelPage {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   position: relative;
   min-height: 100vh;
-  min-height: 100dvh;
+  /* Keep the page stationary as mobile browser controls collapse. */
+  min-height: 100svh;
   overflow: clip;
   outline: none;
 }
@@ -404,8 +383,8 @@ em {
   display: grid;
   grid-template-rows: auto 1fr auto;
   align-items: center;
-  padding: clamp(15px, 4dvh, 56px) var(--space);
-  gap: 2dvh;
+  padding: clamp(15px, 4svh, 56px) var(--space);
+  gap: 2svh;
 }
 .between,
 .edge,
@@ -468,7 +447,7 @@ em {
   flex-direction: column;
 }
 #hello header {
-  padding: clamp(14px, 3.6dvh, 42px) var(--space) 0;
+  padding: clamp(14px, 3.6svh, 42px) var(--space) 0;
   z-index: 3;
 }
 .logo {
@@ -494,12 +473,12 @@ em {
   flex: 1;
   display: flex;
   align-items: center;
-  padding: 3dvh var(--space) 9dvh;
+  padding: 3svh var(--space) 9svh;
 }
 .art {
   bottom: 50%;
   transform: translateY(47%);
-  width: min(58vw, 91dvh);
+  width: min(58vw, 91svh);
 }
 .intro {
   z-index: 1;
@@ -515,7 +494,7 @@ em {
   color: #e34619;
 }
 .intro h1 {
-  font-size: min(11.6vw, 20dvh);
+  font-size: min(11.6vw, 20svh);
   margin: 0.14em 0 0.18em -0.044em;
   line-height: 0.82;
   letter-spacing: -0.09em;
@@ -523,9 +502,8 @@ em {
 .bio,
 .invite p,
 .balance p,
-.bind p,
 .voicehead p {
-  font-size: clamp(17px, min(1.69vw, 3.08dvh), 32px);
+  font-size: clamp(17px, min(1.69vw, 3.08svh), 32px);
   font-weight: 530;
   max-width: 31em;
 }
@@ -537,7 +515,7 @@ em {
   flex-wrap: wrap;
   gap: 1.3em;
   font-size: clamp(12px, 1.1vw, 21px);
-  margin-top: 3.2dvh;
+  margin-top: 3.2svh;
 }
 .social a {
   border-bottom: 1.5px solid;
@@ -550,23 +528,23 @@ em {
 }
 .down {
   position: absolute;
-  bottom: 2.4dvh;
+  bottom: 2.4svh;
   left: var(--space);
   font-size: 24px;
   z-index: 1;
 }
 .note h2 {
-  font-size: min(5.4vw, 10dvh);
+  font-size: min(5.4vw, 10svh);
 }
 .note article p {
-  font-size: clamp(18px, min(2vw, 3.75dvh), 36px);
+  font-size: clamp(18px, min(2vw, 3.75svh), 36px);
 }
 .rubber {
-  font-size: min(10vw, 16dvh);
+  font-size: min(10vw, 16svh);
 }
 #open {
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
   min-height: 340px;
 }
 #open .stage {
@@ -603,11 +581,11 @@ em {
   margin: auto;
 }
 .balance h2 {
-  font-size: min(6.35vw, 10.2dvh);
-  margin: 0 0 2.6dvh;
+  font-size: min(6.35vw, 10.2svh);
+  margin: 0 0 2.6svh;
 }
 .paperstage {
-  width: min(85%, 54dvh);
+  width: min(85%, 54svh);
   container-type: inline-size;
 }
 .seal strong {
@@ -617,10 +595,10 @@ em {
   font-size: 3.2cqw;
 }
 .feed {
-  margin-top: 4.2dvh;
+  margin-top: 4.2svh;
 }
 .ticker {
-  margin-top: 3dvh;
+  margin-top: 3svh;
   align-items: start;
 }
 .ticker p {
@@ -639,26 +617,26 @@ em {
   font-size: clamp(27px, 3.35vw, 62px);
 }
 #objects {
-  gap: 3dvh 2vw;
+  gap: 3svh 2vw;
 }
 .desk h2 {
-  font-size: min(7.5vw, 11dvh);
-  margin-bottom: 4dvh;
+  font-size: min(7.5vw, 11svh);
+  margin-bottom: 4svh;
 }
 .printpiece svg {
-  height: 21dvh;
+  height: 21svh;
 }
 #caption {
   min-height: 4em;
   text-align: center;
 }
 .invite h2 {
-  font-size: min(14vw, 21dvh);
+  font-size: min(14vw, 21svh);
   line-height: 0.86;
   margin-left: -0.035em;
 }
 .invite p {
-  margin: 4dvh 0;
+  margin: 4svh 0;
 }
 .invite .social,
 .direct {
@@ -678,7 +656,7 @@ em {
     font-size: 1.25vw;
   }
   .pad {
-    gap: 1.6dvh;
+    gap: 1.6svh;
   }
   .notegrid {
     gap: 4%;
@@ -692,7 +670,7 @@ em {
     --space: 5.3vw;
   }
   #hello header {
-    padding-top: 2dvh;
+    padding-top: 2svh;
   }
   .logo img {
     width: min(13vw, 65px);
@@ -705,7 +683,7 @@ em {
   .splash {
     flex-direction: column;
     align-items: start;
-    padding: 3.3dvh var(--space) 0;
+    padding: 3.3svh var(--space) 0;
   }
   .art {
     position: relative;
@@ -713,7 +691,7 @@ em {
     right: auto;
     bottom: auto;
     transform: none;
-    width: min(105vw, 46dvh);
+    width: min(105vw, 46svh);
     margin: auto -8vw;
   }
   .intro {
@@ -724,15 +702,14 @@ em {
     letter-spacing: -0.065em;
   }
   .intro h1 {
-    font-size: min(21vw, 10.8dvh);
+    font-size: min(21vw, 10.8svh);
     margin: 0.15em 0 0.17em -0.036em;
   }
   .bio,
   .invite p,
   .balance p,
-  .voicehead p,
-  .bind p {
-    font-size: clamp(14px, min(4.36vw, 2.25dvh), 24px);
+  .voicehead p {
+    font-size: clamp(14px, min(4.36vw, 2.25svh), 24px);
     line-height: 1.33;
     max-width: 100%;
   }
@@ -741,7 +718,7 @@ em {
     gap: 0;
     justify-content: space-between;
     font-size: clamp(11px, 3.14vw, 18px);
-    margin-top: 2.3dvh;
+    margin-top: 2.3svh;
   }
   .social a span {
     display: none;
@@ -753,15 +730,15 @@ em {
     font-size: clamp(10px, 2.85vw, 16px);
   }
   .down {
-    bottom: 2dvh;
+    bottom: 2svh;
   }
   .notegrid,
   .balance {
     display: block;
   }
   .rubber {
-    font-size: min(24vw, 13dvh);
-    margin: 0 auto 3dvh;
+    font-size: min(24vw, 13svh);
+    margin: 0 auto 3svh;
   }
   .topics {
     display: flex;
@@ -773,20 +750,20 @@ em {
     content: none;
   }
   .note h2 {
-    font-size: min(11vw, 6dvh);
-    margin: 3dvh 0 2dvh;
+    font-size: min(11vw, 6svh);
+    margin: 3svh 0 2svh;
   }
   .note article p {
-    font-size: clamp(15px, min(4.9vw, 2.55dvh), 27px);
+    font-size: clamp(15px, min(4.9vw, 2.55svh), 27px);
   }
   .paperstage {
-    width: min(74%, 35dvh);
-    margin: 3.2dvh auto;
+    width: min(74%, 35svh);
+    margin: 3.2svh auto;
   }
   .balance h2,
   .desk h2 {
-    font-size: min(11vw, 6.45dvh);
-    margin: 0 0 1.4dvh;
+    font-size: min(11vw, 6.45svh);
+    margin: 0 0 1.4svh;
   }
   .balance h2 br {
     display: none;
@@ -796,14 +773,14 @@ em {
   }
   .ticker {
     display: block;
-    margin-top: 2dvh;
+    margin-top: 2svh;
   }
   .ticker p {
     font-size: clamp(14px, 3.8vw, 22px);
     line-height: 1.25;
   }
   .math {
-    margin-top: 1.65dvh;
+    margin-top: 1.65svh;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -824,19 +801,19 @@ em {
   }
   #market .low span {
     position: absolute;
-    top: calc(4dvh + 3em);
+    top: calc(4svh + 3em);
     font-size: 9px;
   }
   .feed {
-    margin-top: 2.5dvh;
+    margin-top: 2.5svh;
   }
   #objects {
     grid-template-columns: repeat(2, 1fr);
-    gap: 3dvh 1vw;
-    margin-top: 4dvh;
+    gap: 3svh 1vw;
+    margin-top: 4svh;
   }
   .printpiece svg {
-    height: 14dvh;
+    height: 14svh;
   }
   .printpiece {
     font-size: 3.7vw;
@@ -872,7 +849,7 @@ em {
 }
 @media (max-height: 680px) {
   .pad {
-    padding-block: 2.5dvh;
+    padding-block: 2.5svh;
   }
   .edge,
   .low,
@@ -880,43 +857,43 @@ em {
     padding-block: 0.68em;
   }
   .art {
-    width: min(55vw, 80dvh);
+    width: min(55vw, 80svh);
   }
   .splash {
-    padding-top: 2dvh;
+    padding-top: 2svh;
   }
   .down {
     font-size: 19px;
-    bottom: 1dvh;
+    bottom: 1svh;
   }
   .paperstage {
-    width: min(80%, 45dvh);
+    width: min(80%, 45svh);
   }
   #market .low span {
-    top: calc(2dvh + 3em);
+    top: calc(2svh + 3em);
   }
   .feed {
-    margin-top: 2.1dvh;
+    margin-top: 2.1svh;
   }
   .paperstage {
-    margin-block: 1dvh;
+    margin-block: 1svh;
   }
   .topics button {
     min-height: 34px;
   }
   @media (orientation: portrait) {
     .art {
-      width: min(97vw, 42dvh);
+      width: min(97vw, 42svh);
     }
     .paperstage {
-      width: 29dvh;
-      margin-block: 2.5dvh;
+      width: 29svh;
+      margin-block: 2.5svh;
     }
     .balance h2 {
-      font-size: 5.2dvh;
+      font-size: 5.2svh;
     }
     .note h2 {
-      margin-top: 1.55dvh;
+      margin-top: 1.55svh;
     }
   }
 }
@@ -937,7 +914,7 @@ em {
 }
 @media (max-width: 720px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
   #market .low span {
-    top: calc(4dvh + 3.25em);
+    top: calc(4svh + 3.25em);
     max-width: none;
   }
   .balance h2 br {
@@ -947,17 +924,17 @@ em {
     content: none;
   }
   .balance h2 {
-    font-size: min(11.2vw, 5.85dvh);
+    font-size: min(11.2vw, 5.85svh);
   }
   @media (max-height: 680px) {
     #market .low span {
-      top: calc(2.5dvh + 3em);
+      top: calc(2.5svh + 3em);
     }
     .balance h2 {
-      font-size: 5.25dvh;
+      font-size: 5.25svh;
     }
     .marketbody {
-      padding-top: 1.2dvh;
+      padding-top: 1.2svh;
     }
   }
 }
@@ -966,7 +943,7 @@ em {
     --space: 4vw;
   }
   #hello header {
-    padding-top: 1.5dvh;
+    padding-top: 1.5svh;
   }
   #hello nav,
   .edge,
@@ -976,36 +953,35 @@ em {
   .cap,
   .social,
   .topics {
-    font-size: clamp(10px, 2.7dvh, 14px);
+    font-size: clamp(10px, 2.7svh, 14px);
   }
   .logo img {
     width: 38px;
     height: auto;
   }
   .splash {
-    padding-block: 1dvh 6dvh;
+    padding-block: 1svh 6svh;
   }
   .intro {
     width: 56%;
   }
   .intro h1 {
-    font-size: 16.2dvh;
+    font-size: 16.2svh;
   }
   .bio,
   .balance p,
-  .bind p,
   .voicehead p,
   .note article p,
   .invite p,
   .ticker p {
-    font-size: clamp(12px, 3.45dvh, 16px);
+    font-size: clamp(12px, 3.45svh, 16px);
     line-height: 1.27;
   }
   .bio {
     max-width: 96%;
   }
   .social {
-    margin-top: 2dvh;
+    margin-top: 2svh;
   }
   .social a span {
     display: none;
@@ -1016,23 +992,22 @@ em {
     right: var(--space);
   }
   .pad {
-    padding-block: 2dvh;
-    gap: 1dvh;
+    padding-block: 2svh;
+    gap: 1svh;
   }
   .rubber {
-    font-size: 14dvh;
-    margin-bottom: 3dvh;
+    font-size: 14svh;
+    margin-bottom: 3svh;
   }
   .topics button {
-    min-height: 7dvh;
+    min-height: 7svh;
   }
   .note h2,
   .balance h2,
   .voicehead h2,
-  .bind h2,
   .desk h2 {
-    font-size: 8.1dvh;
-    margin-bottom: 1.5dvh;
+    font-size: 8.1svh;
+    margin-bottom: 1.5svh;
   }
   .who {
     padding-block: 8px;
@@ -1048,7 +1023,7 @@ em {
     padding-block: 56px 10px;
   }
   .panel h2 {
-    font-size: 10.8dvh;
+    font-size: 10.8svh;
   }
   #open button,
   #open #sound {
@@ -1060,7 +1035,7 @@ em {
     min-height: 1em;
   }
   .paperstage {
-    width: 48dvh;
+    width: 48svh;
   }
   #actions button {
     padding: 0.3em 1em;
@@ -1068,32 +1043,81 @@ em {
     min-height: 32px;
   }
   .ticker {
-    margin-top: 1.4dvh;
+    margin-top: 1.4svh;
     line-height: 1;
   }
   .math output {
-    font-size: 5dvh;
+    font-size: 5svh;
   }
   .math .cap {
     font-size: 9px;
   }
   .desk h2 {
-    margin-bottom: 2.2dvh;
+    margin-bottom: 2.2svh;
   }
   .printpiece {
     font-size: 12px;
   }
   .printpiece svg {
-    height: 18dvh;
+    height: 18svh;
   }
   .invite h2 {
-    font-size: 17dvh;
+    font-size: 17svh;
   }
   .invite p {
-    margin: 3dvh 0;
+    margin: 3svh 0;
   }
   .invite .social,
   .direct {
     font-size: 13px;
+  }
+}
+
+/* Project names, headlines and reading links all open the same case study. */
+.panelPage h2 a {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+.panelPage h2:has(a) {
+  width: fit-content;
+}
+.panelPage h2 a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 0.042em;
+  text-underline-offset: 0.07em;
+}
+.panelPage .low a[href^="/work/"],
+.panelPage .edge a[href^="/work/"],
+#open .about a {
+  font-size: clamp(15px, 1.36vw, 23px);
+  letter-spacing: -0.045em;
+}
+.panelPage .low a[href^="/work/"],
+.panelPage .edge a[href^="/work/"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0;
+  margin-block: -10px;
+}
+.panelPage .low a[href^="/work/"] {
+  font-family: "Mona Sans", sans-serif;
+  font-weight: 740;
+  font-size: clamp(16px, 1.54vw, 26px);
+}
+@media (max-width: 540px), (max-height: 530px) {
+  .panelPage .edge a[href^="/work/"] {
+    font-size: clamp(12px, 3.55vw, 16px);
+  }
+  .panelPage .low a[href^="/work/"] {
+    font-size: clamp(15px, 4.3vw, 19px);
+  }
+}
+@media (max-height: 530px) {
+  .panelPage .low a[href^="/work/"],
+  .panelPage .edge a[href^="/work/"] {
+    font-size: 14px;
+    min-height: 36px;
   }
 }

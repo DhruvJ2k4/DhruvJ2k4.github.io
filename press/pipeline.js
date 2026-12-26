@@ -36,9 +36,16 @@ const stages = [
   ],
 ];
 const boxes = [...document.querySelectorAll(".flowbox")];
+// The two indexes share ingestion, then run on separate branches.
+const upstream = [[], [0], [0, 1], [0, 1], [0, 1, 2], [0, 1, 3], [0, 1, 2, 3, 4, 5]];
 function inspectStage(index) {
   const i = (index + stages.length) % stages.length;
   pick(".flowbox", i);
+  boxes.forEach((box, j) => box.classList.toggle("upstream", upstream[i].includes(j)));
+  motion(boxes[i], [{ scale: "0.95" }, { scale: "1" }], 260);
+  for (const wire of document.querySelectorAll(".flow svg path")) {
+    motion(wire, [{ strokeDashoffset: 26 }, { strokeDashoffset: 0 }], 470);
+  }
   ["stepTitle", "stepText", "stepSample"].forEach((key, k) => ($(key).textContent = stages[i][k]));
   $("stepNo").textContent = i + 1 + " / " + stages.length;
   $("prevStep").onclick = () => inspectStage(i - 1);
@@ -47,3 +54,35 @@ function inspectStage(index) {
 }
 boxes.forEach((box, i) => (box.onclick = () => inspectStage(i)));
 inspectStage(0);
+
+// Index the two paraphrased passages locally. A passage contributes a
+// single edge, and its endpoints remain visible while either edge uses them.
+const excerpts = [...document.querySelectorAll(".bridge button")];
+const hops = [...document.querySelectorAll(".bridge .hop")];
+const vertices = [...document.querySelectorAll(".bridge .vertex")];
+const claims = [
+  ["No passages", "There’s no evidence left to say how the model represents order."],
+  [
+    "Only passage A",
+    "We know why order matters. We can’t yet say where the signal enters the model.",
+  ],
+  [
+    "Only passage B",
+    "We know what gets added to the embedding. We’ve lost the reason the Transformer needs it.",
+  ],
+  [qs("#claim strong").textContent, qs("#claim p").textContent],
+];
+excerpts.forEach((button, index) => {
+  button.onclick = () => {
+    const adding = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(adding));
+    const [a, b] = excerpts.map((el) => el.getAttribute("aria-pressed") === "true");
+    const [title, detail] = claims[Number(a) + 2 * Number(b)];
+    hops[index].classList.toggle("missing", !adding);
+    if (adding) motion(hops[index], [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 490);
+    vertices.forEach((el, j) => el.classList.toggle("missing", ![a, a || b, b][j]));
+    qs("#claim strong").textContent = title;
+    qs("#claim p").textContent = detail;
+    reveal($("claim"));
+  };
+});

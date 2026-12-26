@@ -86,7 +86,7 @@
 }
 #hello .art {
   position: absolute;
-  width: min(56vw, 96dvh);
+  width: min(56vw, 96svh);
   bottom: -1.35%;
   right: 0;
   transform: none;
@@ -96,7 +96,7 @@
   width: 46%;
 }
 #hello .intro h1 {
-  font-size: min(12.1vw, 20dvh);
+  font-size: min(12.1vw, 20svh);
   margin-bottom: 0.22em;
 }
 #hello .bio {
@@ -104,10 +104,10 @@
   line-height: 1.25;
   text-wrap: balance;
   font-weight: 555;
-  font-size: clamp(20px, min(1.84vw, 3.16dvh), 34px);
+  font-size: clamp(20px, min(1.84vw, 3.16svh), 34px);
 }
 #hello .profiles {
-  margin-top: 3.8dvh;
+  margin-top: 3.8svh;
 }
 .addresses {
   gap: 1.25em;
@@ -142,10 +142,9 @@
   height: auto;
 }
 #hello .down {
-  bottom: 3.4dvh;
+  bottom: 3.4svh;
 }
 #calls .low,
-#pages .low,
 #happy .low,
 #signs .low {
   justify-content: flex-end;
@@ -157,12 +156,12 @@
   gap: 5vw;
 }
 #contact h2 {
-  font-size: min(9.2vw, 16.2dvh);
+  font-size: min(9.2vw, 16.2svh);
   line-height: 0.91;
 }
 #contact .invite p {
   max-width: 24em;
-  margin: 3dvh 0 0;
+  margin: 3svh 0 0;
   text-wrap: pretty;
 }
 .directory {
@@ -267,7 +266,7 @@
   }
   #hello .splash {
     align-items: flex-start;
-    padding-top: 10dvh;
+    padding-top: 10svh;
   }
   #hello .bio {
     max-width: 16em;
@@ -282,25 +281,25 @@
     width: clamp(55px, 14vw, 82px);
   }
   #hello .splash {
-    padding-top: 2.5dvh;
+    padding-top: 2.5svh;
   }
   #hello .intro {
     width: 100%;
   }
   #hello .intro h1 {
-    font-size: min(22.5vw, 11.3dvh);
+    font-size: min(22.5vw, 11.3svh);
     margin: 0.16em 0 0.19em -0.04em;
   }
   #hello .intro .roles {
     font-size: 2.99vw;
   }
   #hello .bio {
-    font-size: min(5vw, 2.6dvh);
+    font-size: min(5vw, 2.6svh);
     line-height: 1.19;
     max-width: 16.5em;
   }
   #hello .art {
-    width: min(108vw, 46.5dvh);
+    width: min(108vw, 46.5svh);
     right: 50%;
     transform: translateX(50%);
     bottom: -1.2%;
@@ -310,12 +309,12 @@
     gap: 0.08em 1.3em;
   }
   #hello .profiles {
-    margin-top: 1.25dvh;
+    margin-top: 1.25svh;
     gap: 1.55em;
     font-size: clamp(14px, 3.9vw, 21px);
   }
   #hello .profiles a {
-    min-height: 4.9dvh;
+    min-height: 4.9svh;
   }
   #hello .addresses {
     margin-top: 0.45em;
@@ -329,11 +328,11 @@
     display: block;
   }
   #contact h2 {
-    font-size: min(15.1vw, 10dvh);
+    font-size: min(15.1vw, 10svh);
   }
   #contact .invite p {
-    font-size: min(5vw, 2.8dvh);
-    margin: 2.3dvh 0 5dvh;
+    font-size: min(5vw, 2.8svh);
+    margin: 2.3svh 0 5svh;
   }
   .directory > div {
     padding: 1em 0;
@@ -405,19 +404,19 @@
 }
 @media (max-height: 680px) and (orientation: portrait) {
   #hello .splash {
-    padding-top: 1.5dvh;
+    padding-top: 1.5svh;
   }
   #hello .bio {
-    font-size: 2.58dvh;
+    font-size: 2.58svh;
   }
   #hello .intro h1 {
-    font-size: 10.9dvh;
+    font-size: 10.9svh;
   }
   #hello .profiles {
     font-size: 4vw;
   }
   #hello .art {
-    width: 43.5dvh;
+    width: 43.5svh;
   }
   #hello nav a {
     padding-block: 4px;
@@ -437,46 +436,93 @@
     padding-block: 3px;
   }
   #hello .intro h1 {
-    font-size: 16.8dvh;
+    font-size: 16.8svh;
     margin-bottom: 0.16em;
   }
   #hello .intro {
     width: 53%;
   }
   #hello .bio {
-    font-size: 3.85dvh;
+    font-size: 3.85svh;
     line-height: 1.16;
   }
   #hello .profiles {
-    margin-top: 1.75dvh;
-    font-size: clamp(12px, 3.35dvh, 16px);
+    margin-top: 1.75svh;
+    font-size: clamp(12px, 3.35svh, 16px);
   }
   #hello .profiles a {
     min-height: 28px;
   }
   #hello .addresses {
     margin-top: 0.5em;
-    font-size: clamp(10px, 2.7dvh, 14px);
+    font-size: clamp(10px, 2.7svh, 14px);
     gap: 0.9em;
   }
   #hello .art {
-    width: min(52vw, 92dvh);
+    width: min(52vw, 92svh);
   }
   #contact h2 {
-    font-size: 13.5dvh;
+    font-size: 13.5svh;
   }
   #contact .invite p {
     font-size: 14px;
   }
   #contact .endRow {
-    padding-top: 1dvh;
+    padding-top: 1svh;
   }
   .directory > div {
-    padding: 2.5dvh 0;
+    padding: 2.5svh 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .brandGlyph {
     transition: none;
+  }
+}
+
+/* The browser owns scroll position. Entrances follow the section in either
+   direction without timers or a JS scroll loop. The guitar stays registered
+   to its canvas and the phone stays anchored to the edge. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .panelPage {
+      view-timeline-name: --section;
+    }
+    .panelPage
+      :is(.notegrid, .balance > div:first-child, .voicehead, .graphIntro, .station, .invite),
+    .panelPage :is(.paperstage, .testHarness, .network, .directory) {
+      animation: rise linear both;
+      animation-timeline: --section;
+      animation-range: entry 4% entry 76%;
+    }
+    .panelPage :is(.paperstage, .testHarness, .network, .directory) {
+      --offset: min(6svh, 52px);
+      animation-range: entry 14% entry 84%;
+    }
+    .journal .reading h2 {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+    @keyframes rise {
+      from {
+        translate: 0 var(--offset, min(3svh, 28px));
+        opacity: 0.68;
+      }
+      to {
+        translate: 0 0;
+        opacity: 1;
+      }
+    }
+    #hello .echo {
+      animation: turn linear both;
+      animation-timeline: --section;
+      animation-range: exit 0% exit 90%;
+    }
+    @keyframes turn {
+      to {
+        rotate: 23deg;
+      }
+    }
   }
 }

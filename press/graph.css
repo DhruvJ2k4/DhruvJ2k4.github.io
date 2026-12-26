@@ -1,0 +1,340 @@
+#pages {
+  --beam: #e3ff63;
+  color: #fffbd4;
+  background:
+    radial-gradient(ellipse at 79% 44%, #6436e4, transparent 55%),
+    radial-gradient(ellipse at 12% 97%, #2753ea, transparent 60%),
+    linear-gradient(128deg, #20249f 12%, #2a32cb 55%, #204ef1);
+}
+.atlas {
+  width: min(100%, 1920px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 37% 61%;
+  grid-template-rows: auto 1fr;
+  gap: 3.3svh 2%;
+  align-items: center;
+  font-size: clamp(16px, min(1.5vw, 2.6svh), 29px);
+  line-height: 1.35;
+}
+.graphIntro h2 {
+  font-size: min(7.35vw, 11.3svh);
+  line-height: 0.88;
+  margin-bottom: 0.26em;
+}
+.graphIntro p {
+  max-width: 26em;
+  text-wrap: pretty;
+}
+.network {
+  grid-area: 1 / 2 / 3;
+  position: relative;
+}
+.map {
+  position: relative;
+  width: min(100%, 101svh);
+  aspect-ratio: 800/520;
+  container-type: inline-size;
+  margin: auto;
+  isolation: isolate;
+}
+.web {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+#sky {
+  mask-image: radial-gradient(ellipse 50% 51%, black 60%, transparent 96%);
+  mask-size: 100% 100%;
+}
+#links {
+  stroke: #bfdeff;
+  stroke-width: 1.6;
+}
+#links path {
+  opacity: 0.58;
+  transition: opacity 120ms;
+}
+#links path.neighbor {
+  stroke: white;
+  opacity: 1;
+  stroke-width: 3;
+}
+#trace {
+  stroke: var(--beam);
+  stroke-width: 5;
+  stroke-dasharray: 1;
+}
+.node {
+  position: absolute;
+  translate: -50% 0;
+  width: max-content;
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  font: 600 clamp(11px, 2.55cqw, 24px)/1.23 var(--mono);
+  letter-spacing: -0.05em;
+  color: #fffef6;
+}
+.node::before {
+  content: "";
+  position: absolute;
+  inset: -18px 0 0;
+}
+.node i {
+  position: absolute;
+  top: 0;
+  width: 0.86em;
+  height: 0.86em;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: #b5f8ff;
+  box-shadow:
+    0 0 0 0.21em #3835bc,
+    0 0 0 0.27em #bcdbff;
+  transition:
+    transform 160ms,
+    background 160ms;
+}
+.node:nth-of-type(3n) i {
+  background: #ffabd7;
+}
+.node:nth-of-type(3n + 1) i {
+  background: #ffd677;
+}
+.node span {
+  margin-top: 1em;
+  background: #251989e8;
+  border-radius: 0.26em;
+  padding: 0.15em 0.38em;
+}
+.node:hover {
+  text-decoration: none;
+}
+.node:is(:hover, :focus-visible) i {
+  transform: scale(1.38);
+}
+.node.linked i {
+  background: var(--beam);
+  box-shadow:
+    0 0 0 0.22em #2727a0,
+    0 0 0 0.32em var(--beam),
+    0 0 0 0.72em #d0ff5630;
+}
+.node.linked span {
+  color: var(--beam);
+}
+.node[aria-pressed="true"] span {
+  background: var(--beam);
+  color: #181961;
+}
+.node[aria-pressed="true"] i::before {
+  content: "";
+  position: absolute;
+  inset: -1.12em;
+  border-radius: 50%;
+  border: 1px dashed var(--beam);
+}
+.mapHint,
+.traceCode,
+#relation,
+#paperSection {
+  font: 500 0.77em/1.4 var(--mono);
+  letter-spacing: -0.04em;
+}
+.mapHint {
+  text-align: center;
+  color: #e8eaff;
+  margin-top: 1em;
+}
+.finding {
+  align-self: start;
+  position: relative;
+  min-height: 11.25em;
+  padding-top: 0.85em;
+  border-top: 1px solid #cfd4ff80;
+}
+.traceCode {
+  color: #e3e7ff;
+}
+.traceCode span {
+  color: #ffb4de;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.traceCode b {
+  color: #83fff2;
+}
+#relation {
+  color: var(--beam);
+  margin: 0.34em 0 1em;
+  font-weight: 700;
+}
+#query {
+  font-size: 1.15em;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  font-stretch: normal;
+  margin-bottom: 0.42em;
+}
+#answer {
+  font-size: 0.95em;
+}
+#paperSection {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0.35em 0 -0.65em;
+  color: #fffdeb;
+  text-decoration: underline;
+}
+#pages .low {
+  justify-content: space-between;
+}
+#nextPath {
+  color: var(--beam);
+  font-size: 1.1em;
+}
+@media (max-aspect-ratio: 1/1) {
+  .atlas {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 1.6svh;
+    font-size: clamp(14px, min(4.1vw, 2svh), 24px);
+  }
+  .graphIntro h2 {
+    font-size: min(11.6vw, 6svh);
+  }
+  .graphIntro br {
+    display: none;
+  }
+  .graphIntro p {
+    max-width: 36em;
+  }
+  .network {
+    width: min(100%, 52svh);
+    margin-inline: auto;
+  }
+  .mapHint {
+    margin-top: 0.6em;
+  }
+  .finding {
+    width: 100%;
+    min-height: 12.2em;
+  }
+
+  #relation {
+    display: block;
+    margin-bottom: 0.75em;
+  }
+  #answer {
+    min-height: 3.9em;
+  }
+  #paperSection {
+    margin-block: 0 -0.65em;
+  }
+  #nextPath {
+    font-size: 13px;
+  }
+}
+@media (orientation: portrait) and (max-height: 700px) {
+  .atlas {
+    font-size: 13px;
+    gap: 1svh;
+  }
+  .finding {
+    min-height: 11.2em;
+    padding-top: 0.52em;
+  }
+  .mapHint {
+    margin-top: 0;
+  }
+  .network {
+    width: min(100%, 46svh);
+  }
+  .traceCode {
+    display: none;
+  }
+  #relation {
+    margin: 0 0 0.5em;
+    font-size: 0.88em;
+  }
+  .graphIntro h2 {
+    margin-bottom: 0.16em;
+  }
+}
+@media (orientation: landscape) and (max-height: 630px) {
+  .atlas {
+    font-size: clamp(12px, 2.78svh, 16px);
+    gap: 2svh 3%;
+    grid-template-columns: 41% 56%;
+  }
+  .graphIntro h2 {
+    font-size: 8.9svh;
+  }
+  .graphIntro br {
+    display: none;
+  }
+  .mapHint {
+    margin-top: 0;
+  }
+  .finding {
+    min-height: 11.7em;
+    padding-top: 0.4em;
+  }
+  #relation {
+    margin: 0.2em 0 0.6em;
+  }
+  #paperSection {
+    min-height: 30px;
+  }
+}
+@media (orientation: landscape) and (max-height: 450px) {
+  .traceCode {
+    display: none;
+  }
+  .finding {
+    min-height: 10em;
+  }
+  .map {
+    width: min(100%, 94svh);
+  }
+}
+
+.formulae {
+  fill: #b3e9ff;
+  font: 400 15px var(--mono);
+  opacity: 0.78;
+}
+@container (width < 480px) {
+  .formulae {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    #sky {
+      animation: drift linear both;
+      animation-timeline: --section;
+      animation-range: entry 12% exit 88%;
+    }
+    @keyframes drift {
+      from {
+        translate: -6px -17px;
+      }
+      50% {
+        translate: 0 0;
+      }
+      to {
+        translate: 6px 17px;
+      }
+    }
+  }
+}

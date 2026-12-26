@@ -28,14 +28,14 @@
 }
 .station h1,
 .station h2 {
-  font-size: min(6.9vw, 11.2dvh);
+  font-size: min(6.9vw, 11.2svh);
   letter-spacing: -0.074em;
 }
 .context p,
 .message,
 #policy {
   margin-top: 1.05em;
-  font-size: clamp(16px, min(1.56vw, 2.91dvh), 27px);
+  font-size: clamp(16px, min(1.56vw, 2.91svh), 27px);
   line-height: 1.36;
 }
 .message {
@@ -47,7 +47,7 @@
   margin-top: 0.45em;
 }
 .tip {
-  font-size: clamp(14px, min(1.23vw, 2.4dvh), 21px);
+  font-size: clamp(14px, min(1.23vw, 2.4svh), 21px);
   margin-top: 0.68em;
 }
 .mood {
@@ -55,14 +55,14 @@
   align-items: center;
   justify-content: space-evenly;
   gap: 2vw;
-  margin-bottom: 3dvh;
+  margin-bottom: 3svh;
 }
 .mood svg {
-  width: min(42%, 30dvh);
+  width: min(42%, 30svh);
 }
 .mood strong {
   display: block;
-  font-size: min(5.2vw, 9dvh);
+  font-size: min(5.2vw, 9svh);
   letter-spacing: -0.075em;
   line-height: 1.16;
 }
@@ -124,7 +124,7 @@
   border-color: #affcdb;
 }
 #signs .switch {
-  margin-bottom: 3dvh;
+  margin-bottom: 3svh;
 }
 #signs i {
   color: #a3f6d2;
@@ -132,7 +132,7 @@
 .ascii,
 .signFrame {
   position: relative;
-  height: 43dvh;
+  height: 43svh;
   overflow: hidden;
   border-block: 1px solid #aafce38a;
   margin-block: 1em;
@@ -177,13 +177,13 @@
   text-decoration: underline;
 }
 #forest {
-  margin: 2.6dvh auto 1.8dvh;
+  margin: 2.6svh auto 1.8svh;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2vw;
 }
 #forest strong {
-  font-size: min(2vw, 4dvh);
+  font-size: min(2vw, 4svh);
   letter-spacing: -0.04em;
 }
 #forest b {
@@ -198,7 +198,7 @@
 .dots i {
   border: 1px solid #20453b;
   border-radius: 100%;
-  width: min(100%, 4.5dvh);
+  width: min(100%, 4.5svh);
   aspect-ratio: 1;
 }
 .yes {
@@ -216,7 +216,7 @@
   }
   .station h1,
   .station h2 {
-    font-size: min(11vw, 6.3dvh);
+    font-size: min(11vw, 6.3svh);
   }
   .station br {
     display: none;
@@ -225,12 +225,12 @@
     content: " ";
   }
   .station .sample {
-    margin-top: 2.3dvh;
+    margin-top: 2.3svh;
   }
   .context p,
   .message,
   #policy {
-    font-size: clamp(14px, min(4vw, 2.15dvh), 23px);
+    font-size: clamp(14px, min(4vw, 2.15svh), 23px);
     margin-top: 0.7em;
     line-height: 1.27;
   }
@@ -253,31 +253,31 @@
     min-height: 0;
   }
   .mood {
-    margin-bottom: 1.8dvh;
+    margin-bottom: 1.8svh;
   }
   .mood svg {
-    width: min(38%, 18dvh);
+    width: min(38%, 18svh);
   }
   .mood strong {
     font-size: 10vw;
   }
   #signs .switch {
-    margin-bottom: 1.5dvh;
+    margin-bottom: 1.5svh;
   }
   .ascii,
   .signFrame {
-    height: 31dvh;
-    margin: 1.2dvh 0;
+    height: 31svh;
+    margin: 1.2svh 0;
   }
   .ascii {
-    height: 34dvh;
+    height: 34svh;
   }
   .message {
     padding: 0.85em 1em;
   }
   #forest {
     gap: 6vw;
-    margin: 2dvh 0 1.1dvh;
+    margin: 2svh 0 1.1svh;
   }
   #forest strong {
     font-size: 4vw;
@@ -287,7 +287,7 @@
     gap: 1vw;
   }
   .dots i {
-    width: min(100%, 3.65dvh);
+    width: min(100%, 3.65svh);
   }
   #loans .low span {
     max-width: 63%;
@@ -296,12 +296,12 @@
 @media (max-height: 680px) and (orientation: portrait) {
   .station h1,
   .station h2 {
-    font-size: 5dvh;
+    font-size: 5svh;
   }
   .station .sample,
   .context p,
   .message {
-    margin-top: 1.4dvh;
+    margin-top: 1.4svh;
   }
   .context p,
   .message,
@@ -312,16 +312,16 @@
     font-size: 11px;
   }
   .ascii {
-    height: 26dvh;
+    height: 26svh;
   }
   .signFrame {
-    height: 22dvh;
+    height: 22svh;
   }
   .station input {
     height: 33px;
   }
   .mood svg {
-    width: 15dvh;
+    width: 15svh;
   }
   .station button {
     min-height: 33px;
@@ -330,7 +330,7 @@
     min-height: 0;
   }
   .dots i {
-    width: 3dvh;
+    width: 3svh;
   }
 }
 @media (orientation: landscape) and (max-height: 530px) {
@@ -339,14 +339,14 @@
   }
   .station h1,
   .station h2 {
-    font-size: 9dvh;
+    font-size: 9svh;
   }
   .context p,
   .message,
   #policy,
   .tip,
   #forest b {
-    font-size: clamp(11px, 3.13dvh, 14px);
+    font-size: clamp(11px, 3.13svh, 14px);
     margin-top: 0.6em;
   }
   .station button {
@@ -355,7 +355,7 @@
     font-size: 11px;
   }
   .mood svg {
-    width: 20dvh;
+    width: 20svh;
   }
   .mood {
     margin-bottom: 1em;
@@ -365,7 +365,7 @@
   }
   .ascii,
   .signFrame {
-    height: 35dvh;
+    height: 35svh;
     margin: 0.6em auto;
   }
   .station input {
@@ -379,38 +379,38 @@
     margin-top: 0.5em;
   }
   .dots i {
-    width: 3.5dvh;
+    width: 3.5svh;
   }
 }
 @media (min-height: 681px) and (max-height: 920px) and (orientation: portrait) {
   .pad {
-    padding-block: 2.5dvh;
-    gap: 1dvh;
+    padding-block: 2.5svh;
+    gap: 1svh;
   }
   .station .sample {
-    margin-top: 1.7dvh;
+    margin-top: 1.7svh;
   }
   .station h1,
   .station h2 {
-    font-size: 5.3dvh;
+    font-size: 5.3svh;
   }
   .mood svg {
-    width: min(36%, 16dvh);
+    width: min(36%, 16svh);
   }
   .ascii {
-    height: 30dvh;
+    height: 30svh;
   }
   .signFrame {
-    height: 26dvh;
+    height: 26svh;
   }
   .dots i {
-    width: 3.1dvh;
+    width: 3.1svh;
   }
   #forest {
-    margin: 1.4dvh 0;
+    margin: 1.4svh 0;
   }
   .station .tip {
-    font-size: clamp(11px, 1.62dvh, 15px);
+    font-size: clamp(11px, 1.62svh, 15px);
   }
 }
 #signed {

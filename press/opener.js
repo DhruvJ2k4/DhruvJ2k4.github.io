@@ -26,7 +26,7 @@
     page.stage.setAttribute("aria-label", p.demo.hint);
     panel.append(page.stage);
     if (id === "prompts") panel.append((page.prompt = el("p", { className: "prompt" })));
-    panel.append(el("h2", { className: "clear", textContent: p.name }));
+    panel.append(el("h2", { className: "clear" }, el("a", { href: "/work/guitar/", textContent: p.name })));
 
     const about = el("p", { className: "about" }, el("span", { className: "clear", textContent: `${p.line} ${p.code ? "" : p.demo.note} ` }));
     about.append(el("a", { className: "clear", href: "/work/guitar/", textContent: "Try the tuner" })," · ");

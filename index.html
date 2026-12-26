@@ -6,7 +6,7 @@
     <title>Dhruv Jadav — Product, forward-deployed engineering and applied AI</title>
     <meta
       name="description"
-      content="I build applied AI products and work with teams to fit them into everyday work. Explore my approach, interactive projects and technical writing."
+      content="I build AI systems and the test rigs that keep them honest. Play a guitar drawn in code, put an agent through a test call or trace an answer to its source."
     />
     <meta name="theme-color" content="#b4d3ff" />
     <link rel="canonical" href="https://dhruvj2k4.github.io/" />
@@ -17,7 +17,7 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:description"
-      content="I build applied AI products and work with teams to fit them into everyday work. Explore my approach, interactive projects and technical writing."
+      content="I build AI systems and the test rigs that keep them honest. Play a guitar drawn in code, put an agent through a test call or trace an answer to its source."
     />
     <meta property="og:url" content="https://dhruvj2k4.github.io/" />
     <meta property="og:image" content="https://dhruvj2k4.github.io/img/preview.jpg" />
@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="/press/neck.css" />
     <link rel="stylesheet" href="/press/press.css" />
     <link rel="stylesheet" href="/press/interactive.css" />
+    <link rel="stylesheet" href="/press/graph.css" />
     <link rel="preload" href="/press/receiver.webp" as="image" fetchpriority="high" />
     <link rel="stylesheet" href="/press/identity.css" />
   </head>
@@ -47,7 +48,7 @@
           <div class="intro">
             <p class="cap roles">Product <b>/</b> Forward-deployed engineer <b>/</b> Applied AI</p>
             <h1>Dhruv<br />Jadav<span>.</span></h1>
-            <p class="bio">I build AI tools with the people who’ll use them.</p>
+            <p class="bio">I build AI systems and the test rigs that keep them honest.</p>
             <div class="profiles">
               <a href="https://github.com/DhruvJ2k4" aria-label="GitHub"
                 ><svg class="brandGlyph" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
@@ -109,7 +110,7 @@
         <div class="edge"><span>A few things about me</span><span id="sheetNo">01 / 03</span></div>
         <div class="notegrid">
           <div>
-            <div class="rubber" aria-hidden="true">dj<span>✳</span></div>
+            <img class="rubber" src="/img/icon.svg" alt="" />
             <div class="topics" role="group" aria-label="About me">
               <button aria-pressed="true">How I work</button
               ><button aria-pressed="false">What I measure</button
@@ -154,13 +155,15 @@
 
       <section class="panelPage pad" id="market">
         <div class="edge">
-          <span>02 / Market data platform</span
-          ><a href="https://github.com/DhruvJ2k4/platform">Source ↗</a>
+          <a href="/work/market-data/">02 / Market data platform</a>
+          <a href="https://github.com/DhruvJ2k4/platform">Source ↗</a>
         </div>
         <div class="marketbody">
           <div class="balance">
             <div>
-              <h2>Same ₹100.<br /><i>More shares.</i></h2>
+              <h2>
+                <a href="/work/market-data/">Same ₹100.<br /><i>More shares.</i></a>
+              </h2>
               <p>
                 I built a data engine for Indian equities. It puts old prices on the same share
                 basis as today’s, so a split won’t look like a crash.
@@ -202,17 +205,19 @@
         </div>
         <div class="low between">
           <button id="advance">Next event →</button
-          ><a href="/work/market-data/">Replay a market week →</a>
+          ><a href="/work/market-data/">Replay the week →</a>
         </div>
       </section>
       <section class="panelPage pad" id="calls">
         <div class="edge">
-          <span>03 / Conversation Lab</span
-          ><a href="https://github.com/DhruvJ2k4/bot-conversation-lab">Source ↗</a>
+          <a href="/work/conversation-lab/">03 / Conversation Lab</a>
+          <a href="https://github.com/DhruvJ2k4/bot-conversation-lab">Source ↗</a>
         </div>
         <div class="casebody">
           <div class="voicehead">
-            <h2>When should <br />an agent <em>push?</em></h2>
+            <h2>
+              <a href="/work/conversation-lab/">When should <br />an agent <em>push?</em></a>
+            </h2>
             <p>
               I built a two-agent test harness. One model plays a lead, one handles the call and a
               third judges the outcome. Try changing the lead’s situation.
@@ -252,70 +257,56 @@
       </section>
       <section class="panelPage pad" id="pages">
         <div class="edge">
-          <span>04 / KnowledgeGraph-RAG</span
-          ><a href="https://github.com/DhruvJ2k4/KnowledgeGraph-RAG">Source ↗</a>
+          <a href="/work/ai-systems/">04 / KnowledgeGraph-RAG</a>
+          <a href="https://github.com/DhruvJ2k4/KnowledgeGraph-RAG">Source ↗</a>
         </div>
-        <div class="casebody">
-          <div class="bind">
-            <div>
-              <h2>Follow the <br /><i>connections.</i></h2>
-              <p>
-                I built a search agent that reads PDFs two ways. It finds passages by meaning, then
-                follows links between concepts in a knowledge graph.
-              </p>
-              <p class="hint">Choose a topic to see both paths ↘</p>
-            </div>
-            <div class="map" role="group" aria-label="Choose a topic from the Transformer paper">
-              <svg class="web" viewBox="0 0 600 384" aria-hidden="true">
-                <g class="routes" fill="none">
-                  <path d="M100 73V103Q100 122 119 122H280Q300 122 300 143V162" />
-                  <path d="M300 73V162" />
-                  <path d="M500 73V103Q500 122 481 122H320Q300 122 300 143V162" />
-                </g>
-                <path
-                  class="branches"
-                  d="M300 196V207C300 246 147 214 147 268V294M300 196V207C300 246 453 214 453 268V294"
-                />
-                <g transform="translate(300 175)">
-                  <circle r="35" fill="#daf96a" />
-                  <circle r="12" cx="-3" cy="-3" fill="none" stroke="#29288e" stroke-width="4" />
-                  <path d="m6 6 12 12" stroke="#29288e" stroke-width="4" />
-                </g>
-                <g class="branchIcon" transform="translate(147 288)">
-                  <path d="M-19 -24H9L19 -14V24H-19ZM8 -24V-13H19M-10 -5H9M-10 4H9M-10 13H2" />
-                </g>
-                <g class="branchIcon" transform="translate(453 288)">
-                  <path d="M-20 14L0 -18 20 14Z" />
-                  <circle cy="-18" r="7" />
-                  <circle cx="-20" cy="14" r="7" />
-                  <circle cx="20" cy="14" r="7" />
-                </g>
-                <g class="captions" text-anchor="middle">
-                  <text x="147" y="350" id="paperSection"></text>
-                  <text x="453" y="350" id="entity"></text>
-                </g></svg
-              ><button class="node n0" aria-pressed="true">Attention</button
-              ><button class="node n1" aria-pressed="false">Word order</button
-              ><button class="node n2" aria-pressed="false">Translation</button>
-            </div>
+        <div class="atlas">
+          <div class="graphIntro">
+            <h2>
+              <a href="/work/ai-systems/">Trace an <br /><i>answer.</i></a>
+            </h2>
+            <p>
+              I built a PDF search agent that pairs similar passages with a graph of the ideas they
+              share.
+            </p>
           </div>
-          <div class="evidencePath" aria-live="polite">
-            <div>
-              <span class="cap">01 / FAISS</span>
-              <p id="passage"></p>
+          <div class="network">
+            <div
+              class="map"
+              role="group"
+              aria-label="Explore concepts in Attention Is All You Need"
+            >
+              <svg viewBox="0 0 800 520" class="web" aria-hidden="true">
+                <g id="sky"></g>
+                <g class="formulae">
+                  <text x="64" y="57">PE(pos, 2i)</text>
+                  <text x="594" y="20">d_model = 512</text>
+                  <text x="12" y="276">Q · Kᵀ</text>
+                  <text x="177" y="486">h = 8</text>
+                  <text x="671" y="364">softmax(·)</text>
+                </g>
+                <g id="links"></g>
+                <path id="trace" pathLength="1" />
+              </svg>
             </div>
-            <div>
-              <span class="cap">02 / Neo4j</span>
-              <p id="relation"></p>
-            </div>
-            <div>
-              <span class="cap">03 / Search agent</span>
-              <p id="answer"></p>
-            </div>
+            <p class="mapHint">Select a node to follow its connections</p>
+          </div>
+          <div class="finding" aria-live="polite" aria-atomic="true">
+            <div class="traceCode"><span>match</span> (a)-[:<b>RELATED_TO</b>]-(b)</div>
+            <p id="relation">Order → Position → Embedding</p>
+            <h3 id="query">How does the model know word order?</h3>
+            <p id="answer">
+              The Transformer adds a position signal to each token embedding before attention
+              begins.
+            </p>
+            <a id="paperSection" href="https://arxiv.org/pdf/1706.03762#page=6"
+              >Attention Is All You Need · §3.5 ↗</a
+            >
           </div>
         </div>
         <div class="low between">
-          <a href="/work/ai-systems/">How I built the graph →</a>
+          <button id="nextPath">Next path ↻</button>
+          <a href="/work/ai-systems/">Inside the graph →</a>
         </div>
       </section>
       <section class="panelPage pad" id="prints">

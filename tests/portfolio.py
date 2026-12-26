@@ -37,7 +37,7 @@ def verify(page, origin):
         assert heights == [height] * n, (width, heights)
         assert (
             page.evaluate("getComputedStyle(document.documentElement).scrollSnapType")
-            == "y mandatory"
+            == "none"
         )
 
     def show(selector):
@@ -56,25 +56,22 @@ def verify(page, origin):
     visit("/")
     panels(8)
     if width == 1440:
-        for step, delta in [(1, 98), (2, 1560), (1, -80)]:
-            page.mouse.wheel(0, delta)
-            page.wait_for_timeout(830)
-            assert page.evaluate("scrollY") == height * step, (
-                "wheel",
-                step,
-                page.evaluate("scrollY"),
-            )
+        # A small scroll must remain a small scroll, even across a panel boundary.
+        # Include the reversal and the decaying tail of a typical trackpad gesture.
+        for start in (0, height - 48, 5 * height - 48):
+            page.evaluate("y => scrollTo({top:y, behavior:'instant'})", start)
+            for deltas in [(98,), (90, 49, 21, 10, 5, 1), (-95, 50), (-90, -70)]:
+                for delta in deltas:
+                    page.mouse.wheel(0, delta)
+                    page.wait_for_timeout(30)
+                start += sum(deltas)
+                page.wait_for_timeout(360)
+                assert abs(page.evaluate("scrollY") - start) <= 1, (
+                    deltas,
+                    start,
+                    page.evaluate("scrollY"),
+                )
         show("#hello")
-        # Rapid movements used to be swallowed by a 490 ms timeout.
-        for deltas, target in [((98, 98), 2), ((-98, 98), 2), ((-98, -98), 0)]:
-            for d in deltas:
-                page.mouse.wheel(0, d)
-                page.wait_for_timeout(215)
-            page.wait_for_timeout(700)
-            assert page.evaluate("scrollY") == target * height, (
-                deltas,
-                page.evaluate("scrollY"),
-            )
         page.locator(".handset").hover()
         page.wait_for_selector(".art.scan")
         assert (
@@ -83,28 +80,48 @@ def verify(page, origin):
         )
     if width == 390:
         client = page.context.new_cdp_session(page)
-        for step in range(1, 9):
-            for k in range(10):
-                client.send(
-                    "Input.dispatchTouchEvent",
-                    {
-                        "type": "touchStart" if k == 0 else "touchMove",
-                        "touchPoints": [
-                            {"x": 180, "y": 690 - 53 * k if step < 8 else 164 + 53 * k}
-                        ],
-                    },
+        # Stop the finger before lifting. A second JS scroll on release used
+        # to move nearly a whole screen, even when a user stopped mid-gesture.
+        for selector in ("#hello", "#open", "#pages"):
+            show(selector)
+            for direction in (1, -1):
+                before = page.evaluate("scrollY")
+                for k in range(9):
+                    client.send(
+                        "Input.dispatchTouchEvent",
+                        {
+                            "type": "touchStart" if k == 0 else "touchMove",
+                            "touchPoints": [
+                                {"x": 160, "y": 425 + direction * (96 - 24 * k)}
+                            ],
+                        },
+                    )
+                    page.wait_for_timeout(18)
+                page.wait_for_timeout(160)
+                stopped = page.evaluate("scrollY")
+                assert 120 < direction * (stopped - before) < 210, (
+                    selector,
+                    before,
+                    stopped,
                 )
-                page.wait_for_timeout(22)
-            client.send(
-                "Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}
+                client.send(
+                    "Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}
+                )
+                page.wait_for_timeout(460)
+                assert abs(page.evaluate("scrollY") - stopped) <= 2, selector
+    for panel, slug in [
+        ("open", "guitar"),
+        ("market", "market-data"),
+        ("calls", "conversation-lab"),
+        ("pages", "ai-systems"),
+    ]:
+        target = "/work/" + slug + "/"
+        assert page.locator(f"#{panel} h2 a").get_attribute("href") == target
+        if panel != "open":
+            assert (
+                page.locator(f"#{panel} .edge a").first.get_attribute("href") == target
             )
-            page.wait_for_timeout(190 if step < 7 else 750)
-            expected = step if step < 8 else 6
-            assert abs(page.evaluate("scrollY") / height - expected) < 0.45, (
-                "swipe",
-                step,
-                page.evaluate("scrollY"),
-            )
+            assert page.locator(f"#{panel} .low a").get_attribute("href") == target
     assert (
         page.locator('#hello a[href*="/work/"], #notes a[href*="/work/"]').count() == 0
     )
@@ -120,6 +137,18 @@ def verify(page, origin):
         activate(".topics button", i)
         assert page.inner_text("#sheetNo").startswith("0" + str(i + 1))
         panels(8)
+    if width in (1440, 320):
+        for panel, slug in [
+            ("open", "guitar"),
+            ("market", "market-data"),
+            ("calls", "conversation-lab"),
+            ("pages", "ai-systems"),
+        ]:
+            show(f"#{panel}")
+            page.locator(f"#{panel} h2 a").click()
+            page.wait_for_url(f"**/work/{slug}/")
+            assert page.locator(".byline a").get_attribute("href") == "/#" + panel
+            visit("/")
     show("#open")
     page.locator(".controls button").nth(1).focus()
     page.keyboard.press("ArrowRight")
@@ -137,15 +166,39 @@ def verify(page, origin):
         activate(".choices button", i)
         assert page.inner_text("#outcome") == label
         panels(8)
-    for i, text in enumerate(["context", "embedding", "BLEU"]):
-        activate(".node", i)
-        assert text in page.inner_text("#relation")
+    show("#pages")
+    assert page.locator(".node").count() == 10
+    if page.evaluate("CSS.supports('animation-timeline: view()')"):
+        reduce = page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches")
+        assert page.locator(".network").evaluate(
+            "el => getComputedStyle(el).animationName"
+        ) == ("none" if reduce else "rise")
+    answers = set()
+    for i in range(10):
+        node = page.locator(".node").nth(i)
+        node.locator("span").click()
+        assert node.get_attribute("aria-pressed") == "true"
+        assert page.locator(".node.linked").count() == 3
+        assert page.inner_text("#relation").startswith(node.inner_text() + " → ")
+        assert (
+            page.locator("#paperSection")
+            .get_attribute("href")
+            .startswith("https://arxiv.org/pdf/1706.03762#page=")
+        )
+        answers.add(page.inner_text("#answer"))
         panels(8)
+    assert len(answers) == 10
+    activate("#nextPath")
+    assert page.inner_text("#relation") == "Order → Position → Embedding"
+    page.locator(".node").first.focus()
+    page.keyboard.press("ArrowLeft")
+    assert page.inner_text("#relation").startswith("Translation")
     assert page.locator("#objects>a").count() == 6
     assert page.locator("#objects>a").last.get_attribute("href") == "/lab/#loans"
     assert (
-        page.locator("#objects>a").nth(3).get_attribute("href").endswith("/squadwriter")
+        page.locator("#print-squadwriter").get_attribute("href") == "/work/squadwriter/"
     )
+    assert page.locator("#print-queries").get_attribute("href") == "/sketches/queries/"
     visit("/lab/")
     panels(3)
     activate("#frames button")
@@ -209,6 +262,15 @@ def verify(page, origin):
             assert page.inner_text("#stepNo") == "1 / 7"
             activate("#prevStep")
             assert page.inner_text("#stepNo") == "7 / 7"
+            for index, count, claim in [
+                (1, 1, "Only passage A"),
+                (0, 2, "No passages"),
+                (1, 1, "Only passage B"),
+                (0, 0, "Both passages"),
+            ]:
+                activate("#bridge button", index)
+                assert page.inner_text("#claim strong") == claim
+                assert page.locator("#bridge .hop.missing").count() == count
         if slug == "squadwriter":
             activate("[data-rev]", 2)
             assert page.locator("#revision del").is_hidden()

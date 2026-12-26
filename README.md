@@ -2,7 +2,7 @@
 
 [![Dhruv Jadav and an orange handset surrounded by code](img/preview.jpg)](https://dhruvj2k4.github.io/)
 
-I build AI products alongside the teams that use them. My [portfolio](https://dhruvj2k4.github.io/) opens with [how I work](https://dhruvj2k4.github.io/#notes) and ends with an [open invitation](https://dhruvj2k4.github.io/#contact).
+I build AI systems and the test rigs that keep them honest. My [portfolio](https://dhruvj2k4.github.io/) opens with [how I work](https://dhruvj2k4.github.io/#notes) and ends with an [open invitation](https://dhruvj2k4.github.io/#contact).
 
 ## Inside the portfolio
 
@@ -20,7 +20,7 @@ Serve the root just as GitHub Pages does from the `main` branch. No API keys or 
 python3 -m http.server 8090 --bind 127.0.0.1
 ```
 
-Open [localhost](http://127.0.0.1:8090/). Hover over the handset to reveal the code. Swipe, scroll or use the up and down arrow keys to move between screens. The project articles scroll continuously. On the guitar, focus a string, use the arrow keys to choose a fret and press Enter to play.
+Open [localhost](http://127.0.0.1:8090/). Hover over the handset to reveal the code. Scroll freely with touch, wheel or keyboard. Follow any project title to its article. On the guitar, focus a string, use the arrow keys to choose a fret and press Enter to play.
 
 The [browser checks](tests/portfolio.py) start a temporary server and exercise the main interactions, deep links, touch-sized viewports and reduced motion.
 

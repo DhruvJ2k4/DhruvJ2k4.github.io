@@ -64,7 +64,7 @@
             built two complementary indexes over the same collection.
           </p>
         </section>
-        <section class="flowFigure">
+        <section class="flowFigure" id="pipeline">
           <div class="wrap diagram">
             <div
               class="flow"
@@ -188,9 +188,42 @@
             Transformer to positional encoding. A second passage explains that the positional signal
             is added to an embedding. The bridge between those two facts is the entity they share.
           </p>
-          <p class="chain">
-            <strong>Transformer</strong> → positional encoding → <strong>embedding</strong>
-          </p>
+          <figure class="bridge" id="bridge">
+            <figcaption>Remove a passage to see which claim survives.</figcaption>
+            <div role="group" aria-label="Passages in the evidence set">
+              <button aria-pressed="true" aria-controls="claim">
+                <small>Passage A · §3.5</small>
+                A Transformer needs information about the order of its input tokens.
+              </button>
+              <button aria-pressed="true" aria-controls="claim">
+                <small>Passage B · §3.5</small>
+                A positional encoding is added to the embedding at each position.
+              </button>
+            </div>
+            <svg viewBox="0 0 540 150" aria-hidden="true">
+              <path class="hop" d="M82 57Q173 -3 270 57" pathLength="1" />
+              <path class="hop" d="M270 57Q367 -3 458 57" pathLength="1" />
+              <g class="vertex" transform="translate(82,57)">
+                <circle r="14" />
+                <text y="54">Word order</text>
+              </g>
+              <g class="vertex" transform="translate(270,57)">
+                <circle r="21" />
+                <text y="54">Position</text>
+              </g>
+              <g class="vertex" transform="translate(458,57)">
+                <circle r="14" />
+                <text y="54">Embedding</text>
+              </g>
+            </svg>
+            <div id="claim" role="status">
+              <strong>Both passages</strong>
+              <p>
+                Position connects the two facts. Adding a signal to an embedding gives the model
+                information about order.
+              </p>
+            </div>
+          </figure>
           <p>
             The graph query in this implementation expands
             <strong>one edge per matched entity</strong> and ranks the results by co-occurrence

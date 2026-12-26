@@ -6,33 +6,28 @@
     linear-gradient(160deg, #ffacb5, #ff9dda);
   color: #4a1245;
 }
-.voicehead,
-.bind {
+.voicehead {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   align-items: center;
   gap: 4vw;
 }
-.voicehead h2,
-.bind h2 {
-  font-size: min(6vw, 9.5dvh);
-  margin-bottom: 2dvh;
+.voicehead h2 {
+  font-size: min(6vw, 9.5svh);
+  margin-bottom: 2svh;
 }
-.testHarness,
-.evidencePath,
-.map {
+.testHarness {
   font:
-    550 clamp(16px, min(1.44vw, 2.6dvh), 26px)/1.34 "Mona Sans",
+    550 clamp(16px, min(1.44vw, 2.6svh), 26px)/1.34 "Mona Sans",
     sans-serif;
   letter-spacing: -0.025em;
 }
 .choices {
   display: flex;
   gap: 0.45em;
-  margin: 1.6dvh 0;
+  margin: 1.6svh 0;
 }
-.choices button,
-.node {
+.choices button {
   font: 600 0.82em var(--mono);
   color: inherit;
   border: 1px solid;
@@ -49,8 +44,7 @@
   border-color: #4a1245;
 }
 .turns,
-.reviewline,
-.evidencePath {
+.reviewline {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
@@ -78,7 +72,7 @@
 }
 .lane svg {
   width: 100%;
-  height: 6.4dvh;
+  height: 6.4svh;
 }
 .lane span:before {
   content: " / ";
@@ -91,130 +85,28 @@
   align-items: start;
 }
 .reviewline strong,
-.reviewline small,
-.evidencePath span {
+.reviewline small {
   display: block;
 }
-.reviewline small,
-.evidencePath span {
+.reviewline small {
   margin-bottom: 0.4em;
 }
-#pages,
-.graphFigure {
-  background:
-    radial-gradient(ellipse at 70% 25%, #7056e8, transparent 54%),
-    linear-gradient(155deg, #2a27ac, #204ae0 72%, #4e71fb);
-  color: #fff8ce;
-}
-.bind {
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 1vw;
-}
-.bind .hint {
-  font: 600 clamp(12px, 1.1vw, 20px) var(--mono);
-  margin-top: 2.2dvh;
-  color: #e2ff65;
-}
-.map {
-  position: relative;
-  width: min(100%, 78dvh);
-  aspect-ratio: 600/384;
-  justify-self: center;
-  container-type: inline-size;
-}
-.web {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.routes path,
-.branches,
-.branchIcon {
-  fill: none;
-  stroke: #cdcaff;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.routes path {
-  opacity: 0.4;
-}
-.routes path.selected {
-  stroke: #dfff62;
-  stroke-width: 3.5;
-  opacity: 1;
-}
-.branchIcon {
-  fill: #353ad1;
-  stroke-width: 2.6;
-  stroke: #e4ff7e;
-}
-.captions {
-  fill: #f8f7ec;
-  font: 500 20px var(--mono);
-}
-.node {
-  top: 13%;
-  position: absolute;
-  transform: translate(-50%, -50%);
-  font-size: clamp(11px, 3.1cqw, 20px);
-  color: #fff;
-  background: #2b2aa4;
-  border-color: #bbc7ff;
-}
-.node[aria-pressed="true"],
-.node:hover {
-  color: #1c208e;
-  background: #dcff66;
-  border-color: #dcff66;
-}
-.n0 {
-  left: 16.666%;
-}
-.n1 {
-  left: 50%;
-}
-.n2 {
-  left: 83.333%;
-}
-.evidencePath {
-  position: relative;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 2.5dvh;
-  gap: 2.5em;
-}
-.evidencePath > div {
-  border-top: 1px solid;
-  padding-top: 1em;
-}
-.evidencePath span {
-  color: #dfff53;
-}
 @media (max-width: 720px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
-  .voicehead,
-  .bind {
+  .voicehead {
     display: block;
   }
-  .voicehead h2,
-  .bind h2 {
-    font-size: min(10.45vw, 6.2dvh);
-    margin-bottom: 1.6dvh;
+  .voicehead h2 {
+    font-size: min(10.45vw, 6.2svh);
+    margin-bottom: 1.6svh;
   }
-  .voicehead h2 br,
-  .bind h2 br {
+  .voicehead h2 br {
     display: none;
   }
-  .voicehead br + *,
-  .bind br + * {
+  .voicehead br + * {
     margin-left: 0.15em;
   }
-  .testHarness,
-  .map,
-  .evidencePath {
-    font-size: clamp(14px, min(4vw, 2.05dvh), 22px);
+  .testHarness {
+    font-size: clamp(14px, min(4vw, 2.05svh), 22px);
   }
   .choices {
     gap: 4px;
@@ -251,31 +143,8 @@
     padding: 0.95em;
     line-height: 1.23;
   }
-  .map {
-    width: min(99%, 49dvh);
-    margin: 1.6dvh auto;
-  }
-  .bind .hint {
-    display: none;
-  }
-  .captions {
-    font-size: 22px;
-  }
-  .evidencePath {
-    display: block;
-    margin-top: 0;
-  }
-  .evidencePath > div {
-    display: grid;
-    grid-template-columns: 28% 1fr;
-    align-items: baseline;
-    gap: 1em;
-    padding: 0.62em 0;
-    line-height: 1.22;
-  }
   .lane .cap,
-  .reviewline .cap,
-  .evidencePath .cap {
+  .reviewline .cap {
     font-size: 0.71em;
   }
 }
@@ -287,45 +156,25 @@
   .reviewline {
     padding: 0.8em 1em;
   }
-  .map {
-    width: min(95%, 68dvh);
-  }
   @media (orientation: portrait) {
-    .map {
-      width: min(89%, 41dvh);
+    .voicehead h2 {
+      font-size: 5svh;
     }
-    .voicehead h2,
-    .bind h2 {
-      font-size: 5dvh;
-    }
-    .testHarness,
-    .evidencePath {
+    .testHarness {
       font-size: 13px;
-    }
-    .node {
-      font-size: 10px;
-    }
-    .evidencePath > div {
-      padding: 0.42em 0;
     }
   }
 }
 
-.node {
-  white-space: nowrap;
-  padding-inline: 0.8em;
-}
 .choices button {
   text-align: center;
 }
 @media (orientation: landscape) and (max-height: 530px) {
-  .casebody .testHarness,
-  .casebody .map,
-  .casebody .evidencePath {
-    font-size: clamp(11px, 3.05dvh, 16px);
+  .casebody .testHarness {
+    font-size: clamp(11px, 3.05svh, 16px);
   }
   .casebody .choices button {
-    min-height: 7.7dvh;
+    min-height: 7.7svh;
     padding: 0.5em 1em;
   }
   .casebody .lane,
@@ -337,30 +186,14 @@
     font-size: 1.03em;
   }
   .casebody .lane svg {
-    height: 4dvh;
-  }
-  .casebody .map {
-    width: min(97%, 74dvh);
-  }
-  .casebody .node {
-    font-size: 10px;
-  }
-  .casebody .evidencePath {
-    margin-top: 1dvh;
-    gap: 1.6em;
-  }
-  .casebody .evidencePath > div {
-    padding-top: 0.6em;
+    height: 4svh;
   }
   .casebody .hint {
     display: none;
   }
 }
 @media (min-height: 681px) and (orientation: portrait) and (max-height: 900px) {
-  .casebody .map {
-    width: min(96%, 45dvh);
-  }
   .art {
-    width: min(101vw, 43dvh);
+    width: min(101vw, 43svh);
   }
 }

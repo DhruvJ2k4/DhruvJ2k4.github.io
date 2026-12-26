@@ -84,23 +84,15 @@
 .demo > .wrap {
   max-width: 980px;
 }
-.demo .map {
-  margin: 1.5em auto;
-  width: min(96%, 620px);
-}
 .demo .cap {
   font: 600 0.76em var(--mono);
   text-transform: uppercase;
 }
-.demo .testHarness,
-.demo .evidencePath {
+.demo .testHarness {
   font-size: clamp(16px, 1.4vw, 20px);
 }
 .demo a:hover {
   color: #dfff72;
-}
-.demo .node {
-  transform: translate(-50%, -50%);
 }
 .ledger > .wrap {
   max-width: 930px;
@@ -194,8 +186,7 @@
   .demo .wrap > small {
     font-size: 11px;
   }
-  .demo .testHarness,
-  .demo .evidencePath {
+  .demo .testHarness {
     font-size: 14px;
   }
   .journal .social {
@@ -360,7 +351,8 @@
   background: #cdff94;
   width: 1.6px;
   margin: auto;
-  height: clamp(21px, 2.4vw, 34px);
+  --length: clamp(21px, 2.4vw, 34px);
+  height: var(--length);
   position: relative;
 }
 .shaft::after {
@@ -446,5 +438,149 @@
   }
   .runPlanner .knobs label {
     margin: 0.6em 0;
+  }
+}
+
+/* Selecting a stage marks only its dependencies in the two index branches. */
+.flowbox.upstream {
+  background: #332fbc;
+  border-color: #88fbed;
+  color: #bafff2;
+}
+.flow svg path {
+  stroke-dasharray: 9 4;
+}
+.bridge {
+  margin: 2em 0;
+  background: radial-gradient(ellipse at 70% 40%, #653cd5, transparent 60%), #272eb1;
+  color: #fffcdd;
+  padding: clamp(16px, 4vw, 38px);
+  border-radius: 20px;
+}
+.bridge figcaption {
+  font:
+    670 1.02em/1.26 "Mona Sans",
+    sans-serif;
+  letter-spacing: -0.035em;
+  margin-bottom: 1em;
+}
+.bridge [role="group"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 0.7em;
+}
+.bridge button {
+  background: #202295;
+  border-radius: 10px;
+  color: #fff;
+  text-align: left;
+  line-height: 1.35;
+  font-weight: 540;
+  font-size: clamp(14px, 1.45vw, 18px);
+  padding: 1em;
+}
+.bridge button[aria-pressed="true"] {
+  color: #1d215c;
+  background: #e3ff87;
+  border-color: #e3ff87;
+}
+.bridge button small {
+  font-size: 0.77em;
+  letter-spacing: -0.035em;
+  margin-bottom: 0.6em;
+}
+.bridge button small::before {
+  content: "+ ";
+}
+.bridge button[aria-pressed="true"] small::before {
+  content: "✓ ";
+}
+.bridge button:focus-visible {
+  outline-color: white;
+}
+.bridge svg {
+  margin-top: 0.72em;
+  width: 100%;
+}
+.vertex circle {
+  fill: #e3ff87;
+  stroke: #202295;
+  stroke-width: 6;
+}
+.vertex text {
+  fill: white;
+  text-anchor: middle;
+  font: 700 21px var(--mono);
+}
+.hop {
+  stroke: #e3ff87;
+  stroke-width: 4;
+  stroke-dasharray: 1;
+  fill: none;
+}
+.hop.missing {
+  stroke-dasharray: 0.025 0.052;
+  opacity: 0.4;
+}
+.vertex.missing {
+  opacity: 0.44;
+}
+#claim {
+  min-height: 7.4em;
+  padding-top: 1em;
+  border-top: 1px solid #ffffff60;
+  font-size: 0.9em;
+  line-height: 1.42;
+}
+#claim strong {
+  color: #e3ff87;
+}
+#claim p {
+  margin-top: 0.36em;
+}
+@media (max-width: 550px) {
+  .bridge [role="group"] {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .bridge button {
+    padding: 0.85em;
+  }
+  .bridge button small {
+    margin-bottom: 0.24em;
+  }
+  .vertex text {
+    font-size: 23px;
+  }
+  #claim {
+    min-height: 9.4em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .flow {
+      view-timeline-name: --flow;
+    }
+    .flow .shaft::before {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #efff93;
+      box-shadow: 0 0 10px #deff86;
+      animation: travel linear both;
+      animation-timeline: --flow;
+      animation-range: entry 20% cover 74%;
+    }
+    @keyframes travel {
+      from {
+        transform: translate(-50%, 0);
+      }
+      to {
+        transform: translate(-50%, calc(var(--length) - 9px));
+      }
+    }
   }
 }

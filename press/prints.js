@@ -1,6 +1,5 @@
 /* Miniature pieces of printed matter. All coordinates, prose and sources are local. */
 function desk() {
-  const gh = "https://github.com/DhruvJ2k4/";
   const dot = (x, y, r, c) =>
     '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>';
   const box = (x, y, w, h, fill, r = 0) =>
@@ -179,7 +178,7 @@ function desk() {
       "squadwriter",
       revise,
       4,
-      gh + "squadwriter",
+      "/work/squadwriter/",
       "Draft in parallel and give one editor the final merge.",
     ],
     [
@@ -187,7 +186,7 @@ function desk() {
       "queries",
       ticket,
       -7,
-      gh + "Query_Anomaly_detector",
+      "/sketches/queries/",
       "Explore the NumPy pipeline I used to group 12,613 search queries.",
     ],
     [

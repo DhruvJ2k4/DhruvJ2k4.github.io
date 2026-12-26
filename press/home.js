@@ -13,23 +13,17 @@ function init() {
   });
   $("signals").innerHTML =
     '<path d="' + rays + '" stroke="#241759" stroke-width="1.2" opacity=".63"/>';
-  // Read position once per hover. No easing or delayed layout reads on pointermove.
+  // Read handset-local coordinates. Its decorative children do not intercept
+  // pointers, so the lens needs neither layout reads nor a scroll listener.
   const aperture = qs(".print");
-  let bounds;
-  const reset = () => {
-    bounds = null;
-    art.classList.remove("scan");
-  };
-  hand.onpointermove = (e) => {
+  const reset = () => art.classList.remove("scan");
+  hand.onpointerenter = hand.onpointermove = (e) => {
     if (e.pointerType === "touch" || media.matches) return;
-    bounds ??= hand.getBoundingClientRect();
-    aperture.style.clipPath =
-      "circle(16% at " + (e.clientX - bounds.left) + "px " + (e.clientY - bounds.top) + "px)";
+    aperture.style.clipPath = `circle(16% at ${e.offsetX}px ${e.offsetY}px)`;
     art.classList.add("scan");
   };
   hand.onpointerleave = hand.onpointercancel = reset;
-  addEventListener("resize", reset);
-  addEventListener("scroll", reset, { passive: true });
+  media.addEventListener("change", reset);
   const copy = [
     ["question", "essay", "after"].map((id) => $(id).textContent),
     [
