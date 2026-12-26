@@ -1,43 +1,161 @@
 <!doctype html>
-<html lang="en" id="top"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Market data platform — Dhruv Jadav</title>
-<meta name="description" content="I built a point-in-time data platform for Indian equities. It keeps the original records and tracks when each fact became public.">
-<link rel="canonical" href="https://dhruvj2k4.github.io/work/market-data/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Market data platform — Dhruv Jadav">
-<meta property="og:description" content="I built a point-in-time data platform for Indian equities. It keeps the original records and tracks when each fact became public.">
-<meta property="og:url" content="https://dhruvj2k4.github.io/work/market-data/">
-<meta property="og:image" content="https://dhruvj2k4.github.io/img/market-data.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffdc72">
-<link rel="icon" href="/img/icon.svg">
-<link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-</head>
-<body class="theme-market-data"><a href="#main" class="skip">Skip to content</a>
-<header class="wrap"><a class="brand" href="/"><img src="/img/icon.svg" width="43" height="38" alt="">Dhruv Jadav</a>
-<nav aria-label="Main"><a href="/#work">Work</a><a href="/lab/">Lab</a><a href="/#notes">About</a><a href="https://github.com/DhruvJ2k4">GitHub ↗</a></nav></header>
-<main id="main">
-<article class="case market-data"><div class="wrap casehead"><small><a href="/#work">Work</a> &nbsp; / &nbsp; 02 &nbsp; / &nbsp; Market data platform</small>
-<h1>What did we know on Tuesday?</h1><p>I built a point-in-time data platform for Indian equities. It keeps the original records and tracks when each fact became public.</p><a class="returnDemo" href="/#market">Split a share →</a></div>
-
-<section class="ledger"><div class="wrap"><small>Interactive example &nbsp; / &nbsp; Fictional market data</small><h2>As of <span id="day">Tuesday</span></h2>
-<svg id="closes" viewBox="0 0 800 145" aria-hidden="true"></svg><label for="date">Move the market close</label><input id="date" type="range" min="0" max="4" step="1" value="1">
-<div class="week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
-<div class="records" aria-live="polite"><div><small>Closing price</small><strong id="price">₹510</strong></div><div><small>Share split</small><strong id="split">Unknown</strong></div><div><small>Surveillance</small><strong id="flag">Clear</strong></div></div>
-<p id="explain">Move the date forward to reveal new public information.</p></div></section>
-<section class="wrap story"><div><small>01 &nbsp; / &nbsp; Time</small><h2>Two dates for one event</h2><p>In this example, a split is announced on Wednesday and takes effect on Friday. A Tuesday decision can’t use the announcement. A Thursday report can include the news but still needs the old share count.</p><p>The slider illustrates the rule with invented records. The repository tests historical membership and corporate actions on fixtures.</p></div>
-<div><small>02 &nbsp; / &nbsp; Reliability</small><h2>Keep the original</h2>
-<p>Raw files stay intact. The importer recognizes three formats and stops on an unfamiliar one. The curated tables get published together so an analyst never reads half an update.</p>
-<p>When a security is excluded, I want to see every reason. <a href="https://github.com/DhruvJ2k4/platform/blob/main/src/quant/curate/universe.py">Read the universe builder ↗</a></p>
-<a href="https://github.com/DhruvJ2k4/platform/blob/main/tests/golden/test_golden_universe.py" class="action">Inspect a test case ↗</a></div></section>
-<a class="wrap next" href="/work/conversation-lab/"><small>Next project</small><h2>Conversation Lab →</h2></a>
-</article></main>
-<footer id="contact"><div class="wrap"><small>Get in touch</small>
-<h2>What are you building?</h2><p>I’m interested in product engineering and forward-deployed roles where I can work directly with the people using the software.</p>
-<a class="action" href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/">Connect on LinkedIn ↗</a><a class="inline" href="https://github.com/DhruvJ2k4">GitHub ↗</a>
-<div class="bottom"><span>Dhruv Jadav</span><a href="#top">Back to top ↑</a></div></div></footer>
-<script src="/main.js"></script>
-</body></html>
+<html lang="en" id="top" class="journal">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Market data platform · Did the stock really lose half its value? — Dhruv Jadav</title>
+    <meta
+      name="description"
+      content="I built a data platform for Indian equities that can replay what a trader could have known at the close. Take one share through this fictional week and watch what happens on Friday."
+    />
+    <meta name="theme-color" content="#fff4cc" />
+    <link rel="canonical" href="https://dhruvj2k4.github.io/work/market-data/" />
+    <meta
+      property="og:title"
+      content="Market data platform · Did the stock really lose half its value? — Dhruv Jadav"
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:description"
+      content="I built a data platform for Indian equities that can replay what a trader could have known at the close. Take one share through this fictional week and watch what happens on Friday."
+    />
+    <meta property="og:url" content="https://dhruvj2k4.github.io/work/market-data/" />
+    <meta property="og:image" content="https://dhruvj2k4.github.io/img/market-data.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/img/icon.svg" />
+    <link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/press/journal.css" />
+  </head>
+  <body class="theme-market-data">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="wrap">
+      <a class="brand" href="/"
+        ><img width="58" height="58" src="/img/icon.svg" alt="" />Dhruv Jadav</a
+      >
+      <nav aria-label="Main">
+        <a href="/#notes">About</a><a href="/#open">Work</a><a href="/lab/">Lab</a
+        ><a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="case market-data">
+        <div class="wrap casehead">
+          <div class="byline"><a href="/#market">← Back</a><span>Market data platform</span></div>
+          <h1>Did the stock really lose half its value?</h1>
+          <p>
+            I built a data platform for Indian equities that can replay what a trader could have
+            known at the close. Take one share through this fictional week and watch what happens on
+            Friday.
+          </p>
+        </div>
+        <section class="ledger">
+          <div class="wrap">
+            <small>Interactive example &nbsp; / &nbsp; Fictional market data</small>
+            <h2>As of <span id="day">Tuesday</span></h2>
+            <svg id="closes" viewBox="0 0 800 145" aria-hidden="true"></svg
+            ><label for="date">Move the market close</label
+            ><input id="date" type="range" min="0" max="4" step="1" value="1" />
+            <div class="week" aria-hidden="true">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span>
+            </div>
+            <div class="records" aria-live="polite">
+              <div><small>Closing price</small><strong id="price">₹510</strong></div>
+              <div><small>Share split</small><strong id="split">Unknown</strong></div>
+              <div><small>Surveillance</small><strong id="flag">Clear</strong></div>
+            </div>
+            <div class="records totals">
+              <div><small>Shares held</small><strong id="quantity"></strong></div>
+              <div><small>Holding value</small><strong id="holding"></strong></div>
+              <div><small>Day return</small><strong id="daily"></strong></div>
+            </div>
+            <p id="explain">Move the date forward to reveal new public information.</p>
+          </div>
+        </section>
+        <section class="reading">
+          <h2>Why Friday looks like a crash</h2>
+          <p>
+            Imagine you own one share on Thursday. It closes at ₹508. On Friday it closes at ₹255.
+            Before you calculate a loss, check how many shares you own.
+          </p>
+          <p>
+            On Friday morning the two-for-one split takes effect. You now hold two shares worth ₹510
+            in total. The gain is ₹2, or <strong>0.39%</strong>. You get the same answer by
+            comparing ₹255 with Thursday’s ₹254 per share on the new basis. Slide back to Thursday
+            and watch the whole line change units.
+          </p>
+          <p>
+            A bonus issue also increases the number of shares you hold. A cash dividend puts money
+            in your hands while leaving the share count alone. A series adjusted for splits and
+            bonuses still needs separate cash-flow data to measure total return.
+          </p>
+        </section>
+        <section class="reading">
+          <h2>Two clocks for the same fact</h2>
+          <p>
+            The exchange receives an announcement on Wednesday. The split becomes effective on
+            Friday. Each date answers a different question. When could a trader have read the news?
+            And when should a portfolio start counting twice as many shares?
+          </p>
+          <p>
+            In a backtest, the first question is easy to miss. A file downloaded today may already
+            contain the Friday adjustment. A strategy that only considers shares under ₹300 might
+            accidentally buy on Tuesday, even though Tuesday’s quoted price was ₹510. That’s
+            look-ahead bias.
+          </p>
+        </section>
+        <ol class="pipeline">
+          <li>Exchange files</li>
+          <li>Format checks</li>
+          <li>Corporate actions</li>
+          <li>Daily universe</li>
+        </ol>
+        <section class="reading">
+          <h2>Who was eligible to trade?</h2>
+          <p>
+            For my Indian equities platform I kept the raw records intact. The importer recognizes
+            three file layouts and stops when it meets an unfamiliar one. I publish the curated
+            tables together so a reader gets one consistent snapshot.
+          </p>
+          <p>
+            I also kept the price separate from the decision to include a security. Move the slider
+            to Thursday. A surveillance flag appears before the split takes effect. It can change
+            eligibility under a particular strategy’s rules even though the quoted price is still
+            valid. A flag alone does not mean trading has stopped.
+          </p>
+          <p>
+            The
+            <a href="https://github.com/DhruvJ2k4/platform/blob/main/src/quant/curate/universe.py"
+              >universe builder</a
+            >
+            preserves reasons for exclusion. A
+            <a
+              href="https://github.com/DhruvJ2k4/platform/blob/main/tests/golden/test_golden_universe.py"
+              >fixed test case</a
+            >
+            lets me check that a change to the pipeline still reconstructs the same day. That’s the
+            test I care about before I trust a return chart.
+          </p>
+        </section>
+        <div class="wrap closing">
+          <a href="https://github.com/DhruvJ2k4/platform">View source on GitHub ↗</a
+          ><a href="/#market">← Back</a>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap bottom">
+        <a href="/">Dhruv Jadav</a>
+        <div class="social">
+          <a href="https://github.com/DhruvJ2k4">GitHub <span aria-hidden="true">↗</span></a
+          ><a href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/"
+            >LinkedIn <span aria-hidden="true">↗</span></a
+          ><a href="/Dhruv-Jadav.pdf">Résumé <span aria-hidden="true">↗</span></a
+          ><a href="mailto:dhruv4jadav@gmail.com">Email <span aria-hidden="true">↗</span></a
+          ><a href="tel:+918484084355">Call <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </footer>
+    <script defer src="/main.js"></script>
+  </body>
+</html>

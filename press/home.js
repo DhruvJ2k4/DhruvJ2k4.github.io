@@ -7,8 +7,7 @@ function init() {
     const a = i * 0.026 - 2.5,
       r =
         255 +
-        (15 + Math.sin(i * 0.32) * 13 + Math.cos(i * 0.77) * 13) *
-          (0.4 + Math.sin(i * 0.068) ** 2);
+        (15 + Math.sin(i * 0.32) * 13 + Math.cos(i * 0.77) * 13) * (0.4 + Math.sin(i * 0.068) ** 2);
     const dot = (r) => [340 + Math.cos(a) * r, 354 + Math.sin(a) * r];
     return (
       '<path d="M' +
@@ -20,12 +19,7 @@ function init() {
   });
   let frame;
   hand.onpointermove = (e) => {
-    if (
-      media.matches ||
-      e.pointerType === "touch" ||
-      art.classList.contains("pinned")
-    )
-      return;
+    if (media.matches || e.pointerType === "touch") return;
     const { clientX: x, clientY: y } = e;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
@@ -39,36 +33,18 @@ function init() {
     cancelAnimationFrame(frame);
     art.classList.remove("scan");
   };
-  $("inspect").onclick = (e) => {
-    const active = art.classList.toggle("pinned");
-    art.classList.remove("scan");
-    e.currentTarget.setAttribute("aria-pressed", String(active));
-    e.currentTarget.textContent = active
-      ? "[ × ]  Hide code"
-      : "[ </> ]  Inspect handset";
-  };
-  const note = qs(".note article");
-  const texts = [
+
+  const copy = [
+    ["question", "essay", "after"].map((id) => $(id).textContent),
     [
-      $("question").textContent,
-      $("essay").textContent,
-      $("after").textContent,
-      "#calls",
-      "Put the agent to the test ↘",
+      "What changed on Monday?",
+      "I ask people to walk me through the last time they used what I built. A pause, a workaround or an extra check tells me where to look next.",
+      "Then I put a number next to that feedback. How much time did we save? How often did someone still have to step in? Did they come back the following week?",
     ],
     [
-      "I kept both readings.",
-      "When I smoothed my guitar tuner, its needle moved less. But did that mean people would tune faster?",
-      "I measured 112 sustained notes. The median spread fell from 7.9 to 5.1 cents. Median error rose from 1.2 to 2.0. I’d like to put both versions in a beginner’s hands and time the next tune-up.",
-      "https://github.com/DhruvJ2k4/ElectricGuitar101/blob/main/docs/audio/w1-tuner-steadiness.json",
-      "See what I measured ↗",
-    ],
-    [
-      "Sit with the team.",
-      "I’m drawn to product and forward-deployed engineering because I want to see where a tool fits in someone’s day.",
-      "Give me a decision someone has to check a hundred times. I want to watch them do it once, build the smallest useful test and put it back in their hands.",
-      "#contact",
-      "Talk to me ↘",
+      "Keep the curve steep.",
+      "I want to keep taking on problems that make me a beginner again. Lately that’s meant moving between how a model works and how a team actually uses it.",
+      "I’m drawn to forward-deployed work because I get to learn both sides in the same room. I want to stay close enough to see the result and try again.",
     ],
   ];
   document.querySelectorAll(".topics button").forEach(
@@ -76,12 +52,8 @@ function init() {
       (b.onclick = () => {
         pick(".topics button", i);
         $("sheetNo").textContent = "0" + (i + 1) + " / 03";
-        ["question", "essay", "after"].forEach(
-          (id, n) => ($(id).textContent = texts[i][n]),
-        );
-        $("follow").href = texts[i][3];
-        $("follow").textContent = texts[i][4];
-        reveal(note);
+        ["question", "essay", "after"].forEach((id, k) => ($(id).textContent = copy[i][k]));
+        reveal(qs(".note article"));
       }),
   );
 }
@@ -115,9 +87,7 @@ function guitar() {
     hint = prompt.textContent;
   const focus = () => {
     prompt.textContent =
-      "Fret " +
-      fret +
-      " · Left and right select a fret. Press a string key to play.";
+      "Fret " + fret + " · Left and right select a fret. Press a string key to play.";
     Opener.resize();
     wake();
   };
@@ -143,19 +113,14 @@ function guitar() {
           ? 0
           : e.key === "End"
             ? 12
-            : Math.min(
-                12,
-                Math.max(0, fret + (e.key === "ArrowRight" ? 1 : -1)),
-              );
+            : Math.min(12, Math.max(0, fret + (e.key === "ArrowRight" ? 1 : -1)));
       focus();
       b.setAttribute("aria-label", name + ", fret " + fret);
     };
     b.onblur = () => b.setAttribute("aria-label", name);
     b.onclick = (e) => {
       if (e.detail || !fret) return playOpen();
-      const x =
-        0.055 +
-        (0.945 * (1 - 2 ** (-(fret - 0.5) / 12))) / (1 - 2 ** (-12.6 / 12));
+      const x = 0.055 + (0.945 * (1 - 2 ** (-(fret - 0.5) / 12))) / (1 - 2 ** (-12.6 / 12));
       const y = 0.09 + (0.82 * (5.5 - j)) / 6;
       const demo = Demos.list[0].demo;
       demo.pointer("down", x, y);
@@ -173,9 +138,7 @@ function guitar() {
   }).observe(root);
   document.addEventListener("visibilitychange", wake);
   media.addEventListener("change", wake);
-  ["click", "pointerdown", "pointermove"].forEach((name) =>
-    root.addEventListener(name, wake),
-  );
+  ["click", "pointerdown", "pointermove"].forEach((name) => root.addEventListener(name, wake));
   document.fonts.ready.then(() => {
     Opener.resize();
     wake();
@@ -200,9 +163,7 @@ function stock() {
     curve(260, 160, 109 + j * 2.8, 82 + j * 1.55, 510, 26, 0.105, j * 0.32),
   );
   for (const x of [78, 442])
-    cuts += repeat(11, (j) =>
-      curve(x, 160, 25 + j * 2, 25 + j * 2, 280, 12, 0.18, j * 0.35),
-    );
+    cuts += repeat(11, (j) => curve(x, 160, 25 + j * 2, 25 + j * 2, 280, 12, 0.18, j * 0.35));
   const borders = repeat(
     8,
     (j) =>
@@ -234,31 +195,31 @@ function stock() {
     [
       1,
       "15 Jan 2024 · Starting close",
-      "Follow one ₹100 closing price through the actions that changed its share basis.",
+      "Start with one share worth ₹100. Change the date to divide that same ₹100 into smaller pieces.",
       "1 × 1",
     ],
     [
       5,
       "01 Jun 2024 · Five-for-one split",
-      "Each old share becomes five. On this basis the same close reads ₹20.",
+      "One share splits into five. Each piece represents ₹20 of the original ₹100.",
       "1 × 5",
     ],
     [
       5,
       "01 Sep 2024 · ₹5 dividend",
-      "The dividend pays cash. The share count stays at five, so this price factor stays put.",
+      "A cash dividend changes no share counts. This view adjusts only for splits and bonuses.",
       "5 × 1",
     ],
     [
       10,
       "01 Feb 2025 · One-for-one bonus",
-      "One new share for each existing share. The count doubles and the equivalent price halves.",
+      "One extra share for every share held. Your five pieces become ten, each representing ₹10.",
       "5 × 2",
     ],
     [
       30,
       "01 Aug 2025 · Two actions on one day",
-      "A one-for-two bonus takes 10 shares to 15. A two-for-one split takes 15 to 30. Round only after dividing.",
+      "A bonus turns 10 shares into 15. A split turns 15 into 30. Each now represents about ₹3.33.",
       "10 × 3",
     ],
   ];
@@ -270,7 +231,7 @@ function stock() {
     pick("#actions button", step);
     $("units").textContent = String(n).padStart(2, "0");
     $("unitLabel").textContent = n === 1 ? "SHARE" : "SHARES";
-    $("price").textContent = "₹" + (100 / n).toFixed(2);
+    $("price").textContent = n + " × ₹" + (n === 30 ? "3⅓" : 100 / n) + " = ₹100";
     $("factor").textContent = math;
     $("event").textContent = name;
     $("story").textContent = story;
@@ -288,12 +249,7 @@ function stock() {
         "%)";
       card.style.transform = state;
       if (old !== n)
-        motion(
-          card,
-          [{ transform: "rotate(0deg)" }, { transform: state }],
-          300,
-          (n - k) * 8,
-        );
+        motion(card, [{ transform: "rotate(0deg)" }, { transform: state }], 300, (n - k) * 8);
     });
     if (old !== n) {
       motion(
@@ -305,114 +261,14 @@ function stock() {
         180,
         250,
       );
-      motion(
-        $("units"),
-        [{ transform: "scale(.7)" }, { transform: "scale(1)" }],
-        260,
-      );
+      motion($("units"), [{ transform: "scale(.7)" }, { transform: "scale(1)" }], 260);
     }
     reveal($("story"));
   }
-  document
-    .querySelectorAll("#actions button")
-    .forEach((b, i) => (b.onclick = () => show(i)));
+  document.querySelectorAll("#actions button").forEach((b, i) => (b.onclick = () => show(i)));
   $("advance").onclick = () => show((step + 1) % 5);
   show(0);
-}
-function graph() {
-  const pile = qs(".pile"),
-    btn = $("thread"),
-    path = qs("#binding path"),
-    extra = qs(".pg2");
-  function bind() {
-    if (!pile.classList.contains("linked")) {
-      path.setAttribute("d", "");
-      return;
-    }
-    const box = pile.getBoundingClientRect();
-    const [r, l] = [qs(".pg1 b"), qs(".pg2 b")].map((a) =>
-      a.getBoundingClientRect(),
-    );
-    const x = r.right - box.x - 4,
-      y = r.bottom - box.y + 2,
-      ex = l.left - box.x,
-      ey = l.bottom - box.y + 4;
-    path.setAttribute(
-      "d",
-      "M" +
-        x +
-        " " +
-        y +
-        " C" +
-        (x + Math.min(73, box.width * 0.11)) +
-        " " +
-        (y - 23) +
-        " " +
-        (ex - Math.min(70, box.width * 0.1)) +
-        " " +
-        (ey + 28) +
-        " " +
-        ex +
-        " " +
-        ey,
-    );
-  }
-  let frame;
-  function show(on) {
-    pile.classList.toggle("linked", on);
-    extra.inert = !on;
-    btn.setAttribute("aria-pressed", String(on));
-    btn.textContent = on ? "Withdraw source 02 ↙" : "Follow the shared ID ↗";
-    path.style.strokeDasharray = "none";
-    path.style.strokeDashoffset = "0";
-    $("claim").textContent =
-      "The screen filters scores by the open conversation’s ID." +
-      (on
-        ? " The database enforces this link with a foreign key on scores.conversation_id."
-        : "");
-    reveal($("claim"));
-    cancelAnimationFrame(frame);
-    const t0 = performance.now();
-    function draw(t) {
-      bind();
-      if (on && !media.matches) {
-        const dist = path.getTotalLength();
-        path.style.strokeDasharray = String(dist);
-        path.style.strokeDashoffset = String(
-          dist * Math.max(0, 1 - (t - t0) / 520),
-        );
-        if (t - t0 < 580) frame = requestAnimationFrame(draw);
-        else path.style.strokeDasharray = "none";
-      }
-    }
-    draw(t0);
-  }
-  window.addEventListener("resize", bind);
-  btn.onclick = () => show(!pile.classList.contains("linked"));
-  show(false);
 }
 init();
 guitar();
 stock();
-
-graph();
-
-// Preserve public bookmarks from the earlier portfolio.
-function oldBookmarks() {
-  const routes = new Map([
-    ["guitar", "/work/guitar/"],
-    ["slide", "/work/guitar/#slide"],
-    ["prompts", "/work/squadwriter/"],
-    ["trades", "/work/market-data/"],
-    ["graph", "/work/ai-systems/"],
-    ["conversation", "/work/conversation-lab/"],
-    ["signs", "/lab/#signs"],
-    ["hat", "/lab/#hat"],
-    ["loans", "/lab/#loans"],
-    ["made", "/#work"],
-  ]);
-  const next = routes.get(location.hash.slice(1));
-  if (next) location.replace(next);
-}
-oldBookmarks();
-window.addEventListener("hashchange", oldBookmarks);

@@ -98,41 +98,6 @@ function experiment(root, slug) {
       });
       break;
     }
-    case "happy": {
-      const sequence = ["H", "N", "H", "N", "N", "S", "H", "H", "H", "H"];
-      range(slider("Frames to include", 10, 10, 1), (out, n) => {
-        const labels = { H: "happy", N: "neutral", S: "surprise" };
-        const votes = Object.keys(labels)
-          .map((k) => [k, sequence.slice(0, n).filter((a) => a === k).length])
-          .sort((a, b) => b[1] - a[1]);
-        const [k, total] = votes[0];
-        out.innerHTML =
-          '<div class="chips">' +
-          sequence
-            .map(
-              (f, i) =>
-                '<span style="background:' +
-                (i >= n
-                  ? "#eee4c7"
-                  : { H: "#ff91b8", N: "#96dcff", S: "#ffe267" }[f]) +
-                '">' +
-                (i < n ? f : "·") +
-                "</span>",
-            )
-            .join("") +
-          "</div>" +
-          n +
-          " of 10 synthetic frames · " +
-          (total === votes[1][1]
-            ? "Tied"
-            : labels[k] + " leads with " + total) +
-          ". " +
-          (n === 10
-            ? "The server sends the winning label and chat text to Gemini."
-            : "The server collects ten predictions before sending a label.");
-      });
-      break;
-    }
     case "pixels": {
       const cells = [
         0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1,
@@ -227,3 +192,6 @@ function experiment(root, slug) {
       root.remove();
   }
 }
+
+const demoRoot=qs(".minitest");
+experiment(demoRoot,demoRoot.dataset.demo);

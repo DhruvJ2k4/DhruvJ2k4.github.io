@@ -1,0 +1,45 @@
+.minitest {
+  margin-top: 26px;
+  padding-block: 20px;
+  border-block: 1px solid #25146166;
+  font-size: 16px;
+}
+.minitest svg {
+  width: 100%;
+  display: block;
+  max-height: 195px;
+}
+.minitest input {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  accent-color: #482285;
+}
+.minitest output,
+.minitest b {
+  display: block;
+  margin-block: 10px;
+}
+.minitest button {
+  margin: 3px 6px 3px 0;
+}
+.minitest code {
+  white-space: pre-line;
+  display: block;
+  padding: 16px;
+  background: #262166;
+  color: #fff3a7;
+  margin-top: 12px;
+}
+.minitest output {
+  font-weight: 650;
+}
+
+.minitest button[aria-pressed="true"] {
+  background: #251461;
+  color: white;
+}
+.reading h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  margin-top: 0.5em;
+}

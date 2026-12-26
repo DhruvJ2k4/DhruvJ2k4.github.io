@@ -21,6 +21,7 @@
     panel.style.setProperty("--fg", WORLDS[id][2]);
 
     page.stage = el("div", { className: "stage" });
+    page.stage.append(el("span",{className:"sweepZone",textContent:"↕"}));
     page.stage.setAttribute("role", "img");
     page.stage.setAttribute("aria-label", p.demo.hint);
     panel.append(page.stage);

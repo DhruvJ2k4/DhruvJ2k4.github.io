@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#ff704d"/><path d="M17 22 7 32l10 10m30-20 10 10-10 10M23 27v10m6-18v26m6-31v36m6-24v12" fill="none" stroke="#17164d" stroke-width="4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="DJ, a smiling star in a red cap">
+<g stroke="#17194b" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M72 17Q81 7 89 18L107 51L143 54Q158 56 146 70L120 95L127 132Q129 147 115 141L80 124L45 143Q32 150 32 136L39 98L11 73Q0 62 15 57L51 51Z" fill="#17194b" transform="translate(0 5)"/>
+<path d="M72 17Q81 7 89 18L107 51L143 54Q158 56 146 70L120 95L127 132Q129 147 115 141L80 124L45 143Q32 150 32 136L39 98L11 73Q0 62 15 57L51 51Z" fill="#fff18c"/>
+<g transform="rotate(-10 80 76)">
+<path d="M43 62L68 64Q72 92 51 85Q44 84 43 62M81 64L110 62Q108 93 88 85Q80 83 81 64" fill="#17194b"/>
+<path d="M39 62H114M61 96q12 14 28 0" fill="none"/>
+<path d="M51 75l6-6m33 7 7-7" fill="none" stroke="#b6fbeb" stroke-width="4"/></g>
+<g transform="rotate(-14 65 36)">
+<circle cx="76" cy="13" r="5" fill="#ff755e"/>
+<path d="M42 43C42 7 105 3 106 43Z" fill="#ff5738"/>
+<path d="M43 39Q2 42 11 49Q45 60 106 44Z" fill="#ff785b"/>
+<path d="M72 17Q59 23 61 38" fill="none" stroke-width="4"/>
+</g></g></svg>

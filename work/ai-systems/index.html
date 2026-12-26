@@ -1,44 +1,213 @@
 <!doctype html>
-<html lang="en" id="top"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI systems — Dhruv Jadav</title>
-<meta name="description" content="I built KnowledgeGraph-RAG to search across PDFs by meaning and by shared entities. Follow a question through a paper and inspect the sources that support the answer.">
-<link rel="canonical" href="https://dhruvj2k4.github.io/work/ai-systems/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="AI systems — Dhruv Jadav">
-<meta property="og:description" content="I built KnowledgeGraph-RAG to search across PDFs by meaning and by shared entities. Follow a question through a paper and inspect the sources that support the answer.">
-<meta property="og:url" content="https://dhruvj2k4.github.io/work/ai-systems/">
-<meta property="og:image" content="https://dhruvj2k4.github.io/img/ai-systems.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ceceff">
-<link rel="icon" href="/img/icon.svg">
-<link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-</head>
-<body class="theme-ai-systems"><a href="#main" class="skip">Skip to content</a>
-<header class="wrap"><a class="brand" href="/"><img src="/img/icon.svg" width="43" height="38" alt="">Dhruv Jadav</a>
-<nav aria-label="Main"><a href="/#work">Work</a><a href="/lab/">Lab</a><a href="/#notes">About</a><a href="https://github.com/DhruvJ2k4">GitHub ↗</a></nav></header>
-<main id="main">
-<article class="case ai-systems"><div class="wrap casehead"><small><a href="/#work">Work</a> &nbsp; / &nbsp; 04 &nbsp; / &nbsp; AI systems</small>
-<h1>What supports this answer?</h1><p>I built KnowledgeGraph-RAG to search across PDFs by meaning and by shared entities. Follow a question through a paper and inspect the sources that support the answer.</p><a class="returnDemo" href="/#pages">Join two sources →</a></div>
-
-<section class="evidence"><div class="wrap"><small>01 &nbsp; / &nbsp; KnowledgeGraph-RAG &nbsp; / &nbsp; Worked example</small>
-<h2>Trace the evidence</h2>
-<div class="buttons"><button data-query="0" aria-pressed="true">Architecture</button><button data-query="1">Word order</button><button data-query="2">Evaluation</button></div>
-<div class="trace-layout"><svg viewBox="0 0 400 280" id="concepts" aria-hidden="true"></svg><div id="trail" aria-live="polite"><div class="path"></div><h3></h3><p></p><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need ↗</a></div></div>
-<figcaption>Hand-curated paths through one paper. This example runs without an AI service.</figcaption>
-</div></section>
-<section class="wrap story"><div><small>Retrieval</small><h2>Two ways into a PDF</h2>
-<p>A passage may describe the right idea without using the same words as the question. I split the PDFs into chunks, embed them for semantic search and extract shared concepts for the graph.</p>
-<p><a href="https://github.com/DhruvJ2k4/KnowledgeGraph-RAG/blob/main/KG_RAG_backend/modules/tools.py">Read both search tools ↗</a></p></div>
-<div><small>Synthesis</small><h2>Keep the page in view</h2><p>The agent brings both results into its answer. Preserving source and page information gives a reviewer a place to check it. My next test would compare retrieval methods on the same questions with known supporting pages.</p><a class="action" href="https://github.com/DhruvJ2k4/KnowledgeGraph-RAG">Inspect the pipeline ↗</a></div></section>
-<a class="wrap next" id="conversation" href="/work/conversation-lab/"><small>Related experiment</small><h2>Test a voice agent →</h2></a>
-<a class="wrap next" href="/work/guitar/"><small>Next project</small><h2>ElectricGuitar101 →</h2></a>
-</article></main>
-<footer id="contact"><div class="wrap"><small>Get in touch</small>
-<h2>What are you building?</h2><p>I’m interested in product engineering and forward-deployed roles where I can work directly with the people using the software.</p>
-<a class="action" href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/">Connect on LinkedIn ↗</a><a class="inline" href="https://github.com/DhruvJ2k4">GitHub ↗</a>
-<div class="bottom"><span>Dhruv Jadav</span><a href="#top">Back to top ↑</a></div></div></footer>
-<script src="/main.js"></script>
-</body></html>
+<html lang="en" id="top" class="journal">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>KnowledgeGraph-RAG · How I built a knowledge graph for PDF search — Dhruv Jadav</title>
+    <meta
+      name="description"
+      content="My search agent pairs passages that read like the question with concepts that appear together in the documents. Here’s how I keep a path back to the page."
+    />
+    <meta name="theme-color" content="#fff4cc" />
+    <link rel="canonical" href="https://dhruvj2k4.github.io/work/ai-systems/" />
+    <meta
+      property="og:title"
+      content="KnowledgeGraph-RAG · How I built a knowledge graph for PDF search — Dhruv Jadav"
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:description"
+      content="My search agent pairs passages that read like the question with concepts that appear together in the documents. Here’s how I keep a path back to the page."
+    />
+    <meta property="og:url" content="https://dhruvj2k4.github.io/work/ai-systems/" />
+    <meta property="og:image" content="https://dhruvj2k4.github.io/img/ai-systems.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/img/icon.svg" />
+    <link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/press/interactive.css" />
+    <link rel="stylesheet" href="/press/journal.css" />
+  </head>
+  <body class="theme-ai-systems">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="wrap">
+      <a class="brand" href="/"
+        ><img width="58" height="58" src="/img/icon.svg" alt="" />Dhruv Jadav</a
+      >
+      <nav aria-label="Main">
+        <a href="/#notes">About</a><a href="/#open">Work</a><a href="/lab/">Lab</a
+        ><a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="case ai-systems">
+        <div class="wrap casehead">
+          <div class="byline"><a href="/#pages">← Back</a><span>KnowledgeGraph-RAG</span></div>
+          <h1>How I built a knowledge graph for PDF search</h1>
+          <p>
+            My search agent pairs passages that read like the question with concepts that appear
+            together in the documents. Here’s how I keep a path back to the page.
+          </p>
+        </div>
+        <section class="reading">
+          <h2>One question, two ways in</h2>
+          <p>
+            Ask a paper how the Transformer knows which word came first. A text search might look
+            for “word order”. The authors call the mechanism “positional encoding”. Searching by
+            meaning can bridge that gap. Following a link from the concept to an embedding can help
+            explain where the information enters the model.
+          </p>
+          <p>
+            This is retrieval-augmented generation, or RAG. A system retrieves evidence from a
+            collection at question time and gives that evidence to the model writing the answer. I
+            built two complementary indexes over the same collection.
+          </p>
+        </section>
+        <section class="demo graphFigure">
+          <div class="wrap">
+            <small
+              >Choose a node · Curated example from
+              <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></small
+            >
+            <div
+              class="map"
+              aria-label="Explore a knowledge graph about the Transformer"
+              role="group"
+            >
+              <svg class="web" viewBox="0 0 600 384" aria-hidden="true"></svg>
+              <button class="node n0" aria-pressed="true">Attention</button>
+              <button class="node n1" aria-pressed="false">Word order</button>
+              <button class="node n2" aria-pressed="false">Translation</button>
+            </div>
+            <div class="evidencePath" aria-live="polite">
+              <div>
+                <span class="cap">01 / FAISS</span>
+                <p id="passage"></p>
+              </div>
+              <div>
+                <span class="cap">02 / Neo4j</span>
+                <p id="relation"></p>
+              </div>
+              <div>
+                <span class="cap">03 / Search agent</span>
+                <p id="answer"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="reading">
+          <h2>Give every passage an address</h2>
+          <p>
+            I load PDFs page by page with LangChain’s PyPDFLoader. A recursive splitter breaks each
+            page into smaller passages with a little overlap. The overlap helps when the sentence
+            that explains a term sits across a boundary.
+          </p>
+          <p>
+            Each passage gets an ID like <code>d01p0001c01</code>, plus its source and page. The
+            <a
+              href="https://github.com/DhruvJ2k4/KnowledgeGraph-RAG/blob/main/KG_RAG_backend/modules/data_loader.py"
+              >loader</a
+            >
+            saves those records in JSON Lines. Two very different indexes can now point to exactly
+            the same passage.
+          </p>
+        </section>
+        <ol class="pipeline">
+          <li>PDF pages</li>
+          <li>Overlapping chunks</li>
+          <li>FAISS + Neo4j</li>
+          <li>Search agent</li>
+        </ol>
+        <section class="reading">
+          <h2>Search by meaning with FAISS</h2>
+          <p>
+            I use the MiniLM sentence transformer <code>all-MiniLM-L6-v2</code> to turn passages
+            into normalized vectors. I index those vectors in FAISS. At query time I embed the
+            question with the same model and retrieve nearby passages.
+          </p>
+          <p>
+            Proximity gives me candidates. Two passages can use very similar language while
+            reporting results for different translation tasks. If a question asks for a score, I
+            want to preserve the model, language pair and benchmark that belong with it.
+          </p>
+        </section>
+        <section class="reading">
+          <h2>Build a graph from the same text</h2>
+          <p>
+            A graph stores things as nodes and connections as edges. I use
+            <a
+              href="https://github.com/DhruvJ2k4/KnowledgeGraph-RAG/blob/main/KG_RAG_backend/modules/JSON_NER.py"
+              >structured entity extraction</a
+            >
+            with a Pydantic schema to turn each chunk into a list of entities. In Neo4j I merge
+            repeated entities and attach the passage IDs where each appeared.
+          </p>
+          <p>
+            If a chunk mentions three entities, it offers three possible pairs. The
+            <a
+              href="https://github.com/DhruvJ2k4/KnowledgeGraph-RAG/blob/main/KG_RAG_backend/modules/KnowledgeGraph.py"
+              >graph builder</a
+            >
+            records these as <code>RELATED_TO</code> edges and increments a count when the pair
+            appears again. Each connection means “mentioned together”. It cannot by itself tell us
+            which model beat which other model.
+          </p>
+          <p>
+            This is why I keep the text. A frequently mentioned term can become a hub. A large count
+            helps choose where to look, but the passage still has to support the claim.
+          </p>
+        </section>
+        <section class="reading">
+          <h2>Let the agent assemble the evidence</h2>
+          <p>
+            My
+            <a
+              href="https://github.com/DhruvJ2k4/KnowledgeGraph-RAG/blob/main/KG_RAG_backend/modules/agent.py"
+              >search agent</a
+            >
+            combines the vector results with entity extraction and a graph lookup. The
+            <a
+              href="https://github.com/DhruvJ2k4/KnowledgeGraph-RAG/blob/main/KG_RAG_backend/modules/tools.py"
+              >Cypher query</a
+            >
+            ranks neighboring connections by count. The synthesis step receives passages, similarity
+            information, entity relationships and their source IDs through an OpenAI-compatible
+            model client.
+          </p>
+          <p>
+            Choose Translation in the diagram. The graph brings WMT 2014 and BLEU into view. Section
+            6.1 of the paper supplies the crucial detail. The large Transformer scored
+            <strong>28.4 BLEU</strong> on English-to-German translation. Without the language pair,
+            the number alone is a poor answer.
+          </p>
+          <p>
+            The diagram is a hand-curated walkthrough of that process. To evaluate the system
+            itself, I’d hold the questions and source passages fixed, compare vector-only and hybrid
+            retrieval, and check whether the supporting passage actually entered the context before
+            grading the final prose.
+          </p>
+        </section>
+        <div class="wrap closing">
+          <a href="https://github.com/DhruvJ2k4/KnowledgeGraph-RAG">View source on GitHub ↗</a
+          ><a href="/#pages">← Back</a>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap bottom">
+        <a href="/">Dhruv Jadav</a>
+        <div class="social">
+          <a href="https://github.com/DhruvJ2k4">GitHub <span aria-hidden="true">↗</span></a
+          ><a href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/"
+            >LinkedIn <span aria-hidden="true">↗</span></a
+          ><a href="/Dhruv-Jadav.pdf">Résumé <span aria-hidden="true">↗</span></a
+          ><a href="mailto:dhruv4jadav@gmail.com">Email <span aria-hidden="true">↗</span></a
+          ><a href="tel:+918484084355">Call <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </footer>
+    <script defer src="/press/utils.js"></script>
+    <script defer src="/press/graph.js"></script>
+    <script defer src="/main.js"></script>
+  </body>
+</html>

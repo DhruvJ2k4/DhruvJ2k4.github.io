@@ -1,41 +1,123 @@
 <!doctype html>
-<html lang="en" id="top"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SquadWriter — Dhruv Jadav</title>
-<meta name="description" content="My team needed a way to review long AI instructions together. I built SquadWriter so people can suggest changes independently and the owner can merge them line by line.">
-<link rel="canonical" href="https://dhruvj2k4.github.io/work/squadwriter/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="SquadWriter — Dhruv Jadav">
-<meta property="og:description" content="My team needed a way to review long AI instructions together. I built SquadWriter so people can suggest changes independently and the owner can merge them line by line.">
-<meta property="og:url" content="https://dhruvj2k4.github.io/work/squadwriter/">
-<meta property="og:image" content="https://dhruvj2k4.github.io/img/squadwriter.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#e8d5ff">
-<link rel="icon" href="/img/icon.svg">
-<link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-</head>
-<body class="theme-squadwriter"><a href="#main" class="skip">Skip to content</a>
-<header class="wrap"><a class="brand" href="/"><img src="/img/icon.svg" width="43" height="38" alt="">Dhruv Jadav</a>
-<nav aria-label="Main"><a href="/#work">Work</a><a href="/lab/">Lab</a><a href="/#notes">About</a><a href="https://github.com/DhruvJ2k4">GitHub ↗</a></nav></header>
-<main id="main">
-<article class="case squadwriter"><div class="wrap casehead"><small><a href="/#work">Work</a> &nbsp; / &nbsp; Team tools &nbsp; / &nbsp; SquadWriter</small>
-<h1>Many editors. One final call.</h1><p>My team needed a way to review long AI instructions together. I built SquadWriter so people can suggest changes independently and the owner can merge them line by line.</p><a class="returnDemo" href="/#print-squadwriter">Pick up the proof sheet →</a></div>
+<html lang="en" id="top" class="journal">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SquadWriter · Many editors. One final call. — Dhruv Jadav</title>
+    <meta
+      name="description"
+      content="I built a shared editor where teammates can propose changes independently and one owner can merge the draft line by line."
+    />
+    <meta name="theme-color" content="#fff4cc" />
+    <link rel="canonical" href="https://dhruvj2k4.github.io/work/squadwriter/" />
+    <meta property="og:title" content="SquadWriter · Many editors. One final call. — Dhruv Jadav" />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:description"
+      content="I built a shared editor where teammates can propose changes independently and one owner can merge the draft line by line."
+    />
+    <meta property="og:url" content="https://dhruvj2k4.github.io/work/squadwriter/" />
+    <meta property="og:image" content="https://dhruvj2k4.github.io/img/squadwriter.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/img/icon.svg" />
+    <link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/press/journal.css" />
+  </head>
+  <body class="theme-squadwriter">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="wrap">
+      <a class="brand" href="/"
+        ><img width="58" height="58" src="/img/icon.svg" alt="" />Dhruv Jadav</a
+      >
+      <nav aria-label="Main">
+        <a href="/#notes">About</a><a href="/#open">Work</a><a href="/lab/">Lab</a
+        ><a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="case squadwriter">
+        <div class="wrap casehead">
+          <div class="byline"><a href="/#prints">← Back</a><span>SquadWriter</span></div>
+          <h1>Many editors. One final call.</h1>
+          <p>
+            I built a shared editor where teammates can propose changes independently and one owner
+            can merge the draft line by line.
+          </p>
+        </div>
+        <section class="paper">
+          <div class="wrap">
+            <small>Pricing rule &nbsp; / &nbsp; Illustrative review</small>
+            <div class="buttons">
+              <button data-rev="0">Original</button
+              ><button data-rev="1" aria-pressed="true">Compare</button
+              ><button data-rev="2">Proposed</button>
+            </div>
+            <div class="sheet">
+              <span>§ 03 &nbsp; When they ask the price</span>
+              <div id="revision" aria-live="polite">
+                <del>Say the showroom will confirm it.</del>
+                <ins>Give the starting price for {{car}}. Never promise a discount.</ins>
+              </div>
+            </div>
+            <p>
+              What if the price is missing? A reviewer can ask for a fallback before accepting the
+              edit.
+            </p>
+          </div>
+        </section>
+        <section class="wrap story">
+          <div>
+            <small>01 &nbsp; / &nbsp; Interaction design</small>
+            <h2>Save a decision, then compare it.</h2>
+            <p>
+              Two people typing into a shared draft can erase each other’s intent. In a live
+              session, each person gets a separate working copy. The owner reviews the differences
+              and creates the next version.
+            </p>
+            <p>
+              The browser computes a
+              <a href="https://github.com/DhruvJ2k4/squadwriter/blob/main/src/lib/diff.ts"
+                >word-level diff</a
+              >. Postgres policies define who can change the underlying rows.
+              <a
+                href="https://github.com/DhruvJ2k4/squadwriter/blob/main/supabase/migrations/0001_init.sql"
+                >Inspect the policies ↗</a
+              >
+            </p>
+            <a class="action" href="https://github.com/DhruvJ2k4/squadwriter">Open the source ↗</a>
+          </div>
+          <figure>
+            <img
+              loading="lazy"
+              src="/img/compare.jpg"
+              alt="Two versions of the pricing instructions in SquadWriter"
+            />
+            <figcaption>
+              Sample content in the real editor · Team sign-in required for the hosted app
+            </figcaption>
+          </figure>
+        </section>
 
-<section class="paper"><div class="wrap"><small>Pricing rule &nbsp; / &nbsp; Illustrative review</small>
-<div class="buttons"><button data-rev="0">Original</button><button data-rev="1" aria-pressed="true">Compare</button><button data-rev="2">Proposed</button></div>
-<div class="sheet"><span>§ 03 &nbsp; When they ask the price</span><div id="revision" aria-live="polite"><del>Say the showroom will confirm it.</del> <ins>Give the starting price for {{car}}. Never promise a discount.</ins></div></div>
-<p>What if the price is missing? A reviewer can ask for a fallback before accepting the edit.</p></div></section>
-<section class="wrap story"><div><small>01 &nbsp; / &nbsp; Interaction design</small><h2>Save a decision, then compare it.</h2>
-<p>Two people typing into a shared draft can erase each other’s intent. In a live session, each person gets a separate working copy. The owner reviews the differences and creates the next version.</p>
-<p>The browser computes a <a href="https://github.com/DhruvJ2k4/squadwriter/blob/main/src/lib/diff.ts">word-level diff</a>. Postgres policies define who can change the underlying rows. <a href="https://github.com/DhruvJ2k4/squadwriter/blob/main/supabase/migrations/0001_init.sql">Inspect the policies ↗</a></p>
-<a class="action" href="https://github.com/DhruvJ2k4/squadwriter">Open the source ↗</a></div><figure><img loading="lazy" src="/img/compare.jpg" alt="Two versions of the pricing instructions in SquadWriter"><figcaption>Sample content in the real editor · Team sign-in required for the hosted app</figcaption></figure></section>
-<a class="wrap next" href="/work/ai-systems/"><small>Next project</small><h2>AI systems →</h2></a>
-</article></main>
-<footer id="contact"><div class="wrap"><small>Get in touch</small>
-<h2>What are you building?</h2><p>I’m interested in product engineering and forward-deployed roles where I can work directly with the people using the software.</p>
-<a class="action" href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/">Connect on LinkedIn ↗</a><a class="inline" href="https://github.com/DhruvJ2k4">GitHub ↗</a>
-<div class="bottom"><span>Dhruv Jadav</span><a href="#top">Back to top ↑</a></div></div></footer>
-<script src="/main.js"></script>
-</body></html>
+        <div class="wrap closing">
+          <a href="https://github.com/DhruvJ2k4/squadwriter">View source on GitHub ↗</a
+          ><a href="/#prints">← Back</a>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap bottom">
+        <a href="/">Dhruv Jadav</a>
+        <div class="social">
+          <a href="https://github.com/DhruvJ2k4">GitHub <span aria-hidden="true">↗</span></a
+          ><a href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/"
+            >LinkedIn <span aria-hidden="true">↗</span></a
+          ><a href="/Dhruv-Jadav.pdf">Résumé <span aria-hidden="true">↗</span></a
+          ><a href="mailto:dhruv4jadav@gmail.com">Email <span aria-hidden="true">↗</span></a
+          ><a href="tel:+918484084355">Call <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </footer>
+    <script defer src="/main.js"></script>
+  </body>
+</html>

@@ -1,69 +1,357 @@
 <!doctype html>
-<html lang="en" id="top"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ElectricGuitar101 — Dhruv Jadav</title>
-<meta name="description" content="An electric guitar teacher that runs in your browser. I built a tuner that turns pitch into a small instruction, like “Tighten a little.”">
-<link rel="canonical" href="https://dhruvj2k4.github.io/work/guitar/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="ElectricGuitar101 — Dhruv Jadav">
-<meta property="og:description" content="An electric guitar teacher that runs in your browser. I built a tuner that turns pitch into a small instruction, like “Tighten a little.”">
-<meta property="og:url" content="https://dhruvj2k4.github.io/work/guitar/">
-<meta property="og:image" content="https://dhruvj2k4.github.io/img/guitar.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffd7c7">
-<link rel="icon" href="/img/icon.svg">
-<link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab.css">
-</head>
-<body class="theme-guitar"><a href="#main" class="skip">Skip to content</a>
-<header class="wrap"><a class="brand" href="/"><img src="/img/icon.svg" width="43" height="38" alt="">Dhruv Jadav</a>
-<nav aria-label="Main"><a href="/#work">Work</a><a href="/lab/">Lab</a><a href="/#notes">About</a><a href="https://github.com/DhruvJ2k4">GitHub ↗</a></nav></header>
-<main id="main">
-<article class="case guitar"><div class="wrap casehead"><small><a href="/#work">Work</a> &nbsp; / &nbsp; 01 &nbsp; / &nbsp; ElectricGuitar101</small>
-<h1>Which way do I turn the peg?</h1><p>An electric guitar teacher that runs in your browser. I built a tuner that turns pitch into a small instruction, like “Tighten a little.”</p><a class="returnDemo" href="/#open">Strum the code guitar →</a></div>
-
-<section id="slide" class="lab w-slide" aria-labelledby="slide-h">
-  <h2 id="slide-h">Find the repeat.</h2>
-  <p class="why">A string repeats itself while it rings. My guitar app takes 29 ms of sound and slides a copy along it. The first place they line up is the note. Drag the wave and find it yourself.</p>
-  <p class="say" aria-live="polite"></p>
-  <div class="scene" role="img" aria-label="A sound wave with a copy sliding over it, and under it how well the two fit at every distance"><canvas></canvas></div>
-  <input class="wide" type="range" min="1" max="630" value="60" aria-label="How far the copy has moved, in samples">
-  <div class="under">
-    <fieldset class="controls">
-      <legend class="sr">Pluck a string</legend>
-      <button type="button" data-hz="82.41" aria-pressed="false" aria-label="Pluck the low E string">E</button>
-      <button type="button" data-hz="110" aria-pressed="true" aria-label="Pluck the A string">A</button>
-      <button type="button" data-hz="146.83" aria-pressed="false" aria-label="Pluck the D string">D</button>
-      <button type="button" data-hz="196" aria-pressed="false" aria-label="Pluck the G string">G</button>
-      <button type="button" data-hz="246.94" aria-pressed="false" aria-label="Pluck the B string">B</button>
-      <button type="button" data-hz="329.63" aria-pressed="false" aria-label="Pluck the high e string">e</button>
-    </fieldset>
-    <div class="controls">
-      <button type="button" class="find">Let the app find it</button>
-      <button type="button" class="mic" aria-pressed="false" hidden>Use my own guitar</button>
-    </div>
-    <p class="links"><a href="https://github.com/DhruvJ2k4/ElectricGuitar101/blob/main/app/lab/_dsp/pitch.ts" target="_blank" rel="noopener">Read the detector</a> Try the sample strings or opt in to your mic. Audio stays on this device.</p>
-  </div>
-</section>
-<section class="wrap story" id="measurements"><div><small>01 &nbsp; / &nbsp; The instrument</small><h2>From sound to a steady needle</h2>
-<p>An A string rings at 110 Hz. If the microphone samples it 44,100 times a second, a cycle is about 401 samples long. The detector looks for that repeat, then the tuner decides what to show.</p>
-<p>The tricky part is the display. On 112 sustained notes recorded with a mic, tuner mode reduced the median spread of the needle from 7.9 to 5.1 cents. Median error went from 1.2 to 2.0 cents. <a href="https://github.com/DhruvJ2k4/ElectricGuitar101/blob/main/docs/audio/w1-tuner-steadiness.json">See the tradeoff ↗</a></p></div>
-<figure><img src="/img/tuner.jpg" alt="The A string is 13 cents flat and the tuner says Tighten a little."><figcaption>ElectricGuitar101 · Test tone in the real tuner</figcaption></figure></section>
-<section class="wrap story"><div><small>02 &nbsp; / &nbsp; Measurement</small><h2>Same notes, different input</h2>
-<p>I compared two implementations with pitchy using the same 29 ms window. The table shows the share of eligible frames within 50 cents of the reference pitch.</p>
-<a href="https://github.com/DhruvJ2k4/ElectricGuitar101/tree/main/scripts/audio-eval">Reproduce the benchmark ↗</a></div>
-<div><table><caption>180 GuitarSet solo tracks</caption><thead><tr><th>Detector</th><th>Pickup</th><th>Mic</th></tr></thead><tbody><tr><th>McLeod</th><td>96.2%</td><td>93.0%</td></tr><tr><th>YIN</th><td>95.5%</td><td>92.0%</td></tr><tr><th>pitchy</th><td>95.7%</td><td>91.7%</td></tr></tbody></table>
-<figcaption>252,991 single-string frames per input · <a href="https://zenodo.org/records/3371780">GuitarSet, Xi et al.</a></figcaption><a class="action" href="https://github.com/DhruvJ2k4/ElectricGuitar101">Explore the app code ↗</a></div></section>
-<a class="wrap next" href="/work/market-data/"><small>Next project</small><h2>Market data platform →</h2></a>
-</article></main>
-<footer id="contact"><div class="wrap"><small>Get in touch</small>
-<h2>What are you building?</h2><p>I’m interested in product engineering and forward-deployed roles where I can work directly with the people using the software.</p>
-<a class="action" href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/">Connect on LinkedIn ↗</a><a class="inline" href="https://github.com/DhruvJ2k4">GitHub ↗</a>
-<div class="bottom"><span>Dhruv Jadav</span><a href="#top">Back to top ↑</a></div></div></footer>
-<script src="/core.js"></script>
-<script src="/pitch.js"></script>
-<script src="/field.js"></script>
-<script src="/labs.js"></script>
-<script src="/main.js"></script>
-</body></html>
+<html lang="en" id="top" class="journal">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      ElectricGuitar101 · How a guitar tuner knows which way to turn the peg — Dhruv Jadav
+    </title>
+    <meta
+      name="description"
+      content="I built a guitar teacher that listens in the browser. The most useful thing it can tell a new player might be just three words."
+    />
+    <meta name="theme-color" content="#fff4cc" />
+    <link rel="canonical" href="https://dhruvj2k4.github.io/work/guitar/" />
+    <meta
+      property="og:title"
+      content="ElectricGuitar101 · How a guitar tuner knows which way to turn the peg — Dhruv Jadav"
+    />
+    <meta property="og:type" content="article" />
+    <meta
+      property="og:description"
+      content="I built a guitar teacher that listens in the browser. The most useful thing it can tell a new player might be just three words."
+    />
+    <meta property="og:url" content="https://dhruvj2k4.github.io/work/guitar/" />
+    <meta property="og:image" content="https://dhruvj2k4.github.io/img/guitar.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/img/icon.svg" />
+    <link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="/press/journal.css" />
+  </head>
+  <body class="theme-guitar">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="wrap">
+      <a class="brand" href="/"
+        ><img width="58" height="58" src="/img/icon.svg" alt="" />Dhruv Jadav</a
+      >
+      <nav aria-label="Main">
+        <a href="/#notes">About</a><a href="/#open">Work</a><a href="/lab/">Lab</a
+        ><a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="case guitar">
+        <div class="wrap casehead">
+          <div class="byline"><a href="/#open">← Back</a><span>ElectricGuitar101</span></div>
+          <h1>How a guitar tuner knows which way to turn the peg</h1>
+          <p>
+            I built a guitar teacher that listens in the browser. The most useful thing it can tell
+            a new player might be just three words.
+          </p>
+        </div>
+        <figure class="peg wrap">
+          <div>
+            <small>A2 / Target 110 Hz</small
+            ><svg viewBox="0 0 400 208" aria-hidden="true">
+              <g transform="translate(200 199)">
+                <path
+                  d="M-147 -85A170 170 0 0 1 147 -85"
+                  fill="none"
+                  stroke="#ffba70"
+                  stroke-width="2"
+                />
+                <path
+                  d="M-17 -159A160 160 0 0 1 17 -159"
+                  fill="none"
+                  stroke="#bdfcc2"
+                  stroke-width="22"
+                />
+                <g stroke="currentColor">
+                  <path d="M0 -154v20" transform="rotate(-60)" stroke-width="3" />
+                  <path d="M0 -154v9" transform="rotate(-57)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(-54)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(-51)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(-48)" stroke-width="1.6" />
+                  <path d="M0 -154v20" transform="rotate(-45)" stroke-width="3" />
+                  <path d="M0 -154v9" transform="rotate(-42)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(-39)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(-36)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(-33)" stroke-width="1.6" />
+                  <path d="M0 -154v20" transform="rotate(-30)" stroke-width="3" />
+                  <path d="M0 -154v9" transform="rotate(-27)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(-24)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(-21)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(-18)" stroke-width="1.6" />
+                  <path d="M0 -154v20" transform="rotate(-15)" stroke-width="3" />
+                  <path d="M0 -154v9" transform="rotate(-12)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(-9)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(-6)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(-3)" stroke-width="1.6" />
+                  <path d="M0 -154v20" transform="rotate(0)" stroke-width="3" />
+                  <path d="M0 -154v9" transform="rotate(3)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(6)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(9)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(12)" stroke-width="1.6" />
+                  <path d="M0 -154v20" transform="rotate(15)" stroke-width="3" />
+                  <path d="M0 -154v9" transform="rotate(18)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(21)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(24)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(27)" stroke-width="1.6" />
+                  <path d="M0 -154v20" transform="rotate(30)" stroke-width="3" />
+                  <path d="M0 -154v9" transform="rotate(33)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(36)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(39)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(42)" stroke-width="1.6" />
+                  <path d="M0 -154v20" transform="rotate(45)" stroke-width="3" />
+                  <path d="M0 -154v9" transform="rotate(48)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(51)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(54)" stroke-width="1.6" />
+                  <path d="M0 -154v9" transform="rotate(57)" stroke-width="1.6" />
+                  <path d="M0 -154v20" transform="rotate(60)" stroke-width="3" />
+                </g>
+                <g id="needle" fill="#f85e2a">
+                  <path d="M-6 0L0 -173L6 0Z" />
+                  <circle r="16" />
+                  <circle r="8" fill="#fff4b0" />
+                </g>
+              </g>
+              <g text-anchor="middle" fill="currentColor" font-family="monospace">
+                <text x="200" y="18">0</text>
+                <text x="33" y="124">−50</text>
+                <text x="366" y="124">+50</text>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <output id="frequency" for="cents"></output>
+            <h2 id="direction" aria-live="polite">Tighten a little</h2>
+            <label for="cents">Turn the tuning peg</label
+            ><input type="range" min="-50" max="50" value="-13" id="cents" />
+            <figcaption>
+              Simulated A string · Slide right to increase tension. Can you land within three cents?
+            </figcaption>
+          </div>
+        </figure>
+        <section class="reading">
+          <h2>What does “a little” sound like?</h2>
+          <p>
+            When I put a tuner in my guitar teacher, I had a choice. I could give a beginner a
+            frequency like 109.18 Hz. Or I could tell them which way to move and when to stop. Try
+            the peg above and watch how little the number changes as the needle enters the green.
+          </p>
+          <p>
+            A guitar fret is one semitone, or 100 cents. A cent measures a ratio. Going up 12 frets
+            doubles the frequency. That’s why a one-hertz miss matters much more on the low E string
+            than it does on the high E. They’re two octaves apart.
+          </p>
+          <p>
+            For the A string, I translate frequency to cents with <code>1200 × log₂(f / 110)</code>.
+            A negative result means the string is flat. Tightening raises the pitch. The direction
+            you physically turn the key depends on how the string is wound.
+          </p>
+        </section>
+        <section class="reading">
+          <h2>Can a browser hear a repeat?</h2>
+          <p>
+            Pluck a string and the microphone picks up the fundamental, overtones and the attack of
+            the pick. The tallest peak can be an overtone. Looking for a repeating shape gives us
+            another way to hear the note.
+          </p>
+          <p>
+            At 44,100 samples a second, one cycle of a 110 Hz A takes about 401 samples. Choose A
+            below and slide the copy until the waves line up. Then try the high E. You’ll find its
+            repeat in roughly a third of that distance.
+          </p>
+        </section>
+        <section id="slide" class="lab w-slide" aria-labelledby="slide-h">
+          <h2 id="slide-h">Find the repeat.</h2>
+          <p class="why">
+            A string repeats itself while it rings. My guitar app takes 29 ms of sound and slides a
+            copy along it. A strong match tells us how often the waveform repeats. Drag the wave and
+            find it yourself.
+          </p>
+          <p class="say" aria-live="polite"></p>
+          <div
+            class="scene"
+            role="img"
+            aria-label="A sound wave with a copy sliding over it, and under it how well the two fit at every distance"
+          >
+            <canvas></canvas>
+          </div>
+          <input
+            class="wide"
+            type="range"
+            min="1"
+            max="630"
+            value="60"
+            aria-label="How far the copy has moved, in samples"
+          />
+          <div class="under">
+            <fieldset class="controls">
+              <legend class="sr">Pluck a string</legend>
+              <button
+                type="button"
+                data-hz="82.41"
+                aria-pressed="false"
+                aria-label="Pluck the low E string"
+              >
+                E
+              </button>
+              <button
+                type="button"
+                data-hz="110"
+                aria-pressed="true"
+                aria-label="Pluck the A string"
+              >
+                A
+              </button>
+              <button
+                type="button"
+                data-hz="146.83"
+                aria-pressed="false"
+                aria-label="Pluck the D string"
+              >
+                D
+              </button>
+              <button
+                type="button"
+                data-hz="196"
+                aria-pressed="false"
+                aria-label="Pluck the G string"
+              >
+                G
+              </button>
+              <button
+                type="button"
+                data-hz="246.94"
+                aria-pressed="false"
+                aria-label="Pluck the B string"
+              >
+                B
+              </button>
+              <button
+                type="button"
+                data-hz="329.63"
+                aria-pressed="false"
+                aria-label="Pluck the high e string"
+              >
+                e
+              </button>
+            </fieldset>
+            <div class="controls">
+              <button type="button" class="find">Let the app find it</button>
+              <button type="button" class="mic" aria-pressed="false" hidden>
+                Use my own guitar
+              </button>
+            </div>
+            <p class="links">
+              <a
+                href="https://github.com/DhruvJ2k4/ElectricGuitar101/blob/main/app/lab/_dsp/pitch.ts"
+                target="_blank"
+                rel="noopener"
+                >Read the detector</a
+              >
+              Try the sample strings or opt in to your mic. Audio stays on this device.
+            </p>
+          </div>
+        </section>
+        <section class="reading" id="measurements">
+          <h2>A steadier needle</h2>
+          <p>
+            The estimate can jump a little between analysis windows even when you’ve stopped turning
+            the key. A player chasing every small jump can overshoot.
+          </p>
+          <p>
+            I measured <strong>112 sustained microphone notes</strong>. Tuner mode narrowed the
+            median spread of the needle from 7.9 to 5.1 cents. Median error moved from 1.2 to 2.0
+            cents. The needle held still more reliably, at a small cost in absolute accuracy.
+            <a
+              href="https://github.com/DhruvJ2k4/ElectricGuitar101/blob/main/docs/audio/w1-tuner-steadiness.json"
+              >Inspect the measurements ↗</a
+            >
+          </p>
+        </section>
+        <section class="reading">
+          <h2>The room gets a vote</h2>
+          <p>
+            A pickup hears the instrument directly. A microphone also hears reflections and
+            background sound. I compared three detectors on the same 29 ms windows from the two
+            inputs. These numbers show the share of eligible single-string frames within 50 cents of
+            the reference.
+          </p>
+        </section>
+        <figure class="reading results">
+          <table>
+            <caption>
+              180 GuitarSet solo tracks
+            </caption>
+            <thead>
+              <tr>
+                <th>Detector</th>
+                <th>Pickup</th>
+                <th>Mic</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>McLeod</th>
+                <td>96.2%</td>
+                <td>93.0%</td>
+              </tr>
+              <tr>
+                <th>YIN</th>
+                <td>95.5%</td>
+                <td>92.0%</td>
+              </tr>
+              <tr>
+                <th>pitchy</th>
+                <td>95.7%</td>
+                <td>91.7%</td>
+              </tr>
+            </tbody>
+          </table>
+          <figcaption>
+            252,991 single-string frames per input ·
+            <a href="https://zenodo.org/records/3371780">GuitarSet, Xi et al.</a>
+          </figcaption>
+        </figure>
+        <section class="reading">
+          <h2>What I’d measure next</h2>
+          <p>
+            For detecting a note, half a semitone is a useful benchmark. For tuning one, you need
+            much finer feedback. I’d give beginners two versions of the needle and time how long
+            they take to tune a string and leave it alone.
+            <a href="https://github.com/DhruvJ2k4/ElectricGuitar101/tree/main/scripts/audio-eval"
+              >Run the detector comparison ↗</a
+            >
+          </p>
+        </section>
+        <div class="wrap closing">
+          <a href="https://github.com/DhruvJ2k4/ElectricGuitar101">View source on GitHub ↗</a
+          ><a href="/#open">← Back</a>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="wrap bottom">
+        <a href="/">Dhruv Jadav</a>
+        <div class="social">
+          <a href="https://github.com/DhruvJ2k4">GitHub <span aria-hidden="true">↗</span></a
+          ><a href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/"
+            >LinkedIn <span aria-hidden="true">↗</span></a
+          ><a href="/Dhruv-Jadav.pdf">Résumé <span aria-hidden="true">↗</span></a
+          ><a href="mailto:dhruv4jadav@gmail.com">Email <span aria-hidden="true">↗</span></a
+          ><a href="tel:+918484084355">Call <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </footer>
+    <script defer src="/core.js"></script>
+    <script defer src="/pitch.js"></script>
+    <script defer src="/field.js"></script>
+    <script defer src="/labs.js"></script>
+    <script defer src="/press/tuner.js"></script>
+    <script defer src="/main.js"></script>
+  </body>
+</html>
