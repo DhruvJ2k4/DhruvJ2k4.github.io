@@ -362,7 +362,7 @@
     padding-bottom: 0;
   }
   #loans .signature img {
-    display: none;
+    width: 1.95em;
   }
   #loans .low a {
     min-height: 32px;

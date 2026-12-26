@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="60" height="60" role="img" aria-label="Dhruv Jadav · Night shift"><defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc5a1"/><stop offset="1" stop-color="#ff704c"/></linearGradient></defs><circle cx="100" cy="100" r="100" fill="url(#h)"/><g transform="rotate(-9 100 100)"><path fill="#180f37" d="M31 113Q31 101 42 84L45 36Q46 23 57 32L89 56Q110 51 127 58L161 35Q171 29 169 44L165 91Q179 123 150 145Q123 166 82 159Q30 151 31 113Z" /><path fill="#814a8f" d="M52 48L52 72L69 61Z M157 51L138 65L154 75Z" /><path fill="#dcff64" d="M56 89Q81 74 98 98Q107 116 87 127Q60 134 56 89M113 98Q128 76 154 91Q149 129 127 126Q105 123 113 98" /><path fill="#180f37" d="M80 87Q73 113 86 121Q93 101 80 87M135 87Q123 104 131 121Q141 108 135 87" /><path fill="#ffacd2" d="M100 126L111 126L105 132Z" /><path fill="none" d="M54 128L22 122M58 138L31 145M152 126L178 119M147 136L170 142" stroke="#180f37" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="60" height="60" role="img" aria-label="Dhruv Jadav · Afterglow">
+<circle cx="100" cy="100" r="100" fill="#151755"/>
+<circle cx="100" cy="93" r="60" fill="#ff5428"/>
+<path fill="#151755" d="M29 90H171v2H29Z" />
+<path fill="#151755" d="M29 100H171v3H29Z" />
+<path fill="#151755" d="M29 110H171v4H29Z" />
+<path fill="#151755" d="M29 120H171v5H29Z" />
+<path fill="#151755" d="M29 130H171v6H29Z" />
+<path fill="#151755" d="M29 140H171v7H29Z" />
+<path fill="#151755" d="M29 150H171v8H29Z" />
+<path fill="#151755" d="M29 160H171v9H29Z" />
+<path fill="#91ffd9" d="M23 146Q68 158 100 120Q134 82 176 99V116Q136 99 107 135Q72 176 23 162Z" />
+<circle cx="131" cy="57" r="12" fill="#fff6da"/>
+</svg>

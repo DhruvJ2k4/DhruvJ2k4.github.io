@@ -147,14 +147,31 @@ em {
   font-weight: 510;
 }
 .rubber {
-  display: block;
-  width: 1.26em;
+  width: 1.72em;
+  height: 1.26em;
+  display: grid;
+  place-items: center;
+  background: #632499;
+  color: #ffb8cd;
+  border-radius: 60%;
+  font-weight: 790;
+  letter-spacing: -0.1em;
+  font-size: clamp(80px, 10vw, 182px);
+  transform: rotate(-11deg);
   margin: 0 0 38px;
-  border-radius: 50%;
-  transform: rotate(-9deg);
+  line-height: 1;
+  padding-bottom: 0.18em;
   box-shadow:
-    0 0 0 5px #fff5d7,
-    0 0 0 7px #451948;
+    0 0 0 4px #fff5d7,
+    0 0 0 6px #632499;
+}
+.rubber span {
+  position: absolute;
+  right: -0.5em;
+  top: 0;
+  color: #f34824;
+  font-size: 0.66em;
+  line-height: 1;
 }
 .topics {
   display: grid;
