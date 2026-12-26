@@ -1,46 +1,39 @@
-# Dhruv Jadav · Product engineering
+# On the Line · Dhruv Jadav
 
-[![Dhruv Jadav, audio, data and applied AI](img/preview.jpg)](https://dhruvj2k4.github.io/)
+[![An orange telephone reveals code from the conversation review client](img/preview.jpg)](https://dhruvj2k4.github.io/)
 
-**[Open the portfolio](https://dhruvj2k4.github.io/)** · [Research and experiments](https://dhruvj2k4.github.io/lab/)
+I’m a product engineer working mostly in voice AI. I build tools to catch the moment an agent says “Friday” and books Thursday.
 
-Pluck a string on the illustrated guitar, move the close of a trading day, review a revision or follow the evidence behind an AI answer.
+**[Replay the call](https://dhruvj2k4.github.io/work/conversation-lab/)** · [Open my portfolio](https://dhruvj2k4.github.io/) · [Read how I work](https://dhruvj2k4.github.io/#notes)
 
-## Inside the demonstrations
+## Inside the portfolio
 
-| Case | What runs in the browser |
-|---|---|
-| [ElectricGuitar101](https://dhruvj2k4.github.io/work/guitar/) | Synthesize a string and estimate its pitch locally. The detail page also accepts opt-in microphone input. |
-| [Market data](https://dhruvj2k4.github.io/work/market-data/) | Replay five fictional closes with an announcement date and an effective date. |
-| [SquadWriter](https://dhruvj2k4.github.io/work/squadwriter/) | Compare two sample versions of one rule without opening the team workspace. |
-| [AI systems](https://dhruvj2k4.github.io/work/ai-systems/) | Step through curated paths in a paper and evaluate a sample conversation. No inference service or user data is required. |
-| [Lab](https://dhruvj2k4.github.io/lab/) | Explore recorded predictions from the loan and signing projects and run a simplified landmark classifier locally. |
+- [Strum the source](https://dhruvj2k4.github.io/#open). The original code guitar uses Karplus–Strong synthesis and a YIN detector. The [guitar lab](https://dhruvj2k4.github.io/work/guitar/) also offers opt-in microphone input.
+- [Split a share](https://dhruvj2k4.github.io/#market). Reproduce the ALPHA test series, then [move the market close](https://dhruvj2k4.github.io/work/market-data/) to see when an event becomes knowable.
+- [Test a voice agent](https://dhruvj2k4.github.io/work/conversation-lab/). Change the requested day and compare two tool calls. Both examples use scripted exchanges and illustrative judgments.
+- [Connect two sources](https://dhruvj2k4.github.io/#pages). Follow a conversation ID between a client and a database schema. The [paper example](https://dhruvj2k4.github.io/work/ai-systems/) follows three hand-curated paths through a research paper.
+- [Pick up a print](https://dhruvj2k4.github.io/#prints). Try nine smaller projects, including [SquadWriter](https://dhruvj2k4.github.io/work/squadwriter/) and the [research lab](https://dhruvj2k4.github.io/lab/).
 
 ## Run locally
 
-Serve the repository root so the absolute URLs resolve the same way as on GitHub Pages.
+Serve the root just as GitHub Pages does from the `main` branch. No API keys or build step are needed.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 -m http.server 8090 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8000/`. No install, API keys or build step.
+Open [localhost](http://127.0.0.1:8090/). Try the handset’s inspection control, change a caller’s request, and compare runs. On the guitar, focus a string, use the arrow keys to choose a fret and press Enter to play.
 
-- [instrument.js](instrument.js) connects the illustration to [audio synthesis](core.js) and [McLeod pitch detection](pitch.js).
-- [main.js](main.js) handles the case interactions, visibility and legacy deep links.
-- [labs.js](labs.js) draws the wave, lending outcomes and test clips with [field.js](field.js) and [recorded.js](recorded.js).
-- Each case lives in its own directory under [work](work). GitHub Pages serves the root of `main`.
-
-For a quick check, play the A string, step from Tuesday to Friday, compare the two revisions and select “Word order” in the paper example. Try keyboard-only navigation and reduced motion as well.
-
-Mona Sans and Spline Sans Mono are distributed under the SIL Open Font License. See [fonts](fonts).
-
-### Browser checks
-
-The optional [Playwright checks](tests/portfolio.py) start a temporary local server and exercise the interactions at five widths, including reduced motion.
+The [browser checks](tests/portfolio.py) start a temporary server and exercise the main interactions, deep links, touch-sized viewports and reduced motion.
 
 ```sh
-python -m pip install playwright
-python -m playwright install chromium
-python tests/portfolio.py
+python3 -m pip install playwright
+python3 -m playwright install chromium
+python3 tests/portfolio.py
 ```
+
+## How it’s made
+
+The [handset](press/handset.py) is a procedural Blender model. The inspection layer reveals [source text](press/review.js) from Conversation Lab. The [guitar](press/fret.js) preserves the [original scene](https://github.com/DhruvJ2k4/DhruvJ2k4.github.io/tree/477dc5a). The rest uses HTML, SVG, Web Animations and local examples in [press](press/). The supporting pages live under [work](work/) and [lab](lab/).
+
+Mona Sans and Spline Sans Mono use the [SIL Open Font License](fonts/). The ink effect draws on [Meng To’s guide](https://github.com/MengTo/Skills/tree/e822e1e038c94172ed35ecf986c81249795bb7a8/agent-skills/web-design/dither-ascii-ink-hover) under the [MIT license](press/ink-LICENSE.txt). The ASL print uses my [hand landmark diagram](https://github.com/DhruvJ2k4/ASL_alphabets/blob/main/.github/readme/how.svg).

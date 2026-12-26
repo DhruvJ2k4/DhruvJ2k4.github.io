@@ -213,3 +213,22 @@ ins{background:#ddefc9;color:#194e29;text-decoration:none}
 }}
 /* Keep the string controls usable on narrow phones. */
 @media(min-width:381px) and (max-width:430px){.keys button{position:relative}.keys button::after{content:"";position:absolute;inset:-3px -2px}}
+
+.theme-market-data{--top:#ffdc72;--paper:#fffae5;--ink:#4a182d;--blue:#78224b;--orange:#872c32}
+.theme-guitar{--top:#ffcdb5;--paper:#fff3e4;--ink:#4a1433;--blue:#762255}
+.theme-squadwriter{--top:#ffd2e0;--paper:#fff8e8;--ink:#3d196a;--blue:#4b2880}
+.theme-ai-systems{--top:#ceceff;--paper:#f1f5ff;--ink:#141852;--blue:#2026ac}
+.theme-lab{--top:#c5f9cb;--paper:#fff8da;--ink:#153b33;--blue:#10524f}
+body{background:linear-gradient(148deg,var(--top),var(--paper) 85%) no-repeat,var(--paper);background-size:100% 47rem}
+header{border-bottom-color:currentColor}
+.casehead h1{font-stretch:108%;font-weight:815;max-width:18ch}
+.returnDemo{display:inline-block;margin-top:22px;min-height:44px}
+.theme-market-data .ledger{background:linear-gradient(140deg,#421737,#692547)}
+.theme-squadwriter .paper{background:#c9b4ff}
+.theme-ai-systems .evidence{background:linear-gradient(110deg,#2523ae,#3e41e5)}
+.theme-lab #signs{background:var(--paper)}
+footer{background:linear-gradient(120deg,#f9edcb,#ffb7c2,#a6f6eb);color:#141852}
+footer .action,footer .action:hover{background:#141852;color:white}
+footer a:hover{color:#2121ae}
+.bottom{border-top-color:currentColor}
+@media(max-width:480px){.casehead h1{font-size:clamp(40px,10vw,51px)}.casehead small{gap:3px;letter-spacing:.01em}}

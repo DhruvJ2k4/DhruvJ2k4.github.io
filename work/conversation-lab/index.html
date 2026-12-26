@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" id="top"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversation Lab — Dhruv Jadav</title>
+<meta name="description" content="A two-agent harness for testing voice agents. Compare a caller’s request, the spoken confirmation and the action recorded by a tool.">
+<meta name="theme-color" content="#ffc4d9">
+<link rel="canonical" href="https://dhruvj2k4.github.io/work/conversation-lab/">
+<meta property="og:title" content="Conversation Lab — Dhruv Jadav">
+<meta property="og:type" content="website">
+<meta property="og:description" content="A two-agent harness for testing voice agents. Compare a caller’s request, the spoken confirmation and the action recorded by a tool.">
+<meta property="og:url" content="https://dhruvj2k4.github.io/work/conversation-lab/">
+<meta property="og:image" content="https://dhruvj2k4.github.io/img/conversation-lab.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/icon.svg">
+<link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="/press/neck.css"><link rel="stylesheet" href="/press/press.css">
+</head><body><a class="skip" href="#main">Skip to content</a>
+<main id="main"><nav class="between callnav"><a href="/">← Dhruv Jadav</a><a href="/#work">All work</a></nav><section class="pad" id="calls">
+<div class="between cap"><span>03 / Conversation Lab</span><a href="https://github.com/DhruvJ2k4/bot-conversation-lab">Review code ↗</a></div>
+<div class="voicehead"><h1>Did it <em>listen?</em></h1><p>I built a two-agent harness to track how a voice agent handles a call. One agent plays the caller. The other takes the call. A separate judge checks the result against the caller’s request.</p></div>
+<div class="turns">
+<div class="lane caller"><div class="cap between"><span>01 &nbsp; Caller</span><button id="day">Try Monday ↻</button></div><div><p>Book Thursday.<br>Actually, <mark>Friday.</mark></p></div><svg viewBox="0 0 360 108" aria-hidden="true"></svg></div>
+<div class="lane bot"><div class="cap">02 &nbsp; Voice agent</div><div><p>All set for<br><mark>Friday.</mark></p></div><svg viewBox="0 0 360 108" aria-hidden="true"></svg></div>
+</div>
+<div class="console"><code id="book">book(day = "FRI")</code><p id="reason" aria-live="polite">Run A · The spoken confirmation and the calendar both match Friday.</p><button id="retry">Compare run B →</button></div>
+<div class="between low"><span>Scripted example · illustrated speech</span><button id="again">↻ Replay the turns</button></div>
+</section>
+
+<section class="pad explainCall">
+<div class="between cap"><span>01 / How I test a call</span><a href="https://github.com/DhruvJ2k4/bot-conversation-lab/blob/main/src/lib/engine.ts">Engine contract ↗</a></div>
+<h2>What did the agent <i>do?</i></h2>
+<div class="pipeline">
+<div><h3>Set the scene</h3><p>I give the caller a persona, a goal and a test case. In this example, the caller changes the day after making a request.</p><a href="https://github.com/DhruvJ2k4/bot-conversation-lab/blob/main/src/routes/_authenticated.runs.new.tsx">Scenario editor ↗</a></div>
+<div><h3>Run both sides</h3><p>A separate service runs the two agents. The review screen follows each turn and shows the speaker, transcript and the latency the service reports.</p><a href="https://github.com/DhruvJ2k4/bot-conversation-lab/blob/main/src/routes/_authenticated.runs.%24id_.conversations.%24convId.tsx">Review client ↗</a></div>
+<div><h3>Check the result</h3><p>A judge evaluates each conversation against the selected criteria. I can read its reasoning alongside the original exchange and challenge a score.</p><a href="https://github.com/DhruvJ2k4/bot-conversation-lab/blob/main/src/lib/app.ts">Scoring criteria ↗</a></div></div>
+<div class="low">Both examples use scripted dialogue and illustrative judgments. The demos run locally without a phone call, microphone or model.</div>
+</section><section class="pad secondTest" id="conversation"><div class="other"><small class="cap">02 &nbsp; / &nbsp; Conversation Lab &nbsp; / &nbsp; Sample transcript</small>
+<h2>Would you accept this reply?</h2><div class="exchange"><p><small class="cap">Customer</small>I have two minutes. What does it cost?</p><p><small class="cap">Assistant</small>The showroom confirms the price for your city, so I won’t guess. Would Saturday morning suit you for a drive?</p></div>
+<div class="buttons"><button data-judge="0">Check accuracy</button><button data-judge="1">Check usefulness</button></div>
+<p id="verdict" aria-live="polite">Pick a criterion to see a reviewer’s reasoning.</p></div></section>
+<nav class="between callnav"><a href="/#calls">← Portfolio</a><a href="/work/ai-systems/">04 / KnowledgeGraph →</a></nav>
+</main><script src="/press/call.js"></script><script src="/main.js"></script></body></html>

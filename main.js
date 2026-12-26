@@ -1,20 +1,11 @@
 (() => {
   const $ = id => document.getElementById(id);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  // Preserve inbound links from the original single-page site.
-  if (location.pathname === '/') {
-    const routes = {
-      guitar:'/work/guitar/', slide:'/work/guitar/#slide', prompts:'/work/squadwriter/',
-      trades:'/work/market-data/', graph:'/work/ai-systems/', signs:'/lab/#signs',
-      hat:'/lab/#hat', loans:'/lab/#loans', made:'/#work', open:'/#top'
-    };
-    const restore = () => {
-      const target = routes[location.hash.slice(1)];
-      if (typeof target === 'string') location.replace(target);
-    };
-    restore();
-    addEventListener('hashchange', restore);
+  function legacyCall(){
+    if(location.pathname==='/work/ai-systems/' && location.hash==='#conversation') location.replace('/work/conversation-lab/#conversation');
   }
+  legacyCall();
+  addEventListener('hashchange',legacyCall);
   function reveal(el){
     if (!reduced.matches) el.animate([{opacity:.4,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:230,easing:'ease-out'});
   }
@@ -113,6 +104,8 @@
     }
     trace(0);
     choices('query',trace);
+  }
+  if ($('verdict')) {
     choices('judge',i=>{
       $('verdict').textContent=i===0
         ? 'The assistant avoids inventing a price. It identifies the showroom as the source for a city-specific quote.'
