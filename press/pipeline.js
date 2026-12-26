@@ -27,7 +27,7 @@ const stages = [
   [
     "Look up neighbors",
     "Neo4j links entities that appeared together. The query ranks direct neighbors by co-occurrence count and returns their source IDs.",
-    "Entity — RELATED_TO — Entity",
+    "(a:Entity)-[:RELATED_TO]-(b:Entity)",
   ],
   [
     "Return to the paper",

@@ -20,7 +20,7 @@ Serve the root just as GitHub Pages does from the `main` branch. No API keys or 
 python3 -m http.server 8090 --bind 127.0.0.1
 ```
 
-Open [localhost](http://127.0.0.1:8090/). Hover over the handset to reveal the code. Scroll freely with touch, wheel or keyboard. Follow any project title to its article. On the guitar, focus a string, use the arrow keys to choose a fret and press Enter to play.
+Open [localhost](http://127.0.0.1:8090/). Hover over the handset to reveal the code. The homepage and Lab settle on one section at a time. Articles scroll freely. Follow any project title to its article. On the guitar, focus a string, use the arrow keys to choose a fret and press Enter to play.
 
 The [browser checks](tests/portfolio.py) start a temporary server and exercise the main interactions, deep links, touch-sized viewports and reduced motion.
 

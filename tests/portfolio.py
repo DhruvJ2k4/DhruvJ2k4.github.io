@@ -25,6 +25,8 @@ def verify(page, origin):
             .filter(a => a.host === location.host && a.pathname === location.pathname && a.hash)
             .filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)""")
         assert not missing, (route, missing)
+        assert "\u2014" not in page.content(), route
+        assert page.locator('link[rel="icon"]').get_attribute("href") == "/img/afterglow.svg"
         assert page.locator(".signature").inner_text() == "Dhruv Jadav"
         assert page.locator('.profiles a[href*="github.com"] svg').count() >= 1
         assert page.locator('.profiles a[href*="linkedin.com"] svg').count() >= 1
@@ -37,7 +39,7 @@ def verify(page, origin):
         assert heights == [height] * n, (width, heights)
         assert (
             page.evaluate("getComputedStyle(document.documentElement).scrollSnapType")
-            == "none"
+            == "y mandatory"
         )
 
     def show(selector):
@@ -53,24 +55,40 @@ def verify(page, origin):
             "(el,v)=>{el.value=v;el.dispatchEvent(new Event('input'))}", val
         )
 
+    def landed(index):
+        target = index * height
+        page.wait_for_function(
+            "y => Math.abs(scrollY - y) < 2", arg=target, timeout=2400
+        )
+        page.wait_for_timeout(250)
+        assert abs(page.evaluate("scrollY") - target) < 2, (index, page.evaluate("scrollY"))
+        assert (
+            page.evaluate("getComputedStyle(document.documentElement).scrollSnapType")
+            == "y mandatory"
+        )
+
     visit("/")
     panels(8)
+    assert page.locator("#hello nav a").all_text_contents() == ["About me", "Work", "Lab"]
+    assert page.locator("#contact").count() == 1
     if width == 1440:
-        # A small scroll must remain a small scroll, even across a panel boundary.
-        # Include the reversal and the decaying tail of a typical trackpad gesture.
-        for start in (0, height - 48, 5 * height - 48):
-            page.evaluate("y => scrollTo({top:y, behavior:'instant'})", start)
-            for deltas in [(98,), (90, 49, 21, 10, 5, 1), (-95, 50), (-90, -70)]:
-                for delta in deltas:
-                    page.mouse.wheel(0, delta)
-                    page.wait_for_timeout(30)
-                start += sum(deltas)
-                page.wait_for_timeout(360)
-                assert abs(page.evaluate("scrollY") - start) <= 1, (
-                    deltas,
-                    start,
-                    page.evaluate("scrollY"),
-                )
+        # A notch, a trackpad with trailing momentum and an upward reversal.
+        for deltas, target in [
+            ((8,), 0),
+            ((100, -90), 0),
+            ((95,), 1),
+            ((110, 85, 44, 22, 12, 6, 2), 2),
+            ((-110,), 1),
+            ((-1200,), 0),
+        ]:
+            for delta in deltas:
+                page.mouse.wheel(0, delta)
+                page.wait_for_timeout(30)
+            landed(target)
+        page.keyboard.press("PageDown")
+        landed(1)
+        page.keyboard.press("PageUp")
+        landed(0)
         show("#hello")
         page.locator(".handset").hover()
         page.wait_for_selector(".art.scan")
@@ -80,9 +98,9 @@ def verify(page, origin):
         )
     if width == 390:
         client = page.context.new_cdp_session(page)
-        # Stop the finger before lifting. A second JS scroll on release used
-        # to move nearly a whole screen, even when a user stopped mid-gesture.
-        for selector in ("#hello", "#open", "#pages"):
+        # The page follows the finger while held. After release even a short
+        # drag should ease to the adjacent panel, without a second page jump.
+        for index, selector in [(0, "#hello"), (2, "#open"), (5, "#pages")]:
             show(selector)
             for direction in (1, -1):
                 before = page.evaluate("scrollY")
@@ -97,18 +115,23 @@ def verify(page, origin):
                         },
                     )
                     page.wait_for_timeout(18)
+                if index == 5 and direction == -1:
+                    # Release with momentum, then check for a late second jump.
+                    client.send(
+                        "Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}
+                    )
+                    landed(index)
+                    continue
                 page.wait_for_timeout(160)
                 stopped = page.evaluate("scrollY")
-                assert 120 < direction * (stopped - before) < 210, (
-                    selector,
-                    before,
-                    stopped,
-                )
+                assert 120 < direction * (stopped - before) < 210, (selector, before, stopped)
                 client.send(
                     "Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}
                 )
-                page.wait_for_timeout(460)
-                assert abs(page.evaluate("scrollY") - stopped) <= 2, selector
+                landed(index + (direction == 1))
+        show("#hello")
+        page.locator('#hello nav a[href="#open"]').tap()
+        landed(2)
     for panel, slug in [
         ("open", "guitar"),
         ("market", "market-data"),
@@ -201,6 +224,11 @@ def verify(page, origin):
     assert page.locator("#print-queries").get_attribute("href") == "/sketches/queries/"
     visit("/lab/")
     panels(3)
+    if width == 1440:
+        page.mouse.wheel(0, 95)
+        landed(1)
+        page.mouse.wheel(0, -95)
+        landed(0)
     activate("#frames button")
     assert "Happy 4" in page.inner_text("#tally")
     activate("#fingers button", 3)

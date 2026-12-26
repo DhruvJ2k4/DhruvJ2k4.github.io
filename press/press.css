@@ -388,11 +388,17 @@ em {
 .skip:focus {
   top: 0.6em;
 }
+/* Only the full-screen home and Lab use snap points. Oversize panels
+   stay scrollable between their top and bottom edges. */
+.deck {
+  scroll-snap-type: y mandatory;
+}
 .panelPage {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   position: relative;
   min-height: 100vh;
-  /* Keep the page stationary as mobile browser controls collapse. */
-  min-height: 100svh;
+  min-height: 100dvh;
   overflow: clip;
   outline: none;
 }
@@ -482,9 +488,6 @@ em {
   text-align: right;
   font-size: clamp(14px, 1.16vw, 21px);
 }
-#hello nav a:last-child {
-  grid-column: 2/4;
-}
 .splash {
   position: relative;
   flex: 1;
@@ -561,7 +564,7 @@ em {
 }
 #open {
   height: 100vh;
-  height: 100svh;
+  height: 100dvh;
   min-height: 340px;
 }
 #open .stage {

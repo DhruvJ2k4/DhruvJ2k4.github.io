@@ -92,7 +92,7 @@
       const change = i ? 100 * (holding / closes[i - 1] - 1) : 0;
       $("quantity").textContent = quantity;
       $("holding").textContent = "₹" + holding;
-      $("daily").textContent = i ? (change > 0 ? "+" : "") + change.toFixed(2) + "%" : "—";
+      $("daily").textContent = i ? (change > 0 ? "+" : "") + change.toFixed(2) + "%" : "N/A";
       $("flag").textContent = i < 3 ? "Clear" : "Flagged";
       $("split").textContent = i < 2 ? "Unknown" : i < 4 ? "Announced" : "Effective";
       $("explain").textContent = notes[i];

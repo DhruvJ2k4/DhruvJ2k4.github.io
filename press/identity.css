@@ -129,14 +129,6 @@
 #hello nav a {
   padding: 6px 0;
 }
-#hello nav a:last-child {
-  font: 550 0.78em var(--mono);
-  padding: 0.48em 0;
-  justify-self: end;
-}
-#hello nav a:last-child:after {
-  content: " ↘";
-}
 #hello .logo img {
   width: clamp(65px, 5.8vw, 104px);
   height: auto;
