@@ -25,6 +25,9 @@ def verify(page, origin):
             .filter(a => a.host === location.host && a.pathname === location.pathname && a.hash)
             .filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)""")
         assert not missing, (route, missing)
+        assert page.locator(".signature").inner_text() == "Dhruv Jadav"
+        assert page.locator('.profiles a[href*="github.com"] svg').count() >= 1
+        assert page.locator('.profiles a[href*="linkedin.com"] svg').count() >= 1
         assert not errors, errors
 
     def panels(n):
@@ -62,25 +65,42 @@ def verify(page, origin):
                 page.evaluate("scrollY"),
             )
         show("#hello")
+        # Rapid movements used to be swallowed by a 490 ms timeout.
+        for deltas, target in [((98, 98), 2), ((-98, 98), 2), ((-98, -98), 0)]:
+            for d in deltas:
+                page.mouse.wheel(0, d)
+                page.wait_for_timeout(215)
+            page.wait_for_timeout(700)
+            assert page.evaluate("scrollY") == target * height, (
+                deltas,
+                page.evaluate("scrollY"),
+            )
         page.locator(".handset").hover()
         page.wait_for_selector(".art.scan")
+        assert (
+            page.locator(".print").evaluate("e=>getComputedStyle(e).transitionDuration")
+            == "0s"
+        )
     if width == 390:
         client = page.context.new_cdp_session(page)
-        for step in [1, 2, 3]:
+        for step in range(1, 9):
             for k in range(10):
                 client.send(
                     "Input.dispatchTouchEvent",
                     {
                         "type": "touchStart" if k == 0 else "touchMove",
-                        "touchPoints": [{"x": 180, "y": 690 - 53 * k}],
+                        "touchPoints": [
+                            {"x": 180, "y": 690 - 53 * k if step < 8 else 164 + 53 * k}
+                        ],
                     },
                 )
                 page.wait_for_timeout(22)
             client.send(
                 "Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}
             )
-            page.wait_for_timeout(850)
-            assert page.evaluate("scrollY") == height * step, (
+            page.wait_for_timeout(190 if step < 7 else 750)
+            expected = step if step < 8 else 6
+            assert abs(page.evaluate("scrollY") / height - expected) < 0.45, (
                 "swipe",
                 step,
                 page.evaluate("scrollY"),
@@ -89,6 +109,13 @@ def verify(page, origin):
         page.locator('#hello a[href*="/work/"], #notes a[href*="/work/"]').count() == 0
     )
     assert page.locator('a[href="/Dhruv-Jadav.pdf"]').count() == 2
+    assert page.locator("#hello .profiles a").count() == 3
+    assert (
+        page.locator('#hello a[href^="mailto:"], #hello a[href^="tel:"]').count() == 0
+    )
+    assert page.locator(".handset").evaluate(
+        "e=>e.getBoundingClientRect().bottom >= e.closest('section').getBoundingClientRect().bottom"
+    )
     for i in range(3):
         activate(".topics button", i)
         assert page.inner_text("#sheetNo").startswith("0" + str(i + 1))
@@ -127,9 +154,16 @@ def verify(page, origin):
     page.wait_for_function("document.getElementById('letter').textContent==='Letter W'")
     activate("#signs .switch button", 1)
     panels(3)
-    activate(".wordKeys button", 1)
-    slide("#frame", 5)
-    assert "HELLO" in page.inner_text("#instruction")
+    show("#signs")
+    page.wait_for_function("document.querySelector('#signed').width>0")
+    for i, word in enumerate(["BOOK", "HELLO", "HAT", "PLAY"]):
+        activate(".wordKeys button", i)
+        slide("#frame", 1)
+        before = page.locator("#signed").evaluate("c=>c.toDataURL()")
+        slide("#frame", 5)
+        assert before != page.locator("#signed").evaluate("c=>c.toDataURL()")
+        assert word in page.inner_text("#instruction")
+        panels(3)
     assert page.inner_text("#frameNo") == "05"
     assert page.inner_text("#women") == page.inner_text("#men")
     activate("#loans .switch button", 1)
@@ -163,9 +197,18 @@ def verify(page, origin):
         if slug == "conversation-lab":
             activate(".choices button", 3)
             assert "record" in page.inner_text("#reason")
+            assert page.inner_text("#numRuns") == "48"
+            slide("#reps", 5)
+            assert page.inner_text("#numRuns") == "80"
         if slug == "ai-systems":
-            activate(".node", 2)
-            assert "28.4" in page.inner_text("#answer")
+            assert page.locator(".flowbox").count() == 7
+            for i in range(7):
+                activate(".flowbox", i)
+                assert page.inner_text("#stepNo") == str(i + 1) + " / 7"
+            activate("#nextStep")
+            assert page.inner_text("#stepNo") == "1 / 7"
+            activate("#prevStep")
+            assert page.inner_text("#stepNo") == "7 / 7"
         if slug == "squadwriter":
             activate("[data-rev]", 2)
             assert page.locator("#revision del").is_hidden()
@@ -202,7 +245,7 @@ if __name__ == "__main__":
                     viewport={"width": width, "height": height},
                     is_mobile=width < 500,
                     has_touch=width < 500,
-                    reduced_motion="reduce" if width in (390, 768) else "no-preference",
+                    reduced_motion="reduce" if width in (320, 768) else "no-preference",
                 )
                 tab.set_default_timeout(8000)
                 verify(tab, f"http://127.0.0.1:{server.server_port}")

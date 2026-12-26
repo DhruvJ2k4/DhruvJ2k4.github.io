@@ -227,3 +227,224 @@
     width: 35px;
   }
 }
+
+/* The header tint ends at the end of the standfirst, at any text size. */
+.cutHeader {
+  background: var(--paper);
+}
+.cutHeader header {
+  position: relative;
+  z-index: 1;
+}
+.cutHeader .casehead {
+  position: relative;
+  isolation: isolate;
+}
+.cutHeader .casehead::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -16em calc((100vw - 100%) / -2) 0;
+  background: linear-gradient(132deg, var(--top), color-mix(in srgb, var(--top) 35%, var(--paper)));
+}
+.cutHeader {
+  overflow-x: clip;
+}
+.cutHeader .casehead + .reading {
+  margin-top: clamp(35px, 4vw, 72px);
+}
+.runPlanner,
+.diagram {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: min(6vw, 90px);
+}
+.runPlanner {
+  background: #541943;
+  color: #fff0de;
+  padding: clamp(24px, 5vw, 72px);
+}
+.runPlanner h2,
+.diagram h2 {
+  font-size: clamp(31px, 3.6vw, 50px);
+  line-height: 1.05;
+  letter-spacing: -0.052em;
+  margin: 0.38em 0;
+}
+.runPlanner p,
+.diagram p {
+  font-size: clamp(16px, 1.5vw, 21px);
+  line-height: 1.43;
+}
+.counts {
+  margin: 1.3em 0 0.3em;
+}
+.counts output {
+  font-weight: 790;
+  font-size: 2.2em;
+  line-height: 1;
+  color: #fcff8d;
+}
+#summary,
+.knobs label,
+.flowControl,
+.flowbox span,
+.flowExplain code {
+  font: 500 clamp(12px, 1.15vw, 16px)/1.5 var(--mono);
+}
+.knobs label {
+  display: block;
+  margin: 1em 0;
+}
+.knobs output {
+  float: right;
+  color: #fcff8d;
+}
+.knobs input[type="range"] {
+  accent-color: #fcff8d;
+}
+.flowFigure {
+  background: linear-gradient(142deg, #221b8c, #3a53e5);
+  color: #fbfbd3;
+  padding: clamp(32px, 4.8vw, 85px) 0;
+}
+.diagram {
+  grid-template-columns: 1.22fr 1fr;
+  gap: min(7vw, 108px);
+}
+.flow {
+  text-align: center;
+}
+.flowbox {
+  background: #2929a3;
+  border: 1px solid #acbcff;
+  color: white;
+  display: block;
+  padding: 0.76em 0.45em;
+  line-height: 1.25;
+  border-radius: 10px;
+  width: 45%;
+  margin: auto;
+}
+.flowbox span {
+  margin-top: 0.2em;
+  display: block;
+  font-size: clamp(11px, 1vw, 14px);
+}
+.flowbox b {
+  font-size: clamp(15px, 1.5vw, 22px);
+}
+.flowbox:is([aria-pressed="true"], :hover) {
+  background: #dafe77;
+  color: #202267;
+  border-color: #dafe77;
+}
+.flow svg {
+  width: 100%;
+  max-height: 42px;
+  fill: none;
+  stroke: #cdff94;
+  stroke-width: 1.6;
+}
+.twins {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+.twins .flowbox {
+  width: 93%;
+  margin: 0 auto;
+}
+.shaft {
+  background: #cdff94;
+  width: 1.6px;
+  margin: auto;
+  height: clamp(21px, 2.4vw, 34px);
+  position: relative;
+}
+.shaft::after {
+  content: "";
+  position: absolute;
+  height: 8px;
+  width: 8px;
+  border-bottom: 2px solid #cdff94;
+  border-right: 2px solid #cdff94;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+.flowExplain {
+  min-width: 0;
+}
+.flowExplain small {
+  font-size: 12px;
+}
+#stepDetail {
+  min-height: 15em;
+}
+.flowExplain code {
+  display: block;
+  color: #dafe77;
+  border-top: 1px solid #dee4ff70;
+  margin: 1.6em 0 1em;
+  padding-block: 1em;
+  overflow-wrap: anywhere;
+}
+.flowControl {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+}
+.flowControl button {
+  border-radius: 50%;
+  width: 44px;
+  min-height: 44px;
+  line-height: 1;
+  font-size: 22px;
+  padding: 0;
+  text-align: center;
+}
+.flowControl button:hover {
+  background: #ffffff21;
+}
+.chain {
+  padding-block: 0.9em;
+  color: var(--blue);
+  border-block: 1px solid var(--line);
+}
+@media (max-width: 760px) {
+  .runPlanner,
+  .diagram {
+    display: block;
+  }
+  .knobs,
+  .flowExplain {
+    margin-top: 2em;
+  }
+  .flowbox {
+    padding: 0.55em 0.25em;
+  }
+  .flowbox b {
+    font-size: 14px;
+  }
+  .flowbox span {
+    font-size: 10px;
+    letter-spacing: -0.05em;
+  }
+  .flowControl {
+    justify-content: space-between;
+  }
+  .flow svg {
+    max-height: 30px;
+  }
+  #stepDetail {
+    min-height: 12em;
+  }
+  .flowExplain small {
+    font-size: 11px;
+  }
+  .runPlanner .knobs label {
+    margin: 0.6em 0;
+  }
+}

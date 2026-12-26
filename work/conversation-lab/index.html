@@ -27,8 +27,9 @@
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/press/interactive.css" />
     <link rel="stylesheet" href="/press/journal.css" />
+    <link rel="stylesheet" href="/press/identity.css" />
   </head>
-  <body class="theme-conversation-lab">
+  <body class="theme-conversation-lab cutHeader">
     <a href="#main" class="skip">Skip to content</a>
     <header class="wrap">
       <a class="brand" href="/"
@@ -66,7 +67,7 @@
         </section>
         <section class="callFigure demo" id="conversation">
           <div class="wrap">
-            <small>Scripted examples · Offer expires Friday</small>
+            <small>Choose a lead</small>
             <div class="testHarness">
               <div class="choices" role="group" aria-label="Choose a lead">
                 <button aria-pressed="true">Friday works</button
@@ -117,26 +118,68 @@
           <li>Speech synthesis</li>
         </ol>
         <section class="reading">
-          <h2>What I can test before dialing</h2>
+          <h2>Three models, three different jobs</h2>
           <p>
-            My simulation works at the level of turns. I give the lead a persona, a goal and a
-            situation. I give the agent its instructions and a limit on turns. A test case defines
-            what we expect. The outcome of the exchange, often called the disposition, might be
-            “callback agreed”, “needs more information” or “do not call”.
+            The <strong>lead model</strong> gets a persona, a situation and an objective. “Skeptical
+            about fees” is a trait. “Walking into a meeting” is a situation. I store them separately
+            so I can vary one while keeping the other fixed.
           </p>
           <p>
-            For example, I can hold the offer and deadline fixed, change only the lead’s
-            availability, then repeat each case. Multiple runs expose a problem that a single
-            polished transcript hides. An agent might respect the first refusal on four runs and
-            push for the sale on the fifth.
+            The <strong>agent under test</strong> gets its instructions and a turn limit. I can seed
+            a conversation partway through a call. To test a refusal after a fee disclosure, for
+            instance, there’s no need for both models to invent the opening again.
           </p>
           <p>
-            In the public review client, I store a run and its configurations in Supabase. They
-            include the persona, selected models, repetition count and scoring factors. The client
-            sends a run ID to a
-            <a href="https://github.com/DhruvJ2k4/bot-conversation-lab/blob/main/src/lib/engine.ts"
-              >separate execution service</a
-            >. Supabase Realtime brings the turns and results back into the TypeScript interface.
+            The <strong>judge model</strong> reviews the transcript against the selected test case.
+            I can ask it to check whether the agent acknowledged the refusal, avoided another sales
+            pitch and ended in the right state. It also checks the simulated customer. A lead who
+            unexpectedly agrees has stopped testing the refusal.
+          </p>
+        </section>
+        <section class="runPlanner wrap">
+          <div>
+            <small>Experiment design</small>
+            <h2>How many calls would you test?</h2>
+            <p>
+              Keep one lead model and one judge fixed. Compare two agent models on the same cases.
+            </p>
+            <div class="counts" aria-live="polite">
+              <output id="numRuns">48</output> conversations
+            </div>
+            <p id="summary"></p>
+          </div>
+          <div class="knobs">
+            <label
+              >Personas <output id="peopleN">4</output
+              ><input id="people" type="range" min="1" max="8" value="4"
+            /></label>
+            <label
+              >Cases per persona <output id="casesN">2</output
+              ><input id="cases" type="range" min="1" max="6" value="2"
+            /></label>
+            <label
+              >Repeats per case <output id="repsN">3</output
+              ><input id="reps" type="range" min="1" max="20" value="3"
+            /></label>
+          </div>
+        </section>
+        <section class="reading">
+          <h2>Compare the same cases</h2>
+          <p>
+            The harness lets me choose separate models for the lead, agent and judge. For example, I
+            could keep Gemini 2.5 Flash as the judge and compare GPT-4.1 with GPT-4.1 mini as the
+            agent. Each agent gets its own run with the same
+            <a
+              href="https://github.com/DhruvJ2k4/bot-conversation-lab/blob/main/src/routes/_authenticated.runs.new.tsx"
+              >configuration rows</a
+            >. Each row identifies a persona, an instruction section, a test case, an optional seed
+            and a repeat count.
+          </p>
+          <p>
+            The calculator uses a complete grid. In practice I can repeat difficult cases more
+            often. That changes the mix of calls. For a fair comparison I’d compute a pass rate
+            within each case, then give the same cases the same weights for both models. Otherwise
+            one easy scenario can dominate the result.
           </p>
         </section>
         <section class="reading">
@@ -154,17 +197,16 @@
           </p>
         </section>
         <section class="reading">
-          <h2>What still needs a real call</h2>
+          <h2>When the judge disagrees with a reviewer</h2>
           <p>
-            At SquadStack I used simulations to check revisions to a 12-stage Hindi–English
-            onboarding journey. When I moved routine turns to Gemma and escalated a difficult step
-            to GPT-4.1, I also had to debug timing and voice activity detection. I validated the
-            change in a controlled rollout to 100 leads.
+            I’d sample calls from every disposition, hide the model names and ask a human reviewer
+            to label the same decisions. On opt-outs I’d count missed refusals separately. A high
+            average score can coexist with repeated failures on a rare, consequential case.
           </p>
           <p>
-            That experience changed the order I test in. First I replay the difficult decisions.
-            Then I listen for interruptions and long gaps on actual calls. Finally I check whether
-            more people finished the journey.
+            For each disagreement I can return to the specific turn and the judge’s rationale. If
+            the rubric is ambiguous, I’d tighten it and re-score both runs against the same version.
+            This keeps changes in the measuring instrument separate from changes in the agent.
           </p>
         </section>
         <div class="wrap closing">
@@ -173,21 +215,46 @@
         </div>
       </article>
     </main>
-    <footer>
-      <div class="wrap bottom">
-        <a href="/">Dhruv Jadav</a>
-        <div class="social">
-          <a href="https://github.com/DhruvJ2k4">GitHub <span aria-hidden="true">↗</span></a
-          ><a href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/"
-            >LinkedIn <span aria-hidden="true">↗</span></a
-          ><a href="/Dhruv-Jadav.pdf">Résumé <span aria-hidden="true">↗</span></a
-          ><a href="mailto:dhruv4jadav@gmail.com">Email <span aria-hidden="true">↗</span></a
-          ><a href="tel:+918484084355">Call <span aria-hidden="true">↗</span></a>
+    <footer class="end">
+      <div class="endRow">
+        <a class="signature" href="/"
+          ><img width="40" height="36" src="/img/icon.svg" alt="" />Dhruv Jadav</a
+        >
+        <div class="profiles">
+          <a href="https://github.com/DhruvJ2k4" aria-label="GitHub"
+            ><svg class="brandGlyph" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .6C5.55 .6.33 5.84.33 12.27c0 5.15 3.34 9.52 7.98 11.07.59.11.8-.25.8-.57l-.02-2.17c-3.25.71-3.93-1.38-3.93-1.38-.53-1.36-1.3-1.72-1.3-1.72-1.06-.72.08-.71.08-.71 1.17.09 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.41.97.11-.75.41-1.27.74-1.56-2.59-.3-5.31-1.3-5.31-5.78 0-1.28.45-2.32 1.2-3.14-.13-.29-.53-1.48.1-3.09 0 0 .98-.32 3.21 1.2a11 11 0 0 1 5.84 0c2.23-1.52 3.21-1.2 3.21-1.2.64 1.61.24 2.8.12 3.09.75.82 1.19 1.86 1.19 3.14 0 4.49-2.73 5.47-5.33 5.76.42.37.79 1.08.79 2.18l-.02 3.21c0 .32.22.69.81.57 4.64-1.56 7.98-5.92 7.98-11.07C23.67 5.84 18.45.6 12 .6Z"
+              /></svg
+            ><span>GitHub</span></a
+          ><a
+            href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/"
+            aria-label="LinkedIn"
+            ><svg class="brandGlyph" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M2.2 1h19.6Q23 1 23 2.5v19Q23 23 21.5 23h-19Q1 23 1 21.5v-19Q1 1 2.2 1ZM4.2 9.3v10.5h3.2V9.3ZM5.8 4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM10 9.3v10.5h3.25v-5.26c0-1.35.24-2.7 1.96-2.7 1.7 0 1.71 1.6 1.71 2.78v5.18h3.25v-5.74c0-2.8-.6-5.02-3.92-5.02-1.56 0-2.62.86-3.07 1.68h-.05V9.3Z"
+              /></svg
+            ><span>LinkedIn</span></a
+          ><a class="pdf" href="/Dhruv-Jadav.pdf"
+            ><svg
+              class="brandGlyph"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            >
+              <path d="M5 2h9l5 5v15H5zM13 2v6h6M8 12h8m-8 4h6" /></svg
+            >Résumé</a
+          >
         </div>
       </div>
     </footer>
     <script defer src="/press/utils.js"></script>
     <script defer src="/press/call.js"></script>
+    <script defer src="/press/run-planner.js"></script>
     <script defer src="/main.js"></script>
   </body>
 </html>

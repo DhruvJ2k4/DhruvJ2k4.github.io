@@ -49,24 +49,27 @@
     }).forEach(([key, value]) => ($(key).textContent = value));
     tracks.forEach((t, k) => {
       const line = k ? reply : lead;
-      t.innerHTML = repeat(89, (j) => {
-        const amount =
+      const bands = ["", ""];
+      for (let j = 0; j < 89; j++) {
+        const height =
           3 +
-          23 *
-            (0.5 + 0.5 * Math.sin(j * 0.19 + k)) *
-            (0.3 + 0.7 * Math.abs(Math.sin(line.charCodeAt(j % line.length) * 1.2)));
-        return (
-          '<path d="M' +
-          (4 * j + 3) +
-          " " +
-          (32 - amount) +
-          "v" +
-          2 * amount +
-          '" stroke="' +
-          (j > 62 ? "#fbff8a" : "currentColor") +
-          '" stroke-width="2.2"/>'
-        );
-      });
+          Math.round(
+            23 *
+              (0.5 + 0.5 * Math.sin(j * 0.19 + k)) *
+              (0.3 + 0.7 * Math.abs(Math.sin(line.charCodeAt(j % line.length) * 1.2))),
+          );
+        bands[+(j > 62)] += "M" + (4 * j + 3) + " " + (32 - height) + "v" + 2 * height;
+      }
+      t.innerHTML = bands
+        .map(
+          (d, i) =>
+            '<path d="' +
+            d +
+            '" stroke="' +
+            (i ? "#fbff8a" : "currentColor") +
+            '" stroke-width="2.2"/>',
+        )
+        .join("");
       motion(t, [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], 420, 300 * k);
     });
     reveal($("lead"));

@@ -129,56 +129,56 @@
   height: 100%;
   overflow: visible;
 }
-.dust {
-  fill: #d3feff;
-  opacity: 0.43;
-}
-.twig,
-.base,
-.line {
-  stroke: #bffaff;
-  stroke-width: 0.8;
-  opacity: 0.54;
-}
-.base,
-.line {
-  stroke-width: 1.6;
-}
-.active .line {
-  stroke: #defd55;
-  stroke-width: 4;
-  opacity: 1;
-  filter: drop-shadow(0 0 7px #d5ff54);
-}
-.point {
-  fill: #e6ff80;
-}
-.point text {
-  font: 600 17px var(--mono);
-  paint-order: stroke;
-  stroke: #373abd;
-  stroke-width: 6;
+
+.routes path,
+.branches,
+.branchIcon {
+  fill: none;
+  stroke: #cdcaff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
   stroke-linejoin: round;
-  fill: #fff;
+}
+.routes path {
+  opacity: 0.4;
+}
+.routes path.selected {
+  stroke: #dfff62;
+  stroke-width: 3.5;
+  opacity: 1;
+}
+.branchIcon {
+  fill: #353ad1;
+  stroke-width: 2.6;
+  stroke: #e4ff7e;
+}
+.captions {
+  fill: #f8f7ec;
+  font: 500 20px var(--mono);
 }
 .node {
+  top: 13%;
   position: absolute;
   transform: translate(-50%, -50%);
-  font-size: clamp(11px, 3cqw, 20px);
-  min-height: 2.7em;
-  color: white;
-  background: #301698;
-  border: 1px solid #adceff;
-  box-shadow: 0 0 0 0.35em #d4ffff30;
+  font-size: clamp(11px, 3.1cqw, 20px);
+  color: #fff;
+  background: #2b2aa4;
+  border-color: #bbc7ff;
 }
 .node[aria-pressed="true"],
 .node:hover {
-  background: #dfff53;
-  color: #211e87;
-  border-color: #dfff53;
-  box-shadow:
-    0 0 0 0.38em #d5ff5440,
-    0 0 1.6em #d5ff54a1;
+  color: #1c208e;
+  background: #dcff66;
+  border-color: #dcff66;
+}
+.n0 {
+  left: 16.666%;
+}
+.n1 {
+  left: 50%;
+}
+.n2 {
+  left: 83.333%;
 }
 .evidencePath {
   position: relative;
@@ -258,8 +258,8 @@
   .bind .hint {
     display: none;
   }
-  .point text {
-    font-size: 20px;
+  .captions {
+    font-size: 22px;
   }
   .evidencePath {
     display: block;

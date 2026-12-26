@@ -3,37 +3,33 @@ function init() {
   const art = qs(".art"),
     hand = qs(".handset");
   qs(".print div").textContent = (reviewCode + " ").repeat(13);
-  $("signals").innerHTML = repeat(125, (i) => {
+  const rays = repeat(125, (i) => {
     const a = i * 0.026 - 2.5,
       r =
         255 +
         (15 + Math.sin(i * 0.32) * 13 + Math.cos(i * 0.77) * 13) * (0.4 + Math.sin(i * 0.068) ** 2);
     const dot = (r) => [340 + Math.cos(a) * r, 354 + Math.sin(a) * r];
-    return (
-      '<path d="M' +
-      dot(r) +
-      "L" +
-      dot(248) +
-      '" stroke="#241759" stroke-width="1.2" opacity=".63"/>'
-    );
+    return "M" + dot(r) + "L" + dot(248);
   });
-  let frame;
-  hand.onpointermove = (e) => {
-    if (media.matches || e.pointerType === "touch") return;
-    const { clientX: x, clientY: y } = e;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const b = hand.getBoundingClientRect();
-      art.style.setProperty("--x", x - b.left + "px");
-      art.style.setProperty("--y", y - b.top + "px");
-      art.classList.add("scan");
-    });
-  };
-  hand.onpointerleave = hand.onpointercancel = () => {
-    cancelAnimationFrame(frame);
+  $("signals").innerHTML =
+    '<path d="' + rays + '" stroke="#241759" stroke-width="1.2" opacity=".63"/>';
+  // Read position once per hover. No easing or delayed layout reads on pointermove.
+  const aperture = qs(".print");
+  let bounds;
+  const reset = () => {
+    bounds = null;
     art.classList.remove("scan");
   };
-
+  hand.onpointermove = (e) => {
+    if (e.pointerType === "touch" || media.matches) return;
+    bounds ??= hand.getBoundingClientRect();
+    aperture.style.clipPath =
+      "circle(16% at " + (e.clientX - bounds.left) + "px " + (e.clientY - bounds.top) + "px)";
+    art.classList.add("scan");
+  };
+  hand.onpointerleave = hand.onpointercancel = reset;
+  addEventListener("resize", reset);
+  addEventListener("scroll", reset, { passive: true });
   const copy = [
     ["question", "essay", "after"].map((id) => $(id).textContent),
     [
@@ -67,13 +63,19 @@ function guitar() {
   };
   let raf = 0,
     last = 0,
-    visible = false;
+    visible = false,
+    dirty = true,
+    until = 0;
   function draw(t) {
     raf = 0;
     if (!visible || document.hidden) return;
+    if (dirty) {
+      Opener.resize();
+      dirty = false;
+    }
     Opener.tick(Math.min(0.05, (t - last) / 1000));
     last = t;
-    if (!media.matches) wake();
+    if (!media.matches && t < until) wake();
   }
   function wake() {
     if (!raf) raf = requestAnimationFrame(draw);
@@ -128,69 +130,92 @@ function guitar() {
       wake();
     };
   });
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  // A still neck costs no frames. Draw a first frame on approach and animate
+  // after landing or playing, instead of rasterizing code throughout a swipe.
+  const play = () => {
+    until = performance.now() + 2700;
     wake();
-  }).observe(root);
-  new ResizeObserver(() => {
-    Opener.resize();
+  };
+  new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting;
+      if (entry.intersectionRatio >= 0.95) play();
+      else {
+        until = 0;
+        wake();
+      }
+    },
+    { threshold: [0, 0.95] },
+  ).observe(root);
+  const resize = () => {
+    dirty = true;
     wake();
-  }).observe(root);
+  };
+  new ResizeObserver(resize).observe(root);
   document.addEventListener("visibilitychange", wake);
   media.addEventListener("change", wake);
-  ["click", "pointerdown", "pointermove"].forEach((name) => root.addEventListener(name, wake));
-  document.fonts.ready.then(() => {
-    Opener.resize();
-    wake();
-  });
+  for (const type of ["click", "pointerdown", "keydown"]) root.addEventListener(type, play);
+  for (const type of ["pointermove", "pointerleave"]) root.addEventListener(type, wake);
+  document.fonts.ready.then(resize);
 }
 function stock() {
-  const svg = $("etch");
-  const curve = (cx, cy, rx, ry, n, freq, delta, rotation = 0) => {
-    let d = "";
-    for (let j = 0; j <= n; j++) {
-      const a = (j * 2 * Math.PI) / n,
-        r = 1 + delta * Math.sin(a * freq + rotation);
-      d +=
-        (j ? "L" : "M") +
-        (cx + rx * Math.cos(a) * r).toFixed(1) +
-        " " +
-        (cy + ry * Math.sin(a) * r).toFixed(1);
-    }
-    return '<path d="' + d + 'Z"/>';
-  };
-  let cuts = repeat(14, (j) =>
-    curve(260, 160, 109 + j * 2.8, 82 + j * 1.55, 510, 26, 0.105, j * 0.32),
-  );
-  for (const x of [78, 442])
-    cuts += repeat(11, (j) => curve(x, 160, 25 + j * 2, 25 + j * 2, 280, 12, 0.18, j * 0.35));
-  const borders = repeat(
-    8,
-    (j) =>
-      '<rect x="' +
-      (8 + j * 1.65) +
-      '" y="' +
-      (8 + j * 1.65) +
-      '" width="' +
-      (504 - j * 3.3) +
-      '" height="' +
-      (304 - j * 3.3) +
-      '"/>',
-  );
-  svg.innerHTML =
-    '<g fill="none" stroke="#ac500a" stroke-width=".61">' +
-    cuts +
-    borders +
-    "</g>" +
-    repeat(
-      4,
-      (i) =>
-        '<text x="' +
-        (i % 2 ? 460 : 32) +
-        '" y="' +
-        (i > 1 ? 240 : 70) +
-        '" fill="#9f4a08" font-family="serif" font-size="22">✳</text>',
+  function engrave() {
+    const svg = $("etch");
+    const curve = (cx, cy, rx, ry, n, freq, delta, rotation = 0) => {
+      let d = "";
+      for (let j = 0; j <= n; j++) {
+        const a = (j * 2 * Math.PI) / n,
+          r = 1 + delta * Math.sin(a * freq + rotation);
+        d +=
+          (j ? "L" : "M") +
+          (cx + rx * Math.cos(a) * r).toFixed(1) +
+          " " +
+          (cy + ry * Math.sin(a) * r).toFixed(1);
+      }
+      return '<path d="' + d + 'Z"/>';
+    };
+    let cuts = repeat(14, (j) =>
+      curve(260, 160, 109 + j * 2.8, 82 + j * 1.55, 510, 26, 0.105, j * 0.32),
     );
+    for (const x of [78, 442])
+      cuts += repeat(11, (j) => curve(x, 160, 25 + j * 2, 25 + j * 2, 280, 12, 0.18, j * 0.35));
+    const borders = repeat(
+      8,
+      (j) =>
+        '<rect x="' +
+        (8 + j * 1.65) +
+        '" y="' +
+        (8 + j * 1.65) +
+        '" width="' +
+        (504 - j * 3.3) +
+        '" height="' +
+        (304 - j * 3.3) +
+        '"/>',
+    );
+    svg.innerHTML =
+      '<g fill="none" stroke="#ac500a" stroke-width=".61">' +
+      cuts +
+      borders +
+      "</g>" +
+      repeat(
+        4,
+        (i) =>
+          '<text x="' +
+          (i % 2 ? 460 : 32) +
+          '" y="' +
+          (i > 1 ? 240 : 70) +
+          '" fill="#9f4a08" font-family="serif" font-size="22">✳</text>',
+      );
+  }
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      engrave();
+    },
+    { rootMargin: "70% 0px" },
+  );
+  observer.observe($("market"));
   const seq = [
     [
       1,

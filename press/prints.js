@@ -93,14 +93,10 @@ function desk() {
     box(41, 12, 230, 178, cream) +
     label(54, 39, 14, red, "SYNTHETIC LENDING") +
     word(52, 88, 52, red, "50,000") +
-    repeat(1000, (i) =>
-      dot(
-        55 + (i % 50) * 4.1,
-        102 + Math.floor(i / 50) * 4,
-        1.4,
-        i % 10 > 5 ? "#de3320" : "#182447",
-      ),
-    );
+    '<defs><pattern id="marks" width="41" height="4" patternUnits="userSpaceOnUse" x="53" y="100">' +
+    repeat(10, (i) => dot(2 + i * 4.1, 2, 1.4, i > 5 ? "#de3320" : "#182447")) +
+    "</pattern></defs>" +
+    box(53, 100, 205, 80, "url(#marks)");
   const revise =
     '<path fill="#fe906b" d="M43 28h203v151H43z"/><path d="M66 8h167l28 27v153H66z" fill="' +
     pink +
@@ -226,7 +222,18 @@ function desk() {
     a.onpointerleave = a.onblur = () => {
       caption.textContent = prompt;
     };
+    a.style.setProperty("--delay", $("objects").children.length * 42 + "ms");
     $("objects").append(a);
   }
 }
 desk();
+const showPrints = new IntersectionObserver(
+  ([entry]) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("unpacked");
+      showPrints.disconnect();
+    }
+  },
+  { threshold: 0.35 },
+);
+showPrints.observe($("prints"));

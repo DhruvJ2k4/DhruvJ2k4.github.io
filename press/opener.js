@@ -115,14 +115,33 @@
     const send = (kind) => (e) => {
       const r = stage.getBoundingClientRect();
       // Keep a sweep together when the touch crosses the stage.
-      if (kind === "down") stage.setPointerCapture?.(e.pointerId);
+      if (kind === "down" && e.buttons) stage.setPointerCapture?.(e.pointerId);
       p.demo.pointer(kind, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
 
     };
-    stage.addEventListener("pointerdown", send("down"));
-    stage.addEventListener("pointermove", (e) => send("move")(e));
-    stage.addEventListener("pointerup", send("up"));
-    stage.addEventListener("pointercancel", send("up"));
+    // A touch is a pluck only after release. Let a swipe cancel the pending
+    // note without starting synthesis. The narrow strum grip plays immediately.
+    const down = send("down"), move = send("move"), up = send("up");
+    let tap = null;
+    stage.addEventListener("pointerdown", e => {
+      if (e.pointerType === "touch" && !e.target.closest(".sweepZone")) {
+        tap = e.isPrimary ? e.pointerId : null;
+        return;
+      }
+      down(e);
+    });
+    stage.addEventListener("pointermove", e => {
+      if (tap !== e.pointerId) move(e);
+    });
+    stage.addEventListener("pointerup", e => {
+      if (tap === e.pointerId) down(e);
+      tap = null;
+      up(e);
+    });
+    stage.addEventListener("pointercancel", e => {
+      tap = null;
+      up(e);
+    });
   }
   root.addEventListener("pointermove", (e) => {
     const o = root.getBoundingClientRect();

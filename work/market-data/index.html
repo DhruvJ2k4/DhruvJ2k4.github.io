@@ -6,7 +6,7 @@
     <title>Market data platform · Did the stock really lose half its value? — Dhruv Jadav</title>
     <meta
       name="description"
-      content="I built a data platform for Indian equities that can replay what a trader could have known at the close. Take one share through this fictional week and watch what happens on Friday."
+      content="I built a data platform for Indian equities that can replay what a trader could have known at the close. Follow one share through a sample week and watch what happens on Friday."
     />
     <meta name="theme-color" content="#fff4cc" />
     <link rel="canonical" href="https://dhruvj2k4.github.io/work/market-data/" />
@@ -17,7 +17,7 @@
     <meta property="og:type" content="article" />
     <meta
       property="og:description"
-      content="I built a data platform for Indian equities that can replay what a trader could have known at the close. Take one share through this fictional week and watch what happens on Friday."
+      content="I built a data platform for Indian equities that can replay what a trader could have known at the close. Follow one share through a sample week and watch what happens on Friday."
     />
     <meta property="og:url" content="https://dhruvj2k4.github.io/work/market-data/" />
     <meta property="og:image" content="https://dhruvj2k4.github.io/img/market-data.jpg" />
@@ -26,6 +26,7 @@
     <link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/press/journal.css" />
+    <link rel="stylesheet" href="/press/identity.css" />
   </head>
   <body class="theme-market-data">
     <a href="#main" class="skip">Skip to content</a>
@@ -45,13 +46,13 @@
           <h1>Did the stock really lose half its value?</h1>
           <p>
             I built a data platform for Indian equities that can replay what a trader could have
-            known at the close. Take one share through this fictional week and watch what happens on
+            known at the close. Follow one share through a sample week and watch what happens on
             Friday.
           </p>
         </div>
         <section class="ledger">
           <div class="wrap">
-            <small>Interactive example &nbsp; / &nbsp; Fictional market data</small>
+            <small>Five trading sessions</small>
             <h2>As of <span id="day">Tuesday</span></h2>
             <svg id="closes" viewBox="0 0 800 145" aria-hidden="true"></svg
             ><label for="date">Move the market close</label
@@ -88,6 +89,20 @@
             A bonus issue also increases the number of shares you hold. A cash dividend puts money
             in your hands while leaving the share count alone. A series adjusted for splits and
             bonuses still needs separate cash-flow data to measure total return.
+          </p>
+        </section>
+        <section class="reading">
+          <h2>One invariant for the data engine</h2>
+          <p>
+            Let <em>r</em> be the new share count divided by the old count. At a pure split, scale
+            quantity by <em>r</em> and the reference price by <em>1/r</em>. Their product must stay
+            constant before any trading move. I can test this directly on the event boundary.
+          </p>
+          <p>
+            If two actions share a date, multiply the ratios before rounding. A one-for-two bonus
+            followed by a two-for-one split gives <code>1.5 × 2 = 3</code>. Applying the first
+            action twice or rounding each intermediate price can introduce a return that nobody
+            earned.
           </p>
         </section>
         <section class="reading">
@@ -143,16 +158,40 @@
         </div>
       </article>
     </main>
-    <footer>
-      <div class="wrap bottom">
-        <a href="/">Dhruv Jadav</a>
-        <div class="social">
-          <a href="https://github.com/DhruvJ2k4">GitHub <span aria-hidden="true">↗</span></a
-          ><a href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/"
-            >LinkedIn <span aria-hidden="true">↗</span></a
-          ><a href="/Dhruv-Jadav.pdf">Résumé <span aria-hidden="true">↗</span></a
-          ><a href="mailto:dhruv4jadav@gmail.com">Email <span aria-hidden="true">↗</span></a
-          ><a href="tel:+918484084355">Call <span aria-hidden="true">↗</span></a>
+    <footer class="end">
+      <div class="endRow">
+        <a class="signature" href="/"
+          ><img width="40" height="36" src="/img/icon.svg" alt="" />Dhruv Jadav</a
+        >
+        <div class="profiles">
+          <a href="https://github.com/DhruvJ2k4" aria-label="GitHub"
+            ><svg class="brandGlyph" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 .6C5.55 .6.33 5.84.33 12.27c0 5.15 3.34 9.52 7.98 11.07.59.11.8-.25.8-.57l-.02-2.17c-3.25.71-3.93-1.38-3.93-1.38-.53-1.36-1.3-1.72-1.3-1.72-1.06-.72.08-.71.08-.71 1.17.09 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.41.97.11-.75.41-1.27.74-1.56-2.59-.3-5.31-1.3-5.31-5.78 0-1.28.45-2.32 1.2-3.14-.13-.29-.53-1.48.1-3.09 0 0 .98-.32 3.21 1.2a11 11 0 0 1 5.84 0c2.23-1.52 3.21-1.2 3.21-1.2.64 1.61.24 2.8.12 3.09.75.82 1.19 1.86 1.19 3.14 0 4.49-2.73 5.47-5.33 5.76.42.37.79 1.08.79 2.18l-.02 3.21c0 .32.22.69.81.57 4.64-1.56 7.98-5.92 7.98-11.07C23.67 5.84 18.45.6 12 .6Z"
+              /></svg
+            ><span>GitHub</span></a
+          ><a
+            href="https://www.linkedin.com/in/dhruv-kalpesh-jadav-937993247/"
+            aria-label="LinkedIn"
+            ><svg class="brandGlyph" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M2.2 1h19.6Q23 1 23 2.5v19Q23 23 21.5 23h-19Q1 23 1 21.5v-19Q1 1 2.2 1ZM4.2 9.3v10.5h3.2V9.3ZM5.8 4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM10 9.3v10.5h3.25v-5.26c0-1.35.24-2.7 1.96-2.7 1.7 0 1.71 1.6 1.71 2.78v5.18h3.25v-5.74c0-2.8-.6-5.02-3.92-5.02-1.56 0-2.62.86-3.07 1.68h-.05V9.3Z"
+              /></svg
+            ><span>LinkedIn</span></a
+          ><a class="pdf" href="/Dhruv-Jadav.pdf"
+            ><svg
+              class="brandGlyph"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            >
+              <path d="M5 2h9l5 5v15H5zM13 2v6h6M8 12h8m-8 4h6" /></svg
+            >Résumé</a
+          >
         </div>
       </div>
     </footer>

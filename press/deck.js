@@ -34,7 +34,81 @@ if (location.pathname === "/") {
   window.addEventListener("hashchange", resolve);
 }
 const panels = [...document.querySelectorAll(".panelPage")];
-window.addEventListener("keydown", (e) => {
+// Native touch scrolling and snap do the settling. For a wheel, target the next
+// panel from the intended destination even if the previous move is in flight.
+let destination = null;
+function resetDestination() {
+  destination = null;
+}
+addEventListener("scrollend", resetDestination);
+for (const type of ["touchstart", "pointerdown", "hashchange", "resize"]) {
+  addEventListener(type, resetDestination, { passive: true });
+}
+function current() {
+  return destination ?? panels.findIndex((p) => p.getBoundingClientRect().bottom > innerHeight / 2);
+}
+// Let the compositor follow the finger. A second swipe can begin while the
+// previous snap is settling. Preserve that destination for the next gesture.
+let gesture, frame, landing;
+addEventListener(
+  "touchstart",
+  (e) => {
+    cancelAnimationFrame(frame);
+    gesture = null;
+    const prior = landing;
+    landing = null;
+    if (
+      e.touches.length !== 1 ||
+      e.target.closest(".sweepZone") ||
+      window.visualViewport?.scale > 1.01
+    )
+      return;
+    const i = prior && e.timeStamp - prior.time < 420 ? prior.index : current();
+    if (i < 0 || panels[i].offsetHeight > innerHeight + 2) return;
+    const { clientX: x, clientY: y } = e.touches[0];
+    gesture = { i, x, y };
+  },
+  { passive: true },
+);
+addEventListener(
+  "touchend",
+  (e) => {
+    if (!gesture || e.touches.length) return;
+    const { i, x, y } = gesture;
+    gesture = null;
+    const finger = e.changedTouches[0];
+    const dy = y - finger.clientY;
+    if (Math.abs(dy) < Math.max(42, Math.abs(x - finger.clientX) * 1.35)) return;
+    const index = i + Math.sign(dy);
+    const target = panels[index];
+    if (!target) return;
+    landing = { index, time: e.timeStamp };
+    frame = requestAnimationFrame(() => {
+      target.scrollIntoView({ behavior: media.matches ? "instant" : "smooth", block: "start" });
+    });
+  },
+  { passive: true },
+);
+addEventListener(
+  "touchcancel",
+  () => {
+    gesture = null;
+  },
+  { passive: true },
+);
+function step(direction, focus = false) {
+  const i = current(),
+    target = panels[i + direction];
+  if (i < 0 || !target || panels[i].offsetHeight > innerHeight + 2) return false;
+  destination = i + direction;
+  if (focus) {
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  }
+  target.scrollIntoView({ block: "start", behavior: media.matches ? "instant" : "smooth" });
+  return true;
+}
+addEventListener("keydown", (e) => {
   if (
     e.defaultPrevented ||
     e.altKey ||
@@ -44,59 +118,52 @@ window.addEventListener("keydown", (e) => {
   )
     return;
   const dir = { ArrowDown: 1, ArrowUp: -1, PageDown: 1, PageUp: -1 }[e.key];
-  if (!dir) return;
-  const i = panels.findIndex((p) => p.getBoundingClientRect().bottom > innerHeight / 2);
-  const target = panels[i + dir];
-  if (!target || i < 0) return;
-  const b = panels[i].getBoundingClientRect();
-  if (dir === 1 ? b.bottom > innerHeight + 2 : b.top < -2) return;
-  e.preventDefault();
-  target.tabIndex = -1;
-  target.focus({ preventScroll: true });
-  target.scrollIntoView();
+  if (dir && step(dir, true)) e.preventDefault();
 });
 
-// A trackpad gesture can emit dozens of small deltas, a wheel just one.
-// Keep touch native and leave oversized panels freely scrollable at high zoom.
-let lastWheel = -Infinity,
-  distance = 0,
-  moved = false,
-  lockedUntil = 0;
+// Discard the decaying tail of a swipe, never a reversal or a new wheel notch.
+let lastTime = -Infinity,
+  lastDelta = 0,
+  total = 0,
+  committed = false,
+  decaying = false;
 addEventListener(
   "wheel",
-  (event) => {
+  (e) => {
     if (
-      !event.cancelable ||
-      event.defaultPrevented ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      Math.abs(event.deltaX) >= Math.abs(event.deltaY)
+      !e.cancelable ||
+      e.defaultPrevented ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.shiftKey ||
+      Math.abs(e.deltaX) >= Math.abs(e.deltaY)
     )
       return;
-    const now = performance.now();
-    const delta =
-      event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
-    if (now - lastWheel > 170) {
-      distance = 0;
-      moved = false;
-    }
-    lastWheel = now;
-    const i = panels.findIndex((p) => p.getBoundingClientRect().bottom > innerHeight / 2);
-    if (i < 0 || panels[i].clientHeight > innerHeight + 2) return;
-    if (moved || now < lockedUntil) {
-      event.preventDefault();
-      return;
-    }
-    const dest = panels[i + Math.sign(delta)];
-    if (!dest) return;
-    event.preventDefault();
-    if (Math.sign(distance) !== Math.sign(delta)) distance = 0;
-    distance += delta;
-    if (Math.abs(distance) < 36) return;
-    moved = true;
-    lockedUntil = now + (media.matches ? 130 : 490);
-    dest.scrollIntoView();
+    const delta = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? innerHeight : 1);
+    const direction = Math.sign(delta),
+      amount = Math.abs(delta),
+      previous = Math.abs(lastDelta);
+    const elapsed = e.timeStamp - lastTime;
+    const fresh =
+      elapsed > 100 ||
+      Math.sign(lastDelta) !== direction ||
+      (amount >= 40 && delta === lastDelta && elapsed > 36) ||
+      (decaying && amount >= 10 && amount > previous * 1.65);
+    if (fresh) {
+      total = 0;
+      committed = false;
+      decaying = false;
+    } else if (amount < previous * 0.88) decaying = true;
+    lastDelta = delta;
+    lastTime = e.timeStamp;
+    // Preserve ordinary scrolling when enlarged text spans more than one screen.
+    const panel = panels[current()];
+    if (!panel || panel.offsetHeight > innerHeight + 2) return;
+    if (!committed && !panels[current() + direction] && destination === null) return;
+    e.preventDefault();
+    if (committed) return;
+    total += amount;
+    if (total >= 18) committed = step(direction);
   },
   { passive: false },
 );

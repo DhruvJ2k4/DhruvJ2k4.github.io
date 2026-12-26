@@ -413,3 +413,39 @@
     font-size: clamp(11px, 1.62dvh, 15px);
   }
 }
+#signed {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wordKeys {
+  gap: clamp(4px, 0.7vw, 15px);
+}
+#words .wordKeys button {
+  padding: 0.6em 0.95em;
+}
+#words #playSign {
+  margin-left: auto;
+  background: transparent;
+  color: #affcdb;
+}
+#words .tip {
+  text-align: right;
+}
+#words .between {
+  gap: 1em;
+}
+@media (max-width: 1060px) {
+  #words .wordKeys button {
+    padding: 0.45em 0.66em;
+    font-size: clamp(11px, 1.25vw, 15px);
+  }
+}
+@media (max-width: 390px), (max-height: 500px) and (orientation: landscape) {
+  #words .wordKeys button {
+    padding: 0.32em 0.48em;
+  }
+  #words .wordKeys {
+    gap: 3px;
+  }
+}
