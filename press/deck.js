@@ -105,16 +105,55 @@ addEventListener("touchend", (event) => {
 });
 addEventListener("scrollend", settle);
 
-// Count one wheel gesture, including trailing trackpad momentum. A reversal
-// can interrupt immediately and return to the nearest edge in that direction.
-let last = -Infinity;
-let distance = 0;
-let moved = false;
+// A trackpad can stream wheel events long after the fingers lift. Let the
+// browser scroll throughout, then align once the viewport has stopped moving.
+// Keep native snap for touch, including tablets with a connected mouse.
+const finePointer = matchMedia("(pointer: fine)");
+let wheelTimer;
+let travel = 0;
+let easing = false;
+function desktopMode(enabled) {
+  clearTimeout(wheelTimer);
+  travel = 0;
+  easing = false;
+  deck.classList.toggle("freeScroll", enabled);
+}
+desktopMode(finePointer.matches);
+finePointer.addEventListener("change", (e) => desktopMode(e.matches));
+addEventListener("touchstart", () => desktopMode(false), { passive: true });
+
+function alignDesktop() {
+  const delta = travel;
+  travel = 0;
+  easing = false;
+  const section = currentSection();
+  if (!section) return;
+  const offset = -section.getBoundingClientRect().top;
+  if (Math.abs(offset) < 1) return;
+
+  // A short gesture from a panel edge can still turn the page. After
+  // passing the midpoint, just settle on the closest panel.
+  const startedHere = Math.abs(offset - delta) < innerHeight / 2;
+  easing = true;
+  if (startedHere && Math.abs(delta) >= threshold && offset * delta > 0)
+    step(section, Math.sign(delta));
+  else section.scrollIntoView();
+  wheelTimer = setTimeout(finishLanding, 800);
+}
+function finishLanding() {
+  if (!easing) return;
+  clearTimeout(wheelTimer);
+  easing = false;
+}
+addEventListener("scrollend", finishLanding);
+function deferLanding() {
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(alignDesktop, 90);
+}
 addEventListener(
   "wheel",
   (event) => {
     if (
-      !event.cancelable ||
       event.defaultPrevented ||
       event.ctrlKey ||
       event.metaKey ||
@@ -122,22 +161,25 @@ addEventListener(
       Math.abs(event.deltaX) >= Math.abs(event.deltaY)
     )
       return;
-    const section = currentSection();
-    if (!section) return;
-    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
-    const delta = event.deltaY * unit;
-    if (event.timeStamp - last > 160 || delta * distance < 0) {
-      distance = 0;
-      moved = false;
+    if (!deck.classList.contains("freeScroll")) desktopMode(true);
+    if (easing) {
+      // Interrupt an unfinished landing before changing direction.
+      window.scrollTo({ top: scrollY, behavior: "instant" });
+      easing = false;
     }
-    last = event.timeStamp;
-    event.preventDefault();
-    distance += delta;
-    if (moved || Math.abs(distance) < threshold) return;
-    moved = true;
-    const direction = Math.sign(distance);
-    if (section.getBoundingClientRect().top * direction > 1) section.scrollIntoView();
-    else step(section, direction);
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+    travel += event.deltaY * unit;
+    deferLanding();
   },
-  { passive: false },
+  { passive: true },
 );
+addEventListener("keydown", (event) => {
+  if (!deck.classList.contains("freeScroll") || event.defaultPrevented) return;
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    travel = event.key === "ArrowDown" ? threshold : -threshold;
+    deferLanding();
+  }
+});
+addEventListener("scroll", () => {
+  if (!easing && deck.classList.contains("freeScroll")) deferLanding();
+});

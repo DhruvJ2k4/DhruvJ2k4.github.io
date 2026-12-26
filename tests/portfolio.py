@@ -37,10 +37,10 @@ def verify(page, origin):
             "els=>els.map(el=>el.clientHeight)"
         )
         assert heights == [height] * n, (width, heights)
-        assert (
-            page.evaluate("getComputedStyle(document.documentElement).scrollSnapType")
-            == "y mandatory"
-        )
+        assert page.evaluate("""() => {
+            const snap = getComputedStyle(document.documentElement).scrollSnapType;
+            return snap === (matchMedia("(pointer: fine)").matches ? "none" : "y mandatory");
+        }""")
 
     def show(selector):
         page.locator(selector).first.evaluate(
@@ -62,9 +62,8 @@ def verify(page, origin):
         )
         page.wait_for_timeout(250)
         assert abs(page.evaluate("scrollY") - target) < 2, (index, page.evaluate("scrollY"))
-        assert (
-            page.evaluate("getComputedStyle(document.documentElement).scrollSnapType")
-            == "y mandatory"
+        assert page.locator(".panelPage").nth(index).evaluate(
+            "el => Math.abs(el.getBoundingClientRect().top) < 2"
         )
 
     visit("/")
@@ -85,6 +84,34 @@ def verify(page, origin):
                 page.mouse.wheel(0, delta)
                 page.wait_for_timeout(30)
             landed(target)
+        # Keep the pointer still over the demos. Continuous two-finger input
+        # must travel through multiple panels without waiting for a gap.
+        page.mouse.move(760, 420)
+        page.evaluate("""() => {
+            window.wheels = [];
+            window.addEventListener("wheel", e => wheels.push(e.defaultPrevented), {passive:true});
+        }""")
+        # A trace of sideways movement over the guitar must not trap a swipe.
+        show("#open")
+        page.mouse.wheel(1, 94)
+        landed(3)
+        page.mouse.wheel(-1, -94)
+        landed(2)
+        page.mouse.wheel(1, -94)
+        landed(1)
+        show("#hello")
+        for direction, target in [(1, 2), (1, 4), (-1, 2), (-1, 0)]:
+            for _ in range(12):
+                page.mouse.wheel(0, direction * 150)
+                page.wait_for_timeout(18)
+            landed(target)
+        assert page.evaluate("wheels.length > 0 && !wheels.some(Boolean)")
+
+        # A fresh gesture can reverse a landing before the animation ends.
+        page.mouse.wheel(0, 100)
+        page.wait_for_function("scrollY > 410")
+        page.mouse.wheel(0, -240)
+        landed(0)
         page.keyboard.press("PageDown")
         landed(1)
         page.keyboard.press("PageUp")

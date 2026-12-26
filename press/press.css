@@ -222,6 +222,10 @@ em {
 #open .reel {
   overflow: hidden;
 }
+/* A two-finger swipe can include a small horizontal delta over the guitar. */
+.freeScroll #open .reel {
+  overscroll-behavior: auto;
+}
 #open .about a {
   text-decoration: underline;
 }
@@ -390,7 +394,7 @@ em {
 }
 /* Only the full-screen home and Lab use snap points. Oversize panels
    stay scrollable between their top and bottom edges. */
-.deck {
+.deck:not(.freeScroll) {
   scroll-snap-type: y mandatory;
 }
 .panelPage {
