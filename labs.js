@@ -171,15 +171,12 @@
     }
 
     string(110, false);
-    move(still ? 250 : 40);
+    move(250);
     labs.push({
       root,
       resize() {
         field.size(scene.clientWidth, scene.clientHeight, cell());
         changed = true;
-      },
-      enter() {
-        if (!met && !still) goal = 250; // it moves once, to show that it can
       },
       tick(dt) {
         clock += dt;

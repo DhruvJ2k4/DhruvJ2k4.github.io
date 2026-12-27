@@ -124,8 +124,7 @@ function guitar() {
       wake();
     };
   });
-  // A still neck costs no frames. Draw a first frame on approach and animate
-  // after landing or playing, instead of rasterizing code throughout a swipe.
+  // Draw the resting neck once on approach. Only animate after interaction.
   const play = () => {
     until = performance.now() + 2700;
     wake();
@@ -133,13 +132,10 @@ function guitar() {
   new IntersectionObserver(
     ([entry]) => {
       visible = entry.isIntersecting;
-      if (entry.intersectionRatio >= 0.95) play();
-      else {
-        until = 0;
-        wake();
-      }
+      if (!visible) until = 0;
+      wake();
     },
-    { threshold: [0, 0.95] },
+    { threshold: 0 },
   ).observe(root);
   const resize = () => {
     dirty = true;

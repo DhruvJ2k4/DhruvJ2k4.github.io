@@ -30,7 +30,7 @@
 
     const about = el("p", { className: "about" }, el("span", { className: "clear", textContent: `${p.line} ${p.code ? "" : p.demo.note} ` }));
     about.append(el("a", { className: "clear", href: "/work/guitar/", textContent: "Try the tuner" })," · ");
-    if (p.code) about.append(el("a", { className: "clear", href: p.code, target: "_blank", rel: "noopener", textContent: "See the code" }));
+    if (p.code) about.append(el("a", { className: "clear", href: p.code, rel: "noopener", textContent: "See the code" }));
     page.say = el("p", { className: "say" }, el("span", { className: "clear" }));
 
     const c = p.demo.controls[0];

@@ -125,17 +125,16 @@ window.CODE={"guitar": "// Two time-domain pitch detectors for the W1 spike: YIN
     const fretX = (n) => (1 - Math.pow(2, -n / 12)) / (1 - Math.pow(2, -(FRETS + 0.6) / 12));
     const amp = [0, 0, 0, 0, 0, 0];
     const at = [0, 0, 0, 0, 0, 0];
-    let heard = null, flash = 0, lastY = null, touched = false, idle = 0.6;
+    let heard = null, lastY = null;
     const board = (w, h) => ({ x: w * 0.055, y: h * 0.09, w: w * 0.945, h: h * 0.82 });
 
-    function strike(i, fret, quiet) {
+    function strike(i, fret) {
       amp[i] = 1;
       at[i] = fret;
       const wave = pluck(open[i] * Math.pow(2, fret / 12));
       const f = yin(wave.subarray(2600, 2600 + 1400), RATE);
       if (f) heard = { note: noteOf(f), freq: f };
-      flash = 1;
-      if (!quiet) play(wave, RATE, 0.5);
+      play(wave, RATE, 0.5);
     }
     const stringAt = (y) => clamp(Math.floor(((y - 0.09) / 0.82) * 6), 0, 5);
     const fretAt = (x) => {
@@ -147,15 +146,6 @@ window.CODE={"guitar": "// Two time-domain pitch detectors for the W1 spike: YIN
     return {
       tick(dt) {
         for (let i = 0; i < 6; i++) amp[i] *= Math.exp(-dt * 1.7);
-        flash = ease(flash, 0, dt, 3);
-        if (touched || still) return;
-        idle -= dt;
-        if (idle < 0) {
-          idle = 1.5;
-          const riff = [[5, 0], [5, 3], [4, 0], [4, 2], [3, 0], [3, 2]];
-          this.step = ((this.step ?? -1) + 1) % riff.length;
-          strike(riff[this.step][0], riff[this.step][1], true);
-        }
       },
       draw(g, w, h, t) {
         const b = board(w, h);
@@ -202,7 +192,6 @@ window.CODE={"guitar": "// Two time-domain pitch detectors for the W1 spike: YIN
       pointer(kind, x, y) {
         if (kind === "up") return void (lastY = null);
         if (kind === "move" && lastY === null) return;
-        touched = true;
         const now = stringAt(y);
         if (kind === "down") strike(now, fretAt(x));
         else if (now !== lastY) {
@@ -211,7 +200,7 @@ window.CODE={"guitar": "// Two time-domain pitch detectors for the W1 spike: YIN
         }
         lastY = now;
       },
-      controls: [{ type: "keys", label: "Strings", items: [5, 4, 3, 2, 1, 0].map((i) => ({ text: names[i], name: `Play the ${names[i]} string`, press: () => ((touched = true), strike(i, 0)) })) }],
+      controls: [{ type: "keys", label: "Strings", items: [5, 4, 3, 2, 1, 0].map((i) => ({ text: names[i], name: `Play the ${names[i]} string`, press: () => strike(i, 0) })) }],
       big: () => (heard ? heard.note : ""),
       say: () => (heard ? `Heard ${heard.note} at ${heard.freq.toFixed(1)} Hz` : "Touch a string"),
       hint: "Strum the strings, or press along the neck",

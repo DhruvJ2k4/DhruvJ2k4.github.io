@@ -25,6 +25,14 @@ def verify(page, origin):
             .filter(a => a.host === location.host && a.pathname === location.pathname && a.hash)
             .filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)""")
         assert not missing, (route, missing)
+        wrong_tabs = page.evaluate("""() => Array.from(document.links).filter(a => {
+            const pageLink = /^https?:$/.test(a.protocol) && !a.hasAttribute('download') &&
+                a.href.split('#')[0] !== location.href.split('#')[0];
+            const newTab = pageLink && matchMedia('(pointer: fine)').matches;
+            return newTab ? a.target !== '_blank' || !a.relList.contains('noopener')
+                          : a.target === '_blank';
+        }).map(a => a.href)""")
+        assert not wrong_tabs, (route, wrong_tabs)
         assert "\u2014" not in page.content(), route
         assert page.locator('link[rel="icon"]').get_attribute("href") == "/img/afterglow.svg"
         assert page.locator(".signature").inner_text() == "Dhruv Jadav"
@@ -195,11 +203,27 @@ def verify(page, origin):
             ("pages", "ai-systems"),
         ]:
             show(f"#{panel}")
-            page.locator(f"#{panel} h2 a").click()
-            page.wait_for_url(f"**/work/{slug}/")
-            assert page.locator(".byline a").get_attribute("href") == "/#" + panel
-            visit("/")
+            title = page.locator(f"#{panel} h2 a")
+            if width == 1440:
+                with page.expect_popup() as opened:
+                    title.click()
+                article = opened.value
+                assert page.url == origin + "/"
+                assert article.evaluate("window.opener === null")
+            else:
+                title.tap()
+                article = page
+            article.wait_for_url(f"**/work/{slug}/")
+            assert article.locator(".byline a").get_attribute("href") == "/#" + panel
+            if article == page:
+                visit("/")
+            else:
+                article.close()
     show("#open")
+    if width in (390, 1440):
+        page.wait_for_timeout(1700)
+        assert page.inner_text("#open .say") == "Touch a string"
+        assert page.evaluate("Demos.list[0].demo.big()") == ""
     page.locator(".controls button").nth(1).focus()
     page.keyboard.press("ArrowRight")
     page.keyboard.press("Enter")
